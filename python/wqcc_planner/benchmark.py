@@ -16,7 +16,7 @@ from qiskit.quantum_info import SparsePauliOp, Statevector
 
 from .instances import Instance, HardwareProfile, make_instance, pauli_label
 from .engine import InfeasiblePlan, Limits
-from .bundle import MultiObservableInstance, plan_bundle, execute_bundle
+from .bundle import BUNDLE_STRATEGIES, MultiObservableInstance, plan_bundle, execute_bundle
 
 
 SCHEMA = "wqcc-benchmark-v2"
@@ -169,7 +169,7 @@ def evaluate_suite(cases: list[BenchmarkCase], *, modes: list[str], allocations:
         raise ValueError("evaluation requires nonempty unique cases")
     if isinstance(seed, bool) or not isinstance(seed, int) or seed < 0:
         raise ValueError("sampling seed must be a nonnegative integer")
-    if not modes or len(set(modes)) != len(modes) or set(modes) - {"direct", "auto_cut", "structured_cut", "policy", "participant"}:
+    if not modes or len(set(modes)) != len(modes) or set(modes).difference(BUNDLE_STRATEGIES):
         raise ValueError("choose distinct supported modes")
     if not allocations or len(set(allocations)) != len(allocations) or set(allocations) - {"equal", "coefficient"}:
         raise ValueError("choose distinct supported allocations")

@@ -1,0 +1,171 @@
+{
+  "seed": 487008151,
+  "groups": [
+    {
+      "title": "Frozen hardware policies, six blocks per device",
+      "columns": [
+        "Device",
+        "Shots per policy",
+        "Direct",
+        "Joint cut",
+        "Joint cut with 8% parity reuse",
+        "100% parity reuse"
+      ],
+      "rows": [
+        [
+          "IQM Garnet",
+          "12,000",
+          591.58,
+          803.81,
+          812.31,
+          1213.89
+        ],
+        [
+          "IQM Garnet",
+          "24,000",
+          574.83,
+          639.89,
+          668.48,
+          1161.66
+        ],
+        [
+          "IBM Yonsei",
+          "12,000",
+          778.27,
+          1735.32,
+          1641.23,
+          977.98
+        ],
+        [
+          "IBM Yonsei",
+          "24,000",
+          754.08,
+          1502.93,
+          1426.77,
+          887.65
+        ]
+      ],
+      "note": "Observed two-target MSE × 10⁻⁶. IQM used one calibration. On IBM, two blocks used the earlier calibration, three used the newer one, and one crossed the update. Direct had the lowest mean at both shot budgets on both devices."
+    },
+    {
+      "title": "Offline folding replay from archived hardware records",
+      "columns": [
+        "Device",
+        "Blocks",
+        "Frozen replay MSE",
+        "Redistributed replay MSE",
+        "MSE reduction (%)",
+        "Direct observed MSE"
+      ],
+      "rows": [
+        [
+          "Garnet",
+          6,
+          842.68,
+          653.33,
+          22.47,
+          591.58
+        ],
+        [
+          "IBM",
+          6,
+          1719.27,
+          1537.92,
+          10.55,
+          778.27
+        ]
+      ],
+      "note": "MSE × 10⁻⁶ at 12,000 shots. The conditional replay takes an exact expectation over independent subsampling within each archived fragment stream. Dropping 18 of 49 settings freed 4,877 endpoint shots for redistribution. No new execution."
+    },
+    {
+      "title": "Common-shot folded cut on hardware",
+      "columns": [
+        "Device",
+        "Shots per policy",
+        "Direct",
+        "Folded cut",
+        "100% parity reuse"
+      ],
+      "rows": [
+        [
+          "IQM Garnet",
+          "12,000",
+          1064.48,
+          1119.52,
+          815.63
+        ],
+        [
+          "IQM Garnet",
+          "24,000 pooled",
+          1001.98,
+          908.25,
+          810.96
+        ]
+      ],
+      "note": "Observed two-target MSE × 10⁻⁶. Each 12,000-shot folded policy submits 64 endpoint circuit entries of 157 shots each and a separate 1,952-shot joint record. Each device shown completed two matched comparisons. The 24,000-shot estimate pools those records."
+    },
+    {
+      "title": "Common-shot experiment usage",
+      "columns": [
+        "Device",
+        "Billing unit",
+        "Historical cut per 12,000 shots",
+        "Current direct per 12,000 shots",
+        "Current folded cut per 12,000 shots",
+        "Total across two pairs"
+      ],
+      "rows": [
+        [
+          "IQM Garnet",
+          "IQM credits",
+          9.21,
+          2.0,
+          2.75,
+          9.5
+        ]
+      ],
+      "note": "The historical cut used 17 jobs per policy, including joint readout. The common-shot cut uses two. Historical and new acquisitions occurred at different times; IQM retained its calibration ID."
+    },
+    {
+      "title": "Completed hardware usage",
+      "columns": [
+        "Device",
+        "Acquisition",
+        "Physical shots",
+        "Usage",
+        "Unit"
+      ],
+      "rows": [
+        [
+          "IQM Garnet",
+          "Original targeted studies",
+          223160,
+          83.5,
+          "IQM credits"
+        ],
+        [
+          "IQM Garnet",
+          "Six frozen-policy blocks",
+          288000,
+          136.5,
+          "IQM credits"
+        ],
+        [
+          "IQM Garnet",
+          "Two common-shot comparisons",
+          48000,
+          9.5,
+          "IQM credits"
+        ],
+        [
+          "IBM Yonsei",
+          "Six frozen-policy blocks and read-order control",
+          288256,
+          446.0,
+          "QPU seconds"
+        ]
+      ],
+      "note": "Provider accounting units are shown separately. The benchmark policies used matching logical circuits and shot budgets, with a fixed device-specific layout on each provider."
+    }
+  ]
+}

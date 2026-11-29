@@ -1,0 +1,55 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[top=0.64in,bottom=0.68in,left=0.78in,right=0.78in]{geometry}
+\usepackage{amsmath,booktabs,microtype}
+\usepackage[hidelinks,pdftitle={Observable-aware circuit cutting},pdfauthor={WQCC Planner project}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{empty}
+\newcommand{\repo}{https://github.com/jinholeetopology/wqcc-planner-qff2026}
+\newcommand{\heading}[1]{\par\vspace{4pt}{\large\bfseries #1}\par\vspace{1pt}}
+\begin{document}
+{\LARGE\bfseries Observable-aware circuit cutting}\par
+{\large WQCC Planner \textbar\ Qiskit Fall Fest 2026 \textbar\ Beyond track}\par
+\vspace{2pt}
+\href{\repo}{Public repository}\quad\textbullet\quad
+\href{\repo/blob/main/03_improve_and_evaluate.ipynb}{Submitted notebook}\quad\textbullet\quad
+\href{\repo/tree/main/research/wider/observable-aware}{Methods and reproducibility}
+
+\textbf{Submission.} The observable-aware edge planner reduces each Pauli term to its causal light cone before selecting a direct or cut execution. It folds constant parity streams into the reconstruction, pools equivalent measurements and assigns shots to surviving terms. The planner evaluates circuit structure and device-profile error rates before sampling.
+
+\heading{Official evaluation}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Macro RMSE $\downarrow$ & Archived validation & Fresh draw A & Fresh draw B\\
+\midrule
+Starter selection & 0.046173 & 0.039778 & 0.055907\\
+Edge selection before observable reduction & 0.058088 & 0.059644 & 0.055907\\
+\textbf{Observable-aware edge planner} & \textbf{0.028729} & \textbf{0.027087} & \textbf{0.036995}\\
+\bottomrule
+\end{tabular}
+\end{center}
+All required cases completed. The selected planner reduced macro RMSE by 31.9--37.8\% versus starter on these three simulator suites. Across 768 fresh modular-circuit seeds and three synthetic noise profiles, folding lowered expected joint-cut risk on every feasible circuit. Whether cutting beats direct execution depended on the noise profile.
+
+\heading{Hardware checks on the same eight-qubit circuit}
+The endpoint $ZZ$ and mean $Z$ magnetization contribute equally to the two-target loss. Each device used a fixed native layout. The table reports two-target loss in units of $10^{-6}$. The 24,000-shot results pool two records, and share data with the 12,000-shot results.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{12,000 shots per policy} & \multicolumn{2}{c}{24,000 shots per policy}\\
+Acquisition & Direct & Cut & Direct & Cut\\
+\midrule
+IQM Garnet, original cut (6 blocks) & 591.58 & 803.81 & 574.83 & 639.89\\
+IBM Yonsei, original cut (6 blocks) & 778.27 & 1,735.32 & 754.08 & 1,502.93\\
+IQM Garnet, grouped folded cut (1 block) & 1,064.48 & 1,119.52 & 1,001.98 & 908.25\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Exact shot replay.} Folding removed 18 of 49 fragment streams, releasing 4,877 of 10,048 endpoint shots. Redistributing them reduced conditional two-target MSE on archived measurements by 22.47\% on Garnet and 10.55\% on Yonsei. For independent live streams with fixed means, the variance of the multilinear reconstruction is a sum of nonnegative products of stream variances. Increasing the shot count of every surviving stream therefore weakly reduces its variance.
+
+\textbf{Measured billing.} Garnet accepted one endpoint job with 64 entries of 157 shots and one 1,952-shot magnetization job per cut. At the same calibration, average cut cost fell from 9.21 to 2.75 credits per acquisition. The new direct/cut block used 48,000 physical shots, six jobs and 9.50 credits. The original six-block Yonsei comparison used 446 QPU seconds including its read-order check.
+
+\textbf{Scope.} The original Yonsei crossover occurred in one of six blocks. The grouped Garnet crossover was observed once. The accuracy results for the full observable-aware planner come from the simulator. The hardware experiments validate reconstruction and batching for one circuit and layout per device.
+\end{document}

@@ -15,13 +15,14 @@ from typing import Any, Mapping
 import numpy as np
 from qiskit.quantum_info import SparsePauliOp
 
-from . import engine, participant
+from . import engine, observable_aware, participant
 from .engine import ExecutionPlan, InfeasiblePlan, Limits
 from .instances import Instance
 from .statistics import allocate_shots
 
 
 MAX_TARGETS = 8
+BUNDLE_STRATEGIES = ("direct", "auto_cut", "structured_cut", "policy", "participant", "observable_aware")
 
 
 def _validated_observable(observable: SparsePauliOp, width: int) -> SparsePauliOp:
@@ -128,12 +129,12 @@ def plan_bundle(instance: MultiObservableInstance, strategy: str = "policy",
 
     The coefficient heuristic uses |observable coefficient * QPD coefficient|
     for each experiment. It is not a claim of optimal multi-output allocation.
-    Candidate search is repeated per target; this favors a simple auditable
-    interface over a cache that might hide target-dependent participant choices.
+    Candidate search is repeated per target. Select "observable_aware" to apply
+    Pauli light cones, edge-aware candidate selection, and fragment pooling.
     """
     began = time.perf_counter()
     limits = limits or Limits()
-    if strategy not in {"direct", "auto_cut", "structured_cut", "policy", "participant"}:
+    if strategy not in BUNDLE_STRATEGIES:
         raise ValueError("unknown strategy")
     if allocation not in {"equal", "coefficient"}:
         raise ValueError("allocation must be equal or coefficient")
@@ -145,6 +146,8 @@ def plan_bundle(instance: MultiObservableInstance, strategy: str = "policy",
         if prepared is None:
             if strategy == "participant":
                 prepared = participant.build_plan(target, allocation, limits=limits)
+            elif strategy == "observable_aware":
+                prepared = observable_aware.build_plan(target, allocation, limits=limits)
             else:
                 prepared = engine.plan(target, strategy, allocation, limits=limits)
         target_plans[name] = prepared

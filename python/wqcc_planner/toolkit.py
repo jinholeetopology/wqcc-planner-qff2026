@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import secrets
 from .benchmark import case_from_spec, save_suite, load_suite, calibrate_suite, evaluate_suite, write_json
-from .bundle import plan_bundle
+from .bundle import BUNDLE_STRATEGIES, plan_bundle
 from .scoring import write_report
 
 
@@ -88,7 +88,8 @@ def main(argv=None):
     p.set_defaults(func=calibrate)
     p = sub.add_parser("evaluate")
     p.add_argument("--manifest", required=True)
-    p.add_argument("--modes", default="direct,auto_cut,participant")
+    p.add_argument("--modes", default="direct,auto_cut,participant",
+                   help=f"comma-separated modes from {', '.join(BUNDLE_STRATEGIES)}")
     p.add_argument("--allocations", default="coefficient")
     p.add_argument("--replicates", type=int, default=3)
     p.add_argument("--sampling-seed", type=int, default=20260920)
@@ -103,7 +104,7 @@ def main(argv=None):
     p = sub.add_parser("visualize")
     p.add_argument("--manifest", required=True)
     p.add_argument("--case", type=int, default=0)
-    p.add_argument("--mode", default="auto_cut", choices=["direct", "auto_cut", "structured_cut", "policy", "participant"])
+    p.add_argument("--mode", default="auto_cut", choices=BUNDLE_STRATEGIES)
     p.add_argument("--allocation", choices=["equal", "coefficient"], default="coefficient")
     p.add_argument("--output", required=True)
     p.set_defaults(func=visualize)
