@@ -48,6 +48,12 @@ python3.12 -m venv .venv
 
 Open [workbook 03](03_improve_and_evaluate.ipynb) and run all cells. The earlier workbooks cover [signed cut reconstruction](01_cut_and_reconstruct.ipynb) and [budget sharing across observables](02_workloads_and_shared_budget.ipynb). The final planner is available as `plan_bundle(instance, "observable_aware")`. Simulator execution and the exported hardware tables require no cloud credentials.
 
+For a command-line check of the final policy on the archived validation suite, run one repetition per case at 12,000 shots and open the generated `report.html`.
+
+```sh
+.venv/bin/python python/evaluate_planners.py --manifest benchmark/results/validation/suite/manifest.json --modes observable_aware --replicates 1 --shots 12000 --output benchmark/final-policy-check
+```
+
 ```sh
 PYTHONPATH=python .venv/bin/python -m unittest discover -s python/tests
 ```
