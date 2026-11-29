@@ -19,3 +19,6 @@ __pycache__/
 /research/wider/review3/reading/1810.05651.pdf
 /research/wider/review3/reading/2311.10661.pdf
 iqm-evidence/
+
+# Reviewer-supplied reproduction input kept in the local workspace
+/research/wider/garnet-review/garnet_mock_shots_and_replay.zip

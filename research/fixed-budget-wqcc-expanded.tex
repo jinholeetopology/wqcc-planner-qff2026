@@ -39,7 +39,7 @@ A circuit cut pays when its reduction in squared bias exceeds the extra variance
 \paragraph{Why the earlier six-qubit average failed to improve.}
 Two of four cuts exceeded the recipe cap. Of the two executable cuts, both reduced squared bias. One increased MSE by .000318, largely because fewer shots were left to estimate magnetization. The other reduced MSE by .000293. Their contributions almost canceled. A graph-based partition tested on 24 new circuits per width lowered average MSE by 21.8\% at six qubits and 13.7\% at eight, counting direct fallbacks. On 40 independently drawn circuits per width the same rule lowered MSE by 34.5\% and 10.8\%, respectively. It still lost on 11 feasible six-qubit circuits and one feasible eight-qubit circuit in the confirmation. On 256 further seeds per width, a 256-shot routing pilot failed to improve on graph matching after charging those shots to the same budget. The eight-qubit count-only lower bound also exceeded the graph risk on the test panel (Sec.~\ref{sec:wide-open}).
 
-At six and eight qubits, joint magnetization lowered mean MSE by 3.97\% and 0.94\% versus separate readout. The no-pilot joint policy beat shared direct by 31.92\% and 19.50\%. On 512 fresh six-qubit circuits, mixing 8\% of the direct endpoint parity into the fragment estimate saved another 0.385\%. Sections~\ref{sec:review-control}--\ref{sec:review-transfer} give the controls and limits of transfer.
+In the one-layer modular family under reference ring noise, joint magnetization lowered mean MSE by 3.97\% at six qubits and 0.94\% at eight versus separate readout. The no-pilot joint policy beat shared direct by 31.92\% and 19.50\%. On 512 fresh six-qubit circuits, mixing 8\% of the direct endpoint parity into the fragment estimate saved another 0.385\%. Sections~\ref{sec:review-control}--\ref{sec:review-transfer} give the controls and limits of transfer.
 
 \medskip\textbf{Where the new results are}\par\smallskip
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}X@{}}
@@ -855,7 +855,7 @@ Change the setting at matched per-wire counts ($T-S$) & $-16.99$ & $-10.52$\\
 Full observed change ($J-S$) & $-164.86$ & $-63.32$\\
 \bottomrule\end{tabular}
 \end{center}
-Record reuse accounts for 89.7\% and 83.4\% of the respective aggregate savings. Every executable cut in this panel had a strictly positive reuse benefit. For seed 487008151 the reuse step saved $202.57\times10^{-6}$ in magnetization variance. Changing the measurement setting had already increased its squared bias by $1643.35\times10^{-6}$ and its matched-count variance by $7.45\times10^{-6}$. The resulting net magnetization variance saving was $195.11\times10^{-6}$. The fixed-record audit used 14,681 already sampled all-$Z$ records on the nine feasible circuits in the archived Aer replay. A seeded shuffle conditional on each histogram supplies the random assignment, preserving every outcome count. No additional service shots were required. On a QPU the paired $T-S$ contrast can include simultaneous-readout crosstalk as well as changes induced by transpilation. Our synthetic readout errors are independent conditional on the measured state. For experimental evidence on correlated readout in other devices, see \href{https://arxiv.org/abs/2311.10661}{Tuziemski et al.}
+On this sample, record reuse accounts for 89.7\% and 83.4\% of the respective aggregate savings. Every executable cut in this panel had a strictly positive reuse benefit. For seed 487008151 the reuse step saved $202.57\times10^{-6}$ in magnetization variance. Changing the measurement setting had already increased its squared bias by $1643.35\times10^{-6}$ and its matched-count variance by $7.45\times10^{-6}$. The resulting net magnetization variance saving was $195.11\times10^{-6}$. The fixed-record audit used 14,681 already sampled all-$Z$ records on the nine feasible circuits in the archived Aer replay. A seeded shuffle conditional on each histogram supplies the random assignment, preserving every outcome count. No additional service shots were required. On a QPU the paired $T-S$ contrast can include simultaneous-readout crosstalk as well as changes induced by transpilation. Our synthetic readout errors are independent conditional on the measured state. For experimental evidence on correlated readout in other devices, see \href{https://arxiv.org/abs/2311.10661}{Tuziemski et al.}
 
 \paragraph{How the target weights change the decision.}
 Let $G$ be the full-budget endpoint MSE of $D$ minus that of $J$, and let $C=v_m(1/N-1/12000)$, where $v_m$ is the variance of the one-shot magnetization under shared readout. The magnetization means cancel exactly. With endpoint weight $\alpha$ and magnetization weight $1-\alpha$, the direct-to-cut benefit is $\alpha G-(1-\alpha)C$. Here each feasible case had $C>0$. Thus a circuit with $G>0$ benefits precisely for $\alpha>C/(G+C)$, while a circuit with $G\le0$ can never attain a strict improvement. An infeasible case contributes zero at every weight. Keeping all original ledgers fixed, the average benefit crosses zero at $\bar C/(\bar G+\bar C)$, which was .03011 at six qubits and .00897 at eight. These thresholds describe the sampled circuit distribution. On individual feasible circuits with $G>0$, the median thresholds were .03387 and .01104. At $\alpha=.10,.25,.50,.75,1$, the six-qubit strict win counts were $655,791,833,846,851$ and the eight-qubit counts were $111,115,115,116,116$. The original reported benchmark retains $\alpha=.50$.
@@ -980,9 +980,59 @@ The maximum absolute probability error was below $1.4\times10^{-15}$.
 The archived ideal endpoint $ZZ$ and mean $Z$ agreed with the decoded
 means to the same tolerance. This certifies the shared full-width
 setting at the operation-locus and noiseless logical levels for this
-one calibration. Separate-readout settings and signed fragments require
-their own compilation and decoding checks. Pulse timing, simultaneous
+one calibration. Section~\ref{sec:garnet-replay} checks the separate settings and signed fragment streams. Pulse timing, simultaneous
 readout error and empirical MSE require device evidence.
+
+\clearpage
+\subsection{From Garnet fragment records to a calibration-block comparison}
+\label{sec:garnet-replay}
+
+\paragraph{Why this six-circuit panel can reverse a conclusion before hardware enters.}
+The default in the hackathon study is the no-pilot joint policy for one-layer modular circuits under the reference ring noise. Section~\ref{sec:review-transfer} supplies two distinct exceptions on its six-qubit stress panel. Direct execution won at lower noise. At higher noise cutting won, while separate readout on the cut beat joint readout. The decision to cut and the choice of readout have different experimental controls.
+
+We re-scored exactly the six seeds selected for Garnet using the existing ring-model labels. All entries below are equally weighted two-target MSE at 12,000 shots, multiplied by $10^6$. The columns $D,S,J$ denote shared direct execution, a cut with separate magnetization settings and the same cut with joint magnetization. The last column is the exact conditional gain from keeping every measured bit, averaged over the supplied ideal mock joint runs, in two-target MSE units. It uses a different noise law from the first three columns.
+\begin{center}\small
+\begin{tabular}{@{}rlrrrr@{}}\toprule
+Width & Seed & Ring $D$ & Ring $S$ & Ring $J$ & Mock reuse gain\\\midrule
+6 & 801820219  & 4067.33 & 4022.31 & 3898.87 & 102.56\\
+6 & 241348843  & 3154.36 & 3194.41 & 3039.44 & 99.33\\
+6 & 534553903  & 4542.71 & 5654.56 & 5389.45 & 225.28\\
+6 & 2043595759 & 2784.83 & 3088.51 & 2946.65 & 124.27\\
+8 & 1925621343 & 9807.22 & 4464.60 & 4359.96 & 79.84\\
+8 & 487008151  & 8606.89 & 3345.03 & 4069.15 & 79.69\\\bottomrule
+\end{tabular}\end{center}
+At six qubits $J-D$ changes from $-1870.35$ on the 1,024-circuit confirmation to $+181.30$ on the four selected circuits. At eight qubits $J-S$ changes from $-137.38$ on the 118 feasible cuts to $+309.74$ on the two selected circuits. For the full eight-qubit population, including fallback ties, $J-S$ was $-63.32$. Selection alone accounts for these sign changes inside the same simulator.
+
+\paragraph{Intermediate measurements and a fault that cancels at the endpoint.}
+We replayed the reviewer's native Born branches against the archived outcome distributions for 305 fragment streams. The six reconstructed ideal endpoint correlations agree with direct state evolution to within $3\times10^{-15}$. The 40 separate magnetization circuits agree site by site with direct evolution to within $1.2\times10^{-15}$ and match the joint circuit's complete preparation gate sequence up to the terminal readout. For seed 534553903, 57 of its 105 streams have a gate on a wire after reading a bit used for its sign. In stream 91, Garnet wire QB3 writes $c_1$, is rotated, and writes $c_0$. Reading $c_1$ gives sign mean .6827879341 and reconstructed endpoint .387914075572058. Substituting $c_0$ gives .6557872329 and .390918885964233. Setting the sign to one gives .352612691938940 for the endpoint.
+
+Dropping earlier sign bits across the fragment programs changes seven stream means for seed 487008151, with maximum change .530897, but the endpoint shift is below $10^{-15}$. The same fault shifts the endpoint of seed 1925621343 by $+.279871$. For joint readout, reversing the eight bit columns in one mock run leaves magnetization .738217 unchanged while moving the directly decoded endpoint from .509221 to .913934. A device replay therefore checks keyed, shot-aligned fragment distributions, logical site means, and endpoint parity separately.
+
+\paragraph{The conditional reuse gain as a measured statistic.}
+We verified the reviewer's two independent decoders on 132 mock $S,J$ policy runs, 1,584,000 synthetic shots in total. The maximum reconstructed difference was $1.11\times10^{-16}$. The three simulated blocks share identical ideal laws. Their fluctuations provide a check on the analysis under a stationary distribution.
+
+For every one of the 66 joint runs we evaluated the covariance identity of Sec.~\ref{sec:review-control} on the observed sign matrix. If $H$ is its empirical covariance with denominator $N-1$, the exact two-target MSE saving averaged over uniformly balanced assignment is
+\[
+  A(Z)=\frac{1}{2w^2}\left(\sum_i\frac{H_{ii}}{n_i}
+                    -\frac{\mathbf1^\top H\mathbf1}{N}\right).
+\]
+Conditioning on the bitstrings makes this a finite-population identity. A single random thinning can give a larger, smaller, or negative realized saving. For seed 487008151 the conditional saving averaged $79.69\times10^{-6}$ across nine runs. The realized saving from the archived single assignment per run averaged $18.23\times10^{-6}$. Both compare the same physical setting and endpoint estimator. Report both on hardware. The percentage of the grouping gain attributable to reuse is a separate ratio of average risk differences. A paired circuit bootstrap with 19,999 draws gave exploratory 95\% intervals of 86.3--93.0\% around 89.7\% at six qubits and 63.1--123.0\% around 83.4\% at eight. A ratio above one means the change in readout setting offsets some of the reuse saving.
+
+\paragraph{What to measure in each real calibration block.}
+For seed 487008151 the primary contrast is magnetization MSE ($J-S$); the two-target MSE is secondary. Each block includes three paired repetitions with 10,048 endpoint and 1,952 magnetization shots per arm per repetition. Let $m_*$ be the known ideal magnetization. For each arm, report the noisy mean, its shift between arms, and a within-shot estimate of estimator variance. For $J$ this is the sample variance of the per-shot mean of the site signs divided by $N$. For $S$ it is $w^{-2}\sum_i s_i^2/n_i$ from independent site batches. Under stationary independent shots these are unbiased variance estimates. Subtracting each from $(\widehat m-m_*)^2$ hence gives an unbiased estimate of squared bias. Its realized value can be negative. This additional diagnostic retains the within-shot site covariance and uses the same records.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Focal evidence & Mean $J-S$ & Mag. loss gap & Variance gap & Squared-bias gap\\\midrule
+Ring model, same seed & $-.01139$ & $+1448.24$ & $-195.11$ & $+1643.35$\\
+Mock block 1 & $+.00615$ & $-272.25$ & $-166.88$ & $-105.37$\\
+Mock block 2 & $+.00572$ & $-178.93$ & $-162.68$ & $-16.26$\\
+Mock block 3 & $-.01200$ & $-162.92$ & $-150.42$ & $-12.50$\\\midrule
+Garnet calibration 1 & pending & pending & pending & pending\\
+Garnet calibration 2 & pending & pending & pending & pending\\
+Garnet calibration 3 & pending & pending & pending & pending\\\bottomrule
+\end{tabular}\end{center}
+The mean shift is in magnetization units. The other three columns use $10^{-6}$ magnetization MSE. In mock block 2 the two-target gap was $+244.55$, despite the negative magnetization gap. Under the ideal source the true mean shift and squared-bias gap are zero. All three simultaneous intervals for the focal magnetization gap included zero. For real blocks follow the preregistered crossover and record distinct provider calibration IDs. At simultaneous 95\% coverage, require all three intervals below zero for joint superiority, all above zero for separate superiority, and opposite significant signs for a block reversal. Other outcomes leave a persistent ordering unresolved. These intervals require independent shots and stable within-block distributions. The frozen schedule evaluates the fixed 256-shot pilot. Early stopping and reallocation would require dedicated acquisitions. Hardware policy executions and hardware shots to date are both zero.
 
 \Needspace{7\baselineskip}
 \section{Reproduction and sources}\label{sec:sources}
@@ -1060,6 +1110,7 @@ lean +leanprover/lean4:v4.36.0 JointReadout.lean
 \end{verbatim}}
 \paragraph{Reviewer follow-up.}
 Under \file{research/wider}, \file{review3-control} contains the cut-versus-direct comparison, the same-record thinning control and the local no-pilot serving program. The folder \file{review3-blend} contains the frozen 544-circuit design, per-circuit risks, 96,000-shot replay and \file{Blend.lean}. The folder \file{review3-extensions} contains the two frozen allocation multipliers, first-look thresholds, exact branch enumeration and 128 additional held-out circuits. Each directory has its own commands and machine-readable results. From \file{review3}, run \file{drift.py} and \file{scenarios.py} with the project interpreter for the archived drift bound and workload transfer table. The hardware manifest, offline scorer and data requirements are in \file{iqm-schedule.json}, \file{iqm_blocks.py} and \file{iqm-protocol.md}. Tuziemski et al.\ characterize noisy detector neighborhoods on multi-qubit devices (\src{https://arxiv.org/abs/2311.10661}{arXiv:2311.10661}). Rudinger et al.\ compare outcome distributions across experimental contexts, including acquisition time (\src{https://arxiv.org/abs/1810.05651}{arXiv:1810.05651}). The new conditional thinning control holds the full-register acquisition itself fixed.
+The folder \file{wider/garnet-review} contains the aggregate mock results and offline replay scripts. Run \file{followup.py} to reproduce the same-seed baselines and paired circuit bootstrap from public inputs. The native replay, conditional thinning and squared-bias diagnostics use the reviewer-supplied raw archive.
 \paragraph{Additional reading by research question.}
 The links below identify the principal editions compared in the text. The project's reference library includes the downloaded versions and individual English reading notes.
 

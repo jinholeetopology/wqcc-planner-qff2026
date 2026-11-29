@@ -1,21 +1,24 @@
-# When does a physical-edge error model help a circuit-cutting planner?
+# WQCC Planner · Circuit cutting at 12,000 shots
 
-**QuantumGrad WQCC Planner · Beyond track.** At the same 12,000-shot budget, weighting compiled CX gates by physical connection increased the six-qubit validation error by **25.8%** relative to the official starter. The effect came from a single modular circuit. Across the validation and noise-sensitivity studies, replacing individual connection rates with their topology-wide mean gave exactly the same decisions on all 52 observable targets.
+**QuantumGrad WQCC Planner · Beyond track.** For one-layer modular circuits under the reference ring noise model, the default uses joint magnetization without a pilot. Each policy shares 12,000 shots between endpoint parity and mean magnetization. All accuracy results are from simulation. Physical IQM shots to date are **zero**.
 
-## Which policy to use on the native modular family
+[One-page English report](research/wider/review3/review-brief.pdf) · [Research manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Manuscript TeX](research/fixed-budget-wqcc-expanded.tex) · [Experiment data and replay](research/wider/garnet-review/README.md)
 
-For feasible six- and eight-qubit graph cuts, the hackathon default measures magnetization jointly and uses zero pilot shots. On infeasibility it runs the two targets directly on the same bitstrings. Each request spends exactly 12,000 shots across both targets.
+## What changes the accuracy?
+
+The planner uses a graph cut with joint magnetization when the cut is feasible. Otherwise it estimates both targets directly from the same full-width bitstrings.
 
 | Mean MSE reduction on the independent modular archive | 6 qubits (1,024 circuits) | 8 qubits (256 circuits) |
 | --- | ---: | ---: |
 | Separate to joint magnetization at the same cut | 3.97% | 0.94% |
 | Shared direct execution to the no-pilot joint policy | 31.92% | 19.50% |
 
-A fixed 8% contribution from direct endpoint parity lowered MSE by another 0.385% on 512 fresh six-qubit circuits with the inherited joint ledger. A second experiment supported shifting some magnetization shots back to the fragments at both widths. The optional combined policy implements both refinements. Neither the 8% blend nor the decision to cut transferred across every synthetic channel or circuit family tested. The IQM calibration-block comparison is prospective. [One-page results](research/wider/review3/review-brief.pdf) · [English manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Data, code and hardware protocol](research/wider/review3/README.md)
+A fixed 8% contribution from direct endpoint parity lowered MSE by another 0.385% on 512 fresh six-qubit circuits with the original joint allocation. A separate experiment supported shifting some magnetization shots back to the fragments at both widths. The optional combined policy implements both changes. Its incremental gain over either individual change remains uncertain. On the six-qubit stress panel, direct execution won at lower noise. At higher noise cutting won and separate readout beat joint readout on that cut. [Experiments and prospective IQM protocol](research/wider/review3/README.md)
+
+After [setting up the project environment](#reproduce), replay one seeded 12,000-shot run.
 
 ```sh
 .venv/bin/python research/wider/review3-control/serve.py --width 6 --seed 395108635
-.venv/bin/python research/wider/review3-control/serve.py --width 6 --seed 395108635 --policy combined
 ```
 
 ## Completed official workbooks
@@ -25,6 +28,8 @@ A fixed 8% contribution from direct endpoint parity lowered MSE by another 0.385
 3. [Improve and evaluate the planner](03_improve_and_evaluate.ipynb). Eight exercises implement the workbook proxy, check empty pools and ties, compare against the original direct-first rule through the participant entry point, and report coverage on the public development suite. The independent validation of the new physical-edge rule is below.
 
 ## Comparison design
+
+The original connection-specific CX rule raised six-qubit validation error by 25.8% over the official starter, driven by one modular circuit. Replacing individual connection rates with the topology-wide mean gave the same decisions on all 52 targets in that study.
 
 The official planner constructs direct, automatic-cut and structured-cut candidates for each observable. It then allocates measurements across the two selected plans. The experimental change affects candidate ranking. Candidate generation, width limits, compilation, signed reconstruction and the final coefficient-based shot allocator are shared across policies.
 

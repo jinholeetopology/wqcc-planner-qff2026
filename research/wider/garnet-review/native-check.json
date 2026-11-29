@@ -1,0 +1,100 @@
+[
+  {
+    "seed": 801820219,
+    "streams": 35,
+    "signed_read_before_gate": 11,
+    "endpoint": 0.5275192283988158,
+    "direct": 0.5275192283988159,
+    "error": 1.1102230246251565e-16,
+    "sites": 6,
+    "max_site_error": 6.661338147750939e-16,
+    "max_distribution_error": 8.881784197001252e-16,
+    "terminal_only_endpoint": 0.631388045163562,
+    "changed_streams": 1,
+    "max_sign_change": 0.16450868457263668
+  },
+  {
+    "seed": 241348843,
+    "streams": 35,
+    "signed_read_before_gate": 11,
+    "endpoint": 0.42016964327100775,
+    "direct": 0.42016964327100503,
+    "error": 2.7200464103316335e-15,
+    "sites": 6,
+    "max_site_error": 6.661338147750939e-16,
+    "max_distribution_error": 8.881784197001252e-16,
+    "terminal_only_endpoint": 0.42016964327100775,
+    "changed_streams": 5,
+    "max_sign_change": 0.08557884346566136
+  },
+  {
+    "seed": 534553903,
+    "streams": 105,
+    "signed_read_before_gate": 57,
+    "endpoint": 0.38791407557205804,
+    "direct": 0.3879140755720595,
+    "error": 1.4432899320127035e-15,
+    "sites": 6,
+    "max_site_error": 2.220446049250313e-16,
+    "max_distribution_error": 9.992007221626409e-16,
+    "terminal_only_endpoint": 0.5684301817839178,
+    "changed_streams": 6,
+    "max_sign_change": 0.3172120658590033,
+    "stream91": {
+      "correct": {
+        "sign": 0.6827879341409964,
+        "endpoint": 0.38791407557205804
+      },
+      "last": {
+        "sign": 0.6557872329242282,
+        "endpoint": 0.39091888596423263
+      },
+      "constant": {
+        "sign": 1.0,
+        "endpoint": 0.3526126919389403
+      }
+    }
+  },
+  {
+    "seed": 2043595759,
+    "streams": 35,
+    "signed_read_before_gate": 11,
+    "endpoint": 0.4000380340343421,
+    "direct": 0.4000380340343404,
+    "error": 1.7208456881689926e-15,
+    "sites": 6,
+    "max_site_error": 7.771561172376096e-16,
+    "max_distribution_error": 6.661338147750939e-16,
+    "terminal_only_endpoint": 0.4043692932391619,
+    "changed_streams": 1,
+    "max_sign_change": 0.42536481828900297
+  },
+  {
+    "seed": 1925621343,
+    "streams": 46,
+    "signed_read_before_gate": 16,
+    "endpoint": 0.4364960629425783,
+    "direct": 0.4364960629425775,
+    "error": 8.326672684688674e-16,
+    "sites": 8,
+    "max_site_error": 6.661338147750939e-16,
+    "max_distribution_error": 7.771561172376096e-16,
+    "terminal_only_endpoint": 0.7163666248071375,
+    "changed_streams": 10,
+    "max_sign_change": 0.3866761957439283
+  },
+  {
+    "seed": 487008151,
+    "streams": 49,
+    "signed_read_before_gate": 20,
+    "endpoint": 0.53526283221302,
+    "direct": 0.5352628322130206,
+    "error": 6.661338147750939e-16,
+    "sites": 8,
+    "max_site_error": 7.771561172376096e-16,
+    "max_distribution_error": 6.661338147750939e-16,
+    "terminal_only_endpoint": 0.5352628322130198,
+    "changed_streams": 7,
+    "max_sign_change": 0.5308969281563138
+  }
+]

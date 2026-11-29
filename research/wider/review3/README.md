@@ -50,3 +50,5 @@ The full balanced schedule requires 2,952,000 shots across three distinct calibr
 
 - Tuziemski et al., *Efficient Reconstruction, Benchmarking and Validation of Cross-Talk Models in Readout Noise in Near-Term Quantum Devices*. [arXiv](https://arxiv.org/abs/2311.10661) · [Paper](https://arxiv.org/pdf/2311.10661) · [English note](reading/2311.10661-note.pdf) · [TeX](reading/2311.10661-note.tex).
 - Rudinger et al., *Probing Context-Dependent Errors in Quantum Processors*. [arXiv](https://arxiv.org/abs/1810.05651) · [Paper](https://arxiv.org/pdf/1810.05651) · [English note](reading/1810.05651-note.pdf) · [TeX](reading/1810.05651-note.tex).
+
+The [second review and native shot reconstruction](../garnet-review/README.md) extend the whole-register audit to the fragment and separate settings, quantify bootstrap uncertainty, and supply the matched physical comparison sheet.
