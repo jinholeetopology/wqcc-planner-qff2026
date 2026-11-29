@@ -1,0 +1,195 @@
+{
+  "ideal_reference": 0.44320731614817765,
+  "instance_id": "workbook-one-rzz",
+  "seed": 20261001,
+  "estimate": 0.4301322186601428,
+  "sampling_standard_error_approx": 0.012854684940484636,
+  "sampling_interval": [
+    0.267103510176732,
+    0.6246456837623029
+  ],
+  "confidence": 0.95,
+  "interval_method": "union-Hoeffding with interval products; fixed allocation; noisy estimand",
+  "uncertainty_warning": "Sampling uncertainty excludes hardware bias. Plug-in SE is approximate; interval may be wide.",
+  "physical_shots": 12000,
+  "shot_budget": 12000,
+  "plan": {
+    "instance_id": "workbook-one-rzz",
+    "strategy": "structured_cut",
+    "decision": "cut",
+    "allocation": "coefficient",
+    "experiments": 12,
+    "physical_shots": 12000,
+    "maximum_experiment_width": 2,
+    "maximum_two_qubit_depth": 2,
+    "shot_weighted_two_qubit_gates": 24000,
+    "selected_strategy": "structured_cut",
+    "partition_map": {
+      "0": [
+        0,
+        1
+      ],
+      "1": [
+        2,
+        3
+      ]
+    },
+    "cut_locations": [
+      {
+        "instruction_index": 6,
+        "gate": "rzz",
+        "qubits": [
+          1,
+          2
+        ],
+        "parameters": [
+          0.5235987755982988
+        ]
+      }
+    ],
+    "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+    "topology": "line",
+    "physical_edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "maximum_qpd_overhead": 4.0,
+    "gate_cuts": 1,
+    "logical_fragment_widths": [
+      2
+    ],
+    "planning_seconds": 1.4595415829971898,
+    "shot_allocation_min": 203,
+    "shot_allocation_max": 2795
+  },
+  "experiments": [
+    {
+      "experiment": 0,
+      "shots": 2795,
+      "width": 2,
+      "mean": -0.025402504472271915,
+      "mean_variance": 0.00035767885209969083,
+      "term": 0,
+      "qpd_term": 0,
+      "partition": "0"
+    },
+    {
+      "experiment": 1,
+      "shots": 751,
+      "width": 2,
+      "mean": 0.6511318242343542,
+      "mean_variance": 0.0007680364632923228,
+      "term": 0,
+      "qpd_term": 1,
+      "partition": "0"
+    },
+    {
+      "experiment": 2,
+      "shots": 751,
+      "width": 2,
+      "mean": 0.7097203728362184,
+      "mean_variance": 0.0006617293231749589,
+      "term": 0,
+      "qpd_term": 2,
+      "partition": "0"
+    },
+    {
+      "experiment": 3,
+      "shots": 751,
+      "width": 2,
+      "mean": 0.6537949400798935,
+      "mean_variance": 0.0007634029017679046,
+      "term": 0,
+      "qpd_term": 3,
+      "partition": "0"
+    },
+    {
+      "experiment": 4,
+      "shots": 751,
+      "width": 2,
+      "mean": -0.6591211717709721,
+      "mean_variance": 0.0007540790412310144,
+      "term": 0,
+      "qpd_term": 4,
+      "partition": "0"
+    },
+    {
+      "experiment": 5,
+      "shots": 203,
+      "width": 2,
+      "mean": 0.034482758620689655,
+      "mean_variance": 0.004944608610682709,
+      "term": 0,
+      "qpd_term": 5,
+      "partition": "0"
+    },
+    {
+      "experiment": 6,
+      "shots": 2795,
+      "width": 2,
+      "mean": 0.0075134168157423974,
+      "mean_variance": 0.00035788960220749927,
+      "term": 0,
+      "qpd_term": 0,
+      "partition": "1"
+    },
+    {
+      "experiment": 7,
+      "shots": 750,
+      "width": 2,
+      "mean": 0.584,
+      "mean_variance": 0.0008797650200267022,
+      "term": 0,
+      "qpd_term": 1,
+      "partition": "1"
+    },
+    {
+      "experiment": 8,
+      "shots": 750,
+      "width": 2,
+      "mean": -0.5973333333333334,
+      "mean_variance": 0.0008587354991840972,
+      "term": 0,
+      "qpd_term": 2,
+      "partition": "1"
+    },
+    {
+      "experiment": 9,
+      "shots": 750,
+      "width": 2,
+      "mean": 0.72,
+      "mean_variance": 0.0006429906542056075,
+      "term": 0,
+      "qpd_term": 3,
+      "partition": "1"
+    },
+    {
+      "experiment": 10,
+      "shots": 750,
+      "width": 2,
+      "mean": 0.6773333333333333,
+      "mean_variance": 0.0007225895267764427,
+      "term": 0,
+      "qpd_term": 4,
+      "partition": "1"
+    },
+    {
+      "experiment": 11,
+      "shots": 203,
+      "width": 2,
+      "mean": -0.014778325123152709,
+      "mean_variance": 0.0049494138668641306,
+      "term": 0,
+      "qpd_term": 5,
+      "partition": "1"
+    }
+  ],
+  "execution_seconds": 0.06498466699849814,
+  "qiskit_reconstruction_agrees": true
+}

@@ -1,0 +1,26 @@
+{
+  "status": {
+    "1": "CHECKED",
+    "2": "CHECKED",
+    "3": "CHECKED ON THIS EXAMPLE",
+    "4": "CHECKED",
+    "5": "BOOLEAN CHECKED; REASON NEEDS REVIEW",
+    "6": "WRITTEN; SCIENTIFIC REVIEW REQUIRED",
+    "7": "WRITTEN; DESIGN REVIEW REQUIRED",
+    "8": "WRITTEN; DESIGN REVIEW REQUIRED"
+  },
+  "finding": "For public-spin-direct-feasible-0 the starter RMSE was 0.028218, compared with 0.032977 for the workbook-average rule over 2 repeats. Target-level strategies (starter / policy): {'primary': 'direct', 'magnetization_z': 'direct'} / {'primary': 'structured_cut', 'magnetization_z': 'structured_cut'}. The selected strategies changed; required-case coverage was 10/10 and 9/10. This is the largest absolute observed gap among complete pairs on development cases, so it is descriptive; it does not establish a general advantage.",
+  "validation_plan": {
+    "hypothesis": "A selector using actual compiled CX-edge loads may lower equal-budget macro RMSE against the stock and average-rule controls.",
+    "failure_criterion": "Count any incomplete required case as ineligible; a matched macro RMSE equal to or above a comparator does not support improvement over that comparator.",
+    "frozen": "Freeze source, candidate pool, limits, allocator, noise profiles, 12000 shared shots and paired seeds before scoring the separate benchmark. See benchmark/results/design.json for the dated executable protocol."
+  },
+  "capstone": {
+    "interface": "Proposed next experiment: make the bundle allocator aware of per-observable reconstruction cost. Return integer shots for each physical setting after target strategies are chosen.",
+    "resources": "Fix one 12000-shot allowance across all targets including a two-shot minimum per active setting. Allocate using only premeasurement features, with no pilot shots.",
+    "baseline": "Freeze the edge selector; compare the existing coefficient allocator with a new observable-aware allocator on identical circuits, compiled plans and seeds.",
+    "stress_cases": "Include two targets with very different QPD overheads, tight widths, direct-feasible cases, and product-state no-cut controls; score failed allocations explicitly.",
+    "falsification": "Reject an improvement claim if complete required coverage is lost or matched macro RMSE is not smaller on independently generated cases."
+  },
+  "warning": "Supplied examples executing successfully does not complete learner exercises."
+}

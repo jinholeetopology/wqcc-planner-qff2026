@@ -1,0 +1,17 @@
+\subsection{One physical bitstring stream can supply several parity masks}
+\label{sec:extension-mixed}
+A compiled experiment may record enough classical bits to evaluate several observables and cut signs. Fix the entire native circuit and its measurement destinations, and let $Y_a(z)=(-1)^{\operatorname{popcount}(a\,\&\,z)}$ be parity mask $a$ on one outcome $z$. Write $m_a=\mathbb E Y_a$ and $m_0=1$. The identity $Y_aY_b=Y_{a\oplus b}$ supplies each same-shot mixed moment from one parity expectation. A change in how the device is measured generally defines a different stream.
+
+For a word $A=(a_1,\ldots,a_d)$ define $U_A$ by averaging $\prod_i Y_{a_i}(z_{s_i})$ over all \emph{ordered distinct} assignments of shots $s_i$ among $N$ iid records. Its expectation is $\prod_i m_{a_i}$, even when mask labels repeat. Write $(N)_r=N!/(N-r)!$ for $r\le N$, set it to zero for $r>N$, and take $(N)_0=1$. For a second word $B=(b_1,\ldots,b_e)$ assume $N\ge\max(d,e)$. Let $\mathcal M_k$ be the partial matchings of $k$ positions from $A$ with $k$ positions from $B$. No position appears twice in a matching. Then
+\[
+\mathbb E[U_A U_B]=
+\sum_{k=0}^{\min(d,e)}
+ \frac{(N)_{d+e-k}}{(N)_d(N)_e}
+ \sum_{M\in\mathcal M_k}
+ \prod_{(i,j)\in M}m_{a_i\oplus b_j}
+ \prod_{i\notin\operatorname{dom}M}m_{a_i}
+ \prod_{j\notin\operatorname{ran}M}m_{b_j}.
+\]
+Indeed, two injective assignments induce a unique matching through their shared shot indices. Each fixed matching with $k$ pairs leaves $d+e-k$ distinct labeled positions and hence $(N)_{d+e-k}$ assignments. Independence factors the expectation over those positions. The inner sum already enumerates choices of the matched positions and their bijection. No extra factorial is needed. Factor this expression across independent physical experiments, sum it against each pair of signed reconstruction coefficients, and subtract the product of target means to obtain the full covariance matrix. Counting matchings can become expensive for high-degree words; sparse low-degree cuts and cached XOR moments keep the calculation small.
+
+An exact rational check enumerated all 256 raw datasets for two streams, two signed polynomial outputs and degrees up to three within a stream. The example includes repeated and different masks, a constant, and a mixed covariance of $2017/450000$. The matching formula reproduced every mean and matrix entry. For the archived six-qubit all-$Z$ direct setting, evaluating 26 distinct parity masks recovered the two sample variances $6.56091\times10^{-5}$ and $1.43212\times10^{-5}$ and their covariance $1.93640\times10^{-5}$ at 12,000 shots. The largest discrepancy from the archived matrix was $6.1\times10^{-17}$. With outcome-dependent allocation this calculation applies conditionally to independent new records; including the records that chose their own sample size requires an additional argument.

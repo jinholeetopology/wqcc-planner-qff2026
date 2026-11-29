@@ -1,0 +1,405 @@
+{
+  "width": 6,
+  "circuit_seed": 395108635,
+  "sample_seed": 20261129,
+  "crossing_gates": 3,
+  "compiled_direct_cx": 9,
+  "pilot_shots": 0,
+  "action": "joint_cut",
+  "endpoint_fragment_shots": 10775,
+  "full_z_shots": 1225,
+  "full_z_counts": {
+    "43": 1,
+    "20": 1,
+    "61": 1,
+    "18": 2,
+    "56": 3,
+    "16": 8,
+    "38": 2,
+    "7": 3,
+    "46": 2,
+    "34": 4,
+    "36": 5,
+    "13": 3,
+    "10": 10,
+    "12": 11,
+    "40": 3,
+    "32": 19,
+    "62": 1,
+    "28": 3,
+    "47": 4,
+    "51": 8,
+    "45": 1,
+    "24": 2,
+    "1": 77,
+    "37": 3,
+    "59": 1,
+    "44": 1,
+    "39": 4,
+    "33": 44,
+    "57": 10,
+    "3": 9,
+    "41": 4,
+    "9": 7,
+    "48": 9,
+    "63": 2,
+    "21": 1,
+    "0": 538,
+    "5": 14,
+    "49": 62,
+    "29": 2,
+    "6": 40,
+    "58": 1,
+    "8": 33,
+    "22": 1,
+    "17": 5,
+    "19": 1,
+    "14": 35,
+    "55": 8,
+    "4": 93,
+    "15": 6,
+    "53": 12,
+    "2": 93,
+    "35": 12
+  },
+  "endpoint_streams": [
+    {
+      "stream": 0,
+      "shots": 158,
+      "positive": 68
+    },
+    {
+      "stream": 1,
+      "shots": 158,
+      "positive": 87
+    },
+    {
+      "stream": 2,
+      "shots": 158,
+      "positive": 148
+    },
+    {
+      "stream": 3,
+      "shots": 158,
+      "positive": 16
+    },
+    {
+      "stream": 4,
+      "shots": 223,
+      "positive": 119
+    },
+    {
+      "stream": 5,
+      "shots": 158,
+      "positive": 69
+    },
+    {
+      "stream": 6,
+      "shots": 158,
+      "positive": 89
+    },
+    {
+      "stream": 7,
+      "shots": 158,
+      "positive": 145
+    },
+    {
+      "stream": 8,
+      "shots": 158,
+      "positive": 11
+    },
+    {
+      "stream": 9,
+      "shots": 223,
+      "positive": 113
+    },
+    {
+      "stream": 10,
+      "shots": 158,
+      "positive": 73
+    },
+    {
+      "stream": 11,
+      "shots": 158,
+      "positive": 83
+    },
+    {
+      "stream": 12,
+      "shots": 158,
+      "positive": 146
+    },
+    {
+      "stream": 13,
+      "shots": 158,
+      "positive": 19
+    },
+    {
+      "stream": 14,
+      "shots": 223,
+      "positive": 121
+    },
+    {
+      "stream": 15,
+      "shots": 158,
+      "positive": 80
+    },
+    {
+      "stream": 16,
+      "shots": 158,
+      "positive": 89
+    },
+    {
+      "stream": 17,
+      "shots": 158,
+      "positive": 139
+    },
+    {
+      "stream": 18,
+      "shots": 158,
+      "positive": 18
+    },
+    {
+      "stream": 19,
+      "shots": 223,
+      "positive": 111
+    },
+    {
+      "stream": 20,
+      "shots": 226,
+      "positive": 114
+    },
+    {
+      "stream": 21,
+      "shots": 226,
+      "positive": 129
+    },
+    {
+      "stream": 22,
+      "shots": 226,
+      "positive": 169
+    },
+    {
+      "stream": 23,
+      "shots": 226,
+      "positive": 63
+    },
+    {
+      "stream": 24,
+      "shots": 320,
+      "positive": 165
+    },
+    {
+      "stream": 25,
+      "shots": 372,
+      "positive": 327
+    },
+    {
+      "stream": 26,
+      "shots": 387,
+      "positive": 360
+    },
+    {
+      "stream": 27,
+      "shots": 519,
+      "positive": 484
+    },
+    {
+      "stream": 28,
+      "shots": 367,
+      "positive": 344
+    },
+    {
+      "stream": 29,
+      "shots": 372,
+      "positive": 313
+    },
+    {
+      "stream": 30,
+      "shots": 87,
+      "positive": 80
+    },
+    {
+      "stream": 31,
+      "shots": 62,
+      "positive": 55
+    },
+    {
+      "stream": 32,
+      "shots": 88,
+      "positive": 84
+    },
+    {
+      "stream": 33,
+      "shots": 88,
+      "positive": 87
+    },
+    {
+      "stream": 34,
+      "shots": 87,
+      "positive": 87
+    },
+    {
+      "stream": 35,
+      "shots": 87,
+      "positive": 79
+    },
+    {
+      "stream": 36,
+      "shots": 124,
+      "positive": 109
+    },
+    {
+      "stream": 37,
+      "shots": 88,
+      "positive": 83
+    },
+    {
+      "stream": 38,
+      "shots": 63,
+      "positive": 53
+    },
+    {
+      "stream": 39,
+      "shots": 88,
+      "positive": 81
+    },
+    {
+      "stream": 40,
+      "shots": 15,
+      "positive": 14
+    },
+    {
+      "stream": 41,
+      "shots": 11,
+      "positive": 10
+    },
+    {
+      "stream": 42,
+      "shots": 367,
+      "positive": 367
+    },
+    {
+      "stream": 43,
+      "shots": 367,
+      "positive": 367
+    },
+    {
+      "stream": 44,
+      "shots": 519,
+      "positive": 430
+    },
+    {
+      "stream": 45,
+      "shots": 367,
+      "positive": 367
+    },
+    {
+      "stream": 46,
+      "shots": 367,
+      "positive": 367
+    },
+    {
+      "stream": 47,
+      "shots": 94,
+      "positive": 84
+    },
+    {
+      "stream": 48,
+      "shots": 94,
+      "positive": 85
+    },
+    {
+      "stream": 49,
+      "shots": 134,
+      "positive": 120
+    },
+    {
+      "stream": 50,
+      "shots": 94,
+      "positive": 86
+    },
+    {
+      "stream": 51,
+      "shots": 94,
+      "positive": 84
+    },
+    {
+      "stream": 52,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 53,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 54,
+      "shots": 87,
+      "positive": 74
+    },
+    {
+      "stream": 55,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 56,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 57,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 58,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 59,
+      "shots": 87,
+      "positive": 76
+    },
+    {
+      "stream": 60,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 61,
+      "shots": 62,
+      "positive": 62
+    },
+    {
+      "stream": 62,
+      "shots": 11,
+      "positive": 11
+    },
+    {
+      "stream": 63,
+      "shots": 11,
+      "positive": 11
+    },
+    {
+      "stream": 64,
+      "shots": 15,
+      "positive": 14
+    },
+    {
+      "stream": 65,
+      "shots": 11,
+      "positive": 11
+    },
+    {
+      "stream": 66,
+      "shots": 11,
+      "positive": 11
+    }
+  ],
+  "physical_shots": 12000,
+  "endpoint": 0.4557907836167186,
+  "magnetization": 0.6375510204081632
+}

@@ -1,0 +1,117 @@
+{
+  "design_sha256": "abab5ca972cfe49cf6b35789afc439bfdce5e5a7f6839501cff5032211db7615",
+  "widths": {
+    "6": {
+      "n": 256,
+      "route_counts": {
+        "query": 163,
+        "cut": 93
+      },
+      "certificate_counts": {
+        "unresolved": 256
+      },
+      "graph_losses": 67,
+      "estimates": {
+        "direct_full": 0.005652773182544316,
+        "graph": 0.004008919162166422,
+        "paid": 0.004023107006605461,
+        "certificate_only": 0.005652773182544316,
+        "cert_graph": 0.004008919162166422,
+        "static_gate": 0.00436474970720155,
+        "width_guard": 0.004023107006605461,
+        "oracle_full": 0.003907386611179459,
+        "oracle_main": 0.003943872614565993
+      },
+      "gap": 1.4187844439037246e-05,
+      "paired_se": 1.950110918108879e-05,
+      "t975": [
+        -2.9781609061809645e-05,
+        5.815729793988414e-05
+      ],
+      "bootstrap975": [
+        -2.849830918928646e-05,
+        5.932961083797184e-05
+      ],
+      "fewer_equal_higher": [
+        56,
+        93,
+        107
+      ],
+      "paid_minus_graph_percent": 0.35390697255591774,
+      "decomposition": {
+        "rescued_risk": 6.956775081308111e-05,
+        "false_reroute_cost": 7.525121229386418e-05,
+        "shot_cost": 8.504382958254184e-06
+      },
+      "pilot": {
+        "expected_reroutes": 84.44176299195004,
+        "observed_reroutes": 88,
+        "expected_rescued": 51.33985569960448,
+        "expected_false_reroutes": 33.10190729234556,
+        "expected_correct_decisions": 122.28263308584384,
+        "observed_correct_decisions": 122,
+        "gated_graph_losses": 58,
+        "gated_oracle_lower_than_graph": 58,
+        "blind_same_frequency_mse": 0.004201117456833601,
+        "blind_minus_informed": 0.0001780104502281409
+      }
+    },
+    "8": {
+      "n": 256,
+      "route_counts": {
+        "direct": 152,
+        "cut": 80,
+        "query": 24
+      },
+      "certificate_counts": {
+        "infeasible": 152,
+        "unresolved": 104
+      },
+      "graph_losses": 3,
+      "estimates": {
+        "direct_full": 0.008809717888383427,
+        "graph": 0.0075052680971183835,
+        "paid": 0.007506470228376102,
+        "certificate_only": 0.008809717888383427,
+        "cert_graph": 0.0075052680971183835,
+        "static_gate": 0.007716720913741442,
+        "width_guard": 0.0075052680971183835,
+        "oracle_full": 0.0075032434321674136,
+        "oracle_main": 0.007505110458964714
+      },
+      "gap": 1.2021312577181409e-06,
+      "paired_se": 1.1732255300567367e-06,
+      "t975": [
+        -1.443158551738532e-06,
+        3.847421067174814e-06
+      ],
+      "bootstrap975": [
+        -1.91249138697004e-06,
+        3.2939476164576594e-06
+      ],
+      "fewer_equal_higher": [
+        2,
+        232,
+        22
+      ],
+      "paid_minus_graph_percent": 0.016017166104695103,
+      "decomposition": {
+        "rescued_risk": 1.1323476605714963e-06,
+        "false_reroute_cost": 6.976268531389385e-07,
+        "shot_cost": 1.6368520651507058e-06
+      },
+      "pilot": {
+        "expected_reroutes": 1.3505127232979217,
+        "observed_reroutes": 1,
+        "expected_rescued": 1.1080946075620481,
+        "expected_false_reroutes": 0.24241811573587352,
+        "expected_correct_decisions": 22.865676491826175,
+        "observed_correct_decisions": 23,
+        "gated_graph_losses": 2,
+        "gated_oracle_lower_than_graph": 2,
+        "blind_same_frequency_mse": 0.007518771421287274,
+        "blind_minus_informed": 1.2301192911171829e-05
+      }
+    }
+  }
+}

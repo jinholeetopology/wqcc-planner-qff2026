@@ -1,0 +1,30 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill Fixed shot budgets}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}The Variance of the Product of $K$ Random Variables\par}
+\vspace{3mm}{\small Leo A. Goodman\par\textit{Journal of the American Statistical Association 57(297), 54--60 (1962).}\par}
+\vspace{4mm}{\itshape How does the number of independent fragments enter the budget dependence?\par}
+\topic{Contribution}Goodman gives an exact product variance for any finite number of random factors whose required moments exist. He compares first-order approximations and two estimators for a product of means. The general dependent case requires joint central moments.
+\topic{Method}For mutually independent factors with means $\mu_i$ and variances $v_i$, their joint second moment factors. Subtracting the square of the joint mean gives
+\[
+ \operatorname{Var}\!\left(\prod_{i=1}^K X_i\right)
+ =\prod_{i=1}^K (\mu_i^2+v_i)-\prod_{i=1}^K \mu_i^2 .
+\]
+Expanding the product gives one nonnegative term for every nonempty subset of indices. A first-order approximation retains the singleton subsets.
+\topic{Application to WQCC}Fix a base allocation of $n_i$ independent parity shots per fragment and replicate it $k$ times. Then $v_i=(1-\mu_i^2)/(kn_i)$. Collecting subsets of equal size turns the expression above into a polynomial in $x=1/k$ with nonnegative coefficients. Its curvature arises from interactions of order two and higher. For a single product and a direct estimate with variance linear in $x$, this identifies the origin of a convex risk difference under fixed biases. Summing signed products that share shots requires their cross-covariances as well.
+\topic{Where to look}Section~2, equations (1) and (2), gives the independent product formula and its subset expansion.
+\par\vspace{2mm}{\small \href{https://doi.org/10.1080/01621459.1962.10482151}{1962 journal article}\quad\textbar\quad\href{https://www.cs.cmu.edu/~cga/var/2282440.pdf}{Journal scan}}
+\end{document}

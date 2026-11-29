@@ -1,0 +1,679 @@
+{
+  "root_risk": {
+    "direct": 0.04546470450498819,
+    "model_two": 0.03779712833659376,
+    "calibrated_two": 0.039437217096068566,
+    "intersection": 0.039437217096068566,
+    "model_all_nine": 0.03396374854784574,
+    "oracle_two": 0.03779712833659376,
+    "oracle_nine": 0.03365116423853532
+  },
+  "switched_profiles": {
+    "direct": 0,
+    "model_two": 9,
+    "calibrated_two": 6,
+    "intersection": 6,
+    "model_all_nine": 9,
+    "oracle_two": 9,
+    "oracle_nine": 12
+  },
+  "harmful_profiles": {
+    "direct": 0,
+    "model_two": 0,
+    "calibrated_two": 0,
+    "intersection": 0,
+    "model_all_nine": 0,
+    "oracle_two": 0,
+    "oracle_nine": 0
+  },
+  "records": [
+    {
+      "family": "qaoa",
+      "seed": 1962401,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0007349175278774387,
+        "structured_cut|direct": 0.0030624316665069187
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.000722776554974907,
+        "model_two": 0.000722776554974907,
+        "calibrated_two": 0.000722776554974907,
+        "intersection": 0.000722776554974907,
+        "model_all_nine": 0.000722776554974907,
+        "oracle_two": 0.000722776554974907,
+        "oracle_nine": 0.000722776554974907
+      }
+    },
+    {
+      "family": "qaoa",
+      "seed": 1962401,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.001231317461977935,
+        "structured_cut|direct": 0.0006077073487983705
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "structured_cut|direct",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|direct"
+      },
+      "loss": {
+        "direct": 0.0012199780535940312,
+        "model_two": 0.0004322269263398593,
+        "calibrated_two": 0.0012199780535940312,
+        "intersection": 0.0012199780535940312,
+        "model_all_nine": 0.0004322269263398593,
+        "oracle_two": 0.0004322269263398593,
+        "oracle_nine": 0.0004322269263398593
+      }
+    },
+    {
+      "family": "qaoa",
+      "seed": 1962402,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0018474016643176695,
+        "structured_cut|direct": 0.004606660836668484
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0018281957645941392,
+        "model_two": 0.0018281957645941392,
+        "calibrated_two": 0.0018281957645941392,
+        "intersection": 0.0018281957645941392,
+        "model_all_nine": 0.0018281957645941392,
+        "oracle_two": 0.0018281957645941392,
+        "oracle_nine": 0.0018281957645941392
+      }
+    },
+    {
+      "family": "qaoa",
+      "seed": 1962402,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.0023220558629136476,
+        "structured_cut|direct": 0.0007241060354560315
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "structured_cut|direct",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|direct"
+      },
+      "loss": {
+        "direct": 0.0023032100957513244,
+        "model_two": 0.00048099375591477325,
+        "calibrated_two": 0.0023032100957513244,
+        "intersection": 0.0023032100957513244,
+        "model_all_nine": 0.00048099375591477325,
+        "oracle_two": 0.00048099375591477325,
+        "oracle_nine": 0.00048099375591477325
+      }
+    },
+    {
+      "family": "qaoa",
+      "seed": 1962403,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0005398596518761921,
+        "structured_cut|direct": 0.0027527567598857623
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0005338878026846615,
+        "model_two": 0.0005338878026846615,
+        "calibrated_two": 0.0005338878026846615,
+        "intersection": 0.0005338878026846615,
+        "model_all_nine": 0.0005338878026846615,
+        "oracle_two": 0.0005338878026846615,
+        "oracle_nine": 0.0005338878026846615
+      }
+    },
+    {
+      "family": "qaoa",
+      "seed": 1962403,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.0008739378272817363,
+        "structured_cut|direct": 0.0006833111734664637
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "structured_cut|direct",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|direct"
+      },
+      "loss": {
+        "direct": 0.0008684807244685139,
+        "model_two": 0.000438339828611151,
+        "calibrated_two": 0.0008684807244685139,
+        "intersection": 0.0008684807244685139,
+        "model_all_nine": 0.000438339828611151,
+        "oracle_two": 0.000438339828611151,
+        "oracle_nine": 0.000438339828611151
+      }
+    },
+    {
+      "family": "spin",
+      "seed": 1962404,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0023285498030878285,
+        "structured_cut|direct": 0.00917084055801539
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.002274638629606374,
+        "model_two": 0.002274638629606374,
+        "calibrated_two": 0.002274638629606374,
+        "intersection": 0.002274638629606374,
+        "model_all_nine": 0.002274638629606374,
+        "oracle_two": 0.002274638629606374,
+        "oracle_nine": 0.002274638629606374
+      }
+    },
+    {
+      "family": "spin",
+      "seed": 1962404,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.002042128775821442,
+        "structured_cut|direct": 0.000701932904042587
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "structured_cut|direct",
+        "intersection": "structured_cut|direct",
+        "model_all_nine": "structured_cut|direct",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|direct"
+      },
+      "loss": {
+        "direct": 0.001987000691843999,
+        "model_two": 0.000440631482963507,
+        "calibrated_two": 0.000440631482963507,
+        "intersection": 0.000440631482963507,
+        "model_all_nine": 0.000440631482963507,
+        "oracle_two": 0.000440631482963507,
+        "oracle_nine": 0.000440631482963507
+      }
+    },
+    {
+      "family": "spin",
+      "seed": 1962405,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0026653979649975445,
+        "structured_cut|direct": 0.009067989219422859
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0025989298808330786,
+        "model_two": 0.0025989298808330786,
+        "calibrated_two": 0.0025989298808330786,
+        "intersection": 0.0025989298808330786,
+        "model_all_nine": 0.0025989298808330786,
+        "oracle_two": 0.0025989298808330786,
+        "oracle_nine": 0.0025989298808330786
+      }
+    },
+    {
+      "family": "spin",
+      "seed": 1962405,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.0025486477328804,
+        "structured_cut|direct": 0.0006004084841888679
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "structured_cut|direct",
+        "intersection": "structured_cut|direct",
+        "model_all_nine": "structured_cut|direct",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|direct"
+      },
+      "loss": {
+        "direct": 0.00248168226316554,
+        "model_two": 0.0003798730330942963,
+        "calibrated_two": 0.0003798730330942963,
+        "intersection": 0.0003798730330942963,
+        "model_all_nine": 0.0003798730330942963,
+        "oracle_two": 0.0003798730330942963,
+        "oracle_nine": 0.0003798730330942963
+      }
+    },
+    {
+      "family": "spin",
+      "seed": 1962406,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0025024621791505403,
+        "structured_cut|direct": 0.009436885095963628
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0024378680505283187,
+        "model_two": 0.0024378680505283187,
+        "calibrated_two": 0.0024378680505283187,
+        "intersection": 0.0024378680505283187,
+        "model_all_nine": 0.0024378680505283187,
+        "oracle_two": 0.0024378680505283187,
+        "oracle_nine": 0.0024378680505283187
+      }
+    },
+    {
+      "family": "spin",
+      "seed": 1962406,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.0024538608631162443,
+        "structured_cut|direct": 0.0006473117069878973
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "structured_cut|direct",
+        "intersection": "structured_cut|direct",
+        "model_all_nine": "structured_cut|direct",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|direct"
+      },
+      "loss": {
+        "direct": 0.0023890572666943988,
+        "model_two": 0.00040340329068636375,
+        "calibrated_two": 0.00040340329068636375,
+        "intersection": 0.00040340329068636375,
+        "model_all_nine": 0.00040340329068636375,
+        "oracle_two": 0.00040340329068636375,
+        "oracle_nine": 0.00040340329068636375
+      }
+    },
+    {
+      "family": "variational",
+      "seed": 1962407,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.001930048278349337,
+        "structured_cut|direct": 0.015172420566077833
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.001849906211861106,
+        "model_two": 0.001849906211861106,
+        "calibrated_two": 0.001849906211861106,
+        "intersection": 0.001849906211861106,
+        "model_all_nine": 0.001849906211861106,
+        "oracle_two": 0.001849906211861106,
+        "oracle_nine": 0.001849906211861106
+      }
+    },
+    {
+      "family": "variational",
+      "seed": 1962407,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.001562197902539501,
+        "structured_cut|direct": 0.0034378682237769733
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|structured_cut"
+      },
+      "loss": {
+        "direct": 0.0014808503987952134,
+        "model_two": 0.0014808503987952134,
+        "calibrated_two": 0.0014808503987952134,
+        "intersection": 0.0014808503987952134,
+        "model_all_nine": 0.0014808503987952134,
+        "oracle_two": 0.0014808503987952134,
+        "oracle_nine": 0.0011234715927303752
+      }
+    },
+    {
+      "family": "variational",
+      "seed": 1962408,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0014996701095018493,
+        "structured_cut|direct": 0.01222673827138944
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0014114157909997371,
+        "model_two": 0.0014114157909997371,
+        "calibrated_two": 0.0014114157909997371,
+        "intersection": 0.0014114157909997371,
+        "model_all_nine": 0.0014114157909997371,
+        "oracle_two": 0.0014114157909997371,
+        "oracle_nine": 0.0014114157909997371
+      }
+    },
+    {
+      "family": "variational",
+      "seed": 1962408,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.0010584834279561716,
+        "structured_cut|direct": 0.002775807314448474
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|structured_cut"
+      },
+      "loss": {
+        "direct": 0.0009688582165905705,
+        "model_two": 0.0009688582165905705,
+        "calibrated_two": 0.0009688582165905705,
+        "intersection": 0.0009688582165905705,
+        "model_all_nine": 0.0009688582165905705,
+        "oracle_two": 0.0009688582165905705,
+        "oracle_nine": 0.0009379273502167691
+      }
+    },
+    {
+      "family": "variational",
+      "seed": 1962409,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.001420160393893492,
+        "structured_cut|direct": 0.012498218400009446
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.001357726505762848,
+        "model_two": 0.001357726505762848,
+        "calibrated_two": 0.001357726505762848,
+        "intersection": 0.001357726505762848,
+        "model_all_nine": 0.001357726505762848,
+        "oracle_two": 0.001357726505762848,
+        "oracle_nine": 0.001357726505762848
+      }
+    },
+    {
+      "family": "variational",
+      "seed": 1962409,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.0011385829273869291,
+        "structured_cut|direct": 0.0028923200136789654
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|structured_cut"
+      },
+      "loss": {
+        "direct": 0.00107511684225397,
+        "model_two": 0.00107511684225397,
+        "calibrated_two": 0.00107511684225397,
+        "intersection": 0.00107511684225397,
+        "model_all_nine": 0.00107511684225397,
+        "oracle_two": 0.00107511684225397,
+        "oracle_nine": 0.0009561778551946369
+      }
+    },
+    {
+      "family": "modular",
+      "seed": 1962410,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.0028807570647076727,
+        "structured_cut|direct": 0.011255120360618976
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0019309208460023197,
+        "model_two": 0.0019309208460023197,
+        "calibrated_two": 0.0019309208460023197,
+        "intersection": 0.0019309208460023197,
+        "model_all_nine": 0.0019309208460023197,
+        "oracle_two": 0.0019309208460023197,
+        "oracle_nine": 0.0019309208460023197
+      }
+    },
+    {
+      "family": "modular",
+      "seed": 1962410,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.00825659616430142,
+        "structured_cut|direct": 0.00408896139171425
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "structured_cut|direct",
+        "intersection": "structured_cut|direct",
+        "model_all_nine": "structured_cut|structured_cut",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|structured_cut"
+      },
+      "loss": {
+        "direct": 0.006125683549551129,
+        "model_two": 0.0033559534093433223,
+        "calibrated_two": 0.0033559534093433223,
+        "intersection": 0.0033559534093433223,
+        "model_all_nine": 0.0005020256129272518,
+        "oracle_two": 0.0033559534093433223,
+        "oracle_nine": 0.0005020256129272518
+      }
+    },
+    {
+      "family": "modular",
+      "seed": 1962411,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.005629604195773272,
+        "structured_cut|direct": 0.007195128598744808
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0019044919273549234,
+        "model_two": 0.0019044919273549234,
+        "calibrated_two": 0.0019044919273549234,
+        "intersection": 0.0019044919273549234,
+        "model_all_nine": 0.0019044919273549234,
+        "oracle_two": 0.0019044919273549234,
+        "oracle_nine": 0.0019044919273549234
+      }
+    },
+    {
+      "family": "modular",
+      "seed": 1962411,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.014244723661778314,
+        "structured_cut|direct": 0.003701847660140786
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "structured_cut|direct",
+        "intersection": "structured_cut|direct",
+        "model_all_nine": "structured_cut|structured_cut",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|structured_cut"
+      },
+      "loss": {
+        "direct": 0.005807407897708013,
+        "model_two": 0.003170618395887723,
+        "calibrated_two": 0.003170618395887723,
+        "intersection": 0.003170618395887723,
+        "model_all_nine": 0.00047498377844758325,
+        "oracle_two": 0.003170618395887723,
+        "oracle_nine": 0.00047498377844758325
+      }
+    },
+    {
+      "family": "modular",
+      "seed": 1962412,
+      "profile": "left",
+      "upper": {
+        "direct|direct": 0.00582508770621082,
+        "structured_cut|direct": 0.0070973999777071035
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "direct|direct",
+        "calibrated_two": "direct|direct",
+        "intersection": "direct|direct",
+        "model_all_nine": "direct|direct",
+        "oracle_two": "direct|direct",
+        "oracle_nine": "direct|direct"
+      },
+      "loss": {
+        "direct": 0.0013263052541499579,
+        "model_two": 0.0013263052541499579,
+        "calibrated_two": 0.0013263052541499579,
+        "intersection": 0.0013263052541499579,
+        "model_all_nine": 0.0013263052541499579,
+        "oracle_two": 0.0013263052541499579,
+        "oracle_nine": 0.0013263052541499579
+      }
+    },
+    {
+      "family": "modular",
+      "seed": 1962412,
+      "profile": "center",
+      "upper": {
+        "direct|direct": 0.01305286391468151,
+        "structured_cut|direct": 0.0019842038349919973
+      },
+      "chosen": {
+        "direct": "direct|direct",
+        "model_two": "structured_cut|direct",
+        "calibrated_two": "structured_cut|direct",
+        "intersection": "structured_cut|direct",
+        "model_all_nine": "structured_cut|structured_cut",
+        "oracle_two": "structured_cut|direct",
+        "oracle_nine": "structured_cut|structured_cut"
+      },
+      "loss": {
+        "direct": 0.00272455531765236,
+        "model_two": 0.0014830210519974187,
+        "calibrated_two": 0.0014830210519974187,
+        "intersection": 0.0014830210519974187,
+        "model_all_nine": 0.00043050278413414355,
+        "oracle_two": 0.0014830210519974187,
+        "oracle_nine": 0.00043050278413414355
+      }
+    }
+  ]
+}

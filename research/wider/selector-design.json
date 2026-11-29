@@ -1,0 +1,10 @@
+{
+  "panel": "All width/seed/regime/profile combinations in bridge-design.json, no outcome-based exclusions.",
+  "budget": 12000,
+  "caps": [8, 32, 128],
+  "primary_cap": 32,
+  "rule": "Switch to the fixed Jeffreys-ledger pooled cut if the upper bound on cut minus shared-direct population MSE is below -1e-10, else use shared direct. Separately report certified direct and unresolved cases.",
+  "information": "Use compiled circuits, two target polynomials, shared-direct parity masks, integer class counts and the declared noise model. Sparse adjoints bound noisy class/sign means and the raw direct noise shift. No ideal target value, exact evolution labels or physical pilot shots enter decisions.",
+  "secondary": "Assess the previously fixed map-only and map-and-preparation guards, conditional on switched cases with circuit seeds as clusters. Report interval coverage against the independent population evaluator, policy MSE and classical cost for every width.",
+  "interpretation": "Fixed designed synthetic panel. Statistical claims about natural circuits or device calibrations need separate sampling and evidence."
+}

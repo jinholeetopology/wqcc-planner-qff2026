@@ -1,0 +1,29 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+
+{\sffamily\small Wider WQCC circuits\enspace /\enspace Reading note}\par
+\vspace{5mm}{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Optimal allocation across strata\par}
+\vspace{3mm}Jerzy Neyman\quad 1934\par
+\textit{On the Two Different Aspects of the Representative Method: The Method of Stratified Sampling and the Method of Purposive Selection}\par
+\topic{Contribution}
+Neyman analyzed the precision of probability samples drawn from distinct population strata. Randomization within strata supports a sampling-based calculation of uncertainty. The distribution of a fixed total sample across strata can materially change that uncertainty.
+\topic{Method}
+In modern notation, a weighted mean of independent stratum means has an allocation-dependent variance term $\sum_h W_h^2\sigma_h^2/n_h$. At equal unit costs, Cauchy--Schwarz gives a lower bound $(\sum_h W_h\sigma_h)^2/B$ when $\sum_h n_h=B$. Real-valued allocations attain it when $n_h$ is proportional to $W_h\sigma_h$. Finite-population corrections in sampling without replacement add an allocation-independent term here.
+\topic{Application to WQCC}
+In the new two-stream example a quantum measurement is conditioned on a recorded, equally probable branch. The two conditional signs have opposite means and equal variances, so the real-valued optimum splits the shots equally. At odd total budgets one must round the counts, changing the comparison to direct measurement. The manuscript derives and verifies the resulting alternation of strict wins and losses. Neyman's allocation principle supplies the continuous baseline.
+\topic{Edition}
+The paper appeared in the \emph{Journal of the Royal Statistical Society}, volume 97, no.~4. The archived scan starts on journal page 558 and extends through discussion on page 625.
+\vspace{2mm}\small\href{https://doi.org/10.1111/j.2397-2335.1934.tb04184.x}{Publisher record}\quad\textbar\quad\href{https://www.stat.cmu.edu/~brian/905-2008/papers/neyman-1934-jrss.pdf}{University-hosted scan}
+\end{document}

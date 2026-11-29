@@ -1,0 +1,55 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - Quantum Circuit Cutting with Maximum Likelihood Tomography},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2020\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright Quantum Circuit Cutting with Maximum Likelihood Tomography\par}
+\vspace{7pt}
+{\small\raggedright Michael A. Perlin, Zain H. Saleem, Martin Suchara, James C. Osborn\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright How can noisy fragment counts yield a physical output distribution?\par}
+
+\notesection{Contribution}
+Perlin and colleagues introduce maximum likelihood fragment tomography. They use
+physical constraints on each fragment model to produce a nonnegative, normalized
+distribution after recombination. In their circuit simulations with finite sampling,
+this method gave lower distribution infidelity than the direct cutting reconstruction on
+the tested examples. Their numerical comparison isolates shot noise.
+
+\notesection{Method}
+The cut endpoints are quantum inputs or outputs of a fragment. Ordinary measured output
+bits serve as classical labels. This gives a block-diagonal Choi representation whose
+blocks can be estimated with tomography. Direct linear inversion can yield negative
+eigenvalues. The authors adjust the estimated spectrum under positivity and
+normalization constraints, then contract the resulting fragment tensors across the cuts.
+Enforcing consistency before contraction allows data from different boundary settings to
+constrain the same local model.
+
+\notesection{Relevance to the WQCC experiment}
+A physical reconstructed distribution is valuable when a task requires probabilities.
+WQCC instead scores the errors of two expectation values. A constrained estimator can
+change both bias and variance, so the relevant comparison is the final observable RMSE,
+including the shots needed for fragment tomography. Lower distribution infidelity alone
+does not determine the outcome of that comparison.
+
+\notesection{Source}
+{\small\raggedright Secs. III--IV, Figs. 2--5 and the shot-noise comparisons in Fig. 5.\par
+\href{https://arxiv.org/abs/2005.12702v4}{arXiv:2005.12702v4}\enspace$\cdot$\enspace\href{https://doi.org/10.1038/s41534-021-00390-6}{Published article}\par}
+\end{document}

@@ -1,0 +1,31 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill Pooled parity measurements}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}A Class of Statistics with Asymptotically Normal Distribution\par}
+\vspace{3mm}{\small Wassily Hoeffding\par\textit{Annals of Mathematical Statistics 19(3), 293--325 (1948).}\par}
+\vspace{4mm}{\itshape How can one shot stream estimate a power of its mean without bias?\par}
+\topic{Contribution}Hoeffding studies estimators obtained by averaging a kernel over distinct observations. For independent observations with a common law, each kernel evaluation has the desired population expectation. The paper derives finite-sample variance formulas and asymptotic normality under suitable nondegeneracy conditions.
+\topic{Method}For a symmetric kernel $h$ of order $r$ and $n\ge r$ observations, take the arithmetic mean of $h(X_{i_1},\ldots,X_{i_r})$ over all $r$-subsets. Two summands can have nonzero covariance when their subsets overlap. Counting pairs by the number of shared indices groups the variance into at most $r$ nonzero overlap classes.
+\topic{Application to WQCC}Let each independent parity shot $X_i$ take values $\pm1$ with mean $\mu$. For the product kernel of order two, the estimate of $\mu^2$ and its exact variance reduce to
+\[
+ U_2=\frac{(\sum_i X_i)^2-n}{n(n-1)},\qquad
+ \operatorname{Var}(U_2)=\frac{4\mu^2(1-\mu^2)}{n}
+             +\frac{2(1-\mu^2)^2}{n(n-1)} .
+\]
+Thus one recorded sum suffices. At $\mu=0$, the leading $1/n$ term vanishes and the quadratic term accounts for the entire variance. At least two independent shots from the same distribution are required.
+\topic{Where to look}Section~5 gives the finite-sample variance analysis. The original article and the 1992 reprint are linked below.
+\par\vspace{2mm}{\small \href{https://doi.org/10.1214/aoms/1177730196}{1948 journal article}\quad\textbar\quad\href{https://doi.org/10.1007/978-1-4612-0919-5_20}{1992 Springer reprint}}
+\end{document}

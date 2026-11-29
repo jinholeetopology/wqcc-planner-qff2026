@@ -1,0 +1,29 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill Two independent fragments}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}On the Exact Variance of Products\par}
+\vspace{3mm}{\small Leo A. Goodman\par\textit{Journal of the American Statistical Association 55(292), 708--713 (1960).}\par}
+\vspace{4mm}{\itshape How much sampling error can a first-order product estimate miss?\par}
+\topic{Contribution}Goodman derives the variance of a product of two random variables and compares several estimators of a product of population means. In the independent case he also constructs an unbiased estimator of the product variance. With dependence, the calculation uses mixed central moments.
+\topic{Method}For independent $X$ and $Y$ with means $a,b$ and variances $u,v$, independence factors the second moment of $XY$. Subtracting $a^2b^2$ yields
+\[
+  \operatorname{Var}(XY)=(a^2+u)(b^2+v)-a^2b^2=a^2v+b^2u+uv.
+\]
+A linear approximation keeps the first two terms. The extra term $uv$ persists whenever both factors fluctuate, even if both population means vanish.
+\topic{Application to WQCC}A two-fragment reconstruction may multiply independent sample means of parity measurements. With fixed shot counts $n_1,n_2$ and true fragment means $a,b$, their variances are $u=(1-a^2)/n_1$ and $v=(1-b^2)/n_2$. For $a=b=0$ the product variance is exactly $1/(n_1n_2)$. A planner using only first derivatives would assign zero variance in this case. If two parity masks are extracted from the same shots, their dependence requires a joint-moment calculation.
+\topic{Where to look}Section~2, equations (2), (3) and (5), gives the exact variance, the approximation and an unbiased estimator. Section~3 treats dependent inputs.
+\par\vspace{2mm}{\small \href{https://doi.org/10.1080/01621459.1960.10483369}{1960 journal article}\quad\textbar\quad\href{https://www.cs.cmu.edu/~cga/var/2281592.pdf}{Journal scan}}
+\end{document}

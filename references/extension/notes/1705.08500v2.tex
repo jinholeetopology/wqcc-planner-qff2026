@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C3\enspace /\enspace Cut or direct execution}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Selective Classification for Deep Neural Networks\par}
+\vspace{3mm}{\small Yonatan Geifman and Ran El-Yaniv\par}
+\vspace{5mm}{\itshape How can a model decide when to abstain while quantifying error?\par}
+\topic{Contribution}Geifman and El-Yaniv construct a rule that trades prediction coverage for a high-probability bound on the error rate among accepted inputs. Calibration uses labeled examples distinct from those used to train the classifier. The study evaluates both the achievable coverage and the validity of selective risk control on image classification tasks.
+\topic{Method}Rank examples by a fixed confidence function. For each candidate threshold, count accepted calibration examples and classification errors among them. A one-sided binomial bound controls selective risk. The search procedure accounts for testing several thresholds. The result is a deployed selector that can reject a new input. Its error guarantee refers to the conditional population of accepted inputs under the sampling assumptions.
+\topic{Application to WQCC}For circuit cutting, the analogous outcome is whether switching worsens observable MSE on a matched hardware profile. If two profiles use the same logical circuit, treating them as two independent calibration units can overstate the evidence. Cluster the decisions by circuit and specify whether any harmful switch counts as failure. Frequency of error and size of the MSE increase are separate quantities.
+\topic{Where to look}Secs. 2--5, Algorithm 1 and Theorem 3.2.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/1705.08500v2}{arXiv:1705.08500v2}}
+\end{document}

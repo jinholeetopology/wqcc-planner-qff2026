@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C3\enspace /\enspace Cut or direct execution}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Quantum Divide and Compute: Exploring The Effect of Different Noise Sources\par}
+\vspace{3mm}{\small Thomas Ayral, François-Marie Le Régent, Zain Saleem, Yuri Alexeev and Martin Suchara\par}
+\vspace{5mm}{\itshape Which physical errors change the benefit of fragmenting a circuit?\par}
+\topic{Contribution}The authors study how readout error, imperfect gates and decoherence affect a divide-and-compute procedure. They connect numerical noise models to earlier measurements on IBM's Johannesburg device and compare success probabilities across fragment and problem sizes. This gives physical examples where fragment size and noise source both matter.
+\topic{Method}The paper derives a reconstruction of output probabilities from the measured fragments of a wire-cut circuit. To diagnose the source of error, the authors model device processes on a classical simulator, vary individual noise contributions, and compare reconstructed success probabilities with those from other fragment choices. They also discuss the classical cost in relation to tensor-network contraction.
+\topic{Application to WQCC}A switch rule should be evaluated by varying the noise map at fixed logical circuit and fixed total resources. The source's task metric is an output success probability. For WQCC, the relevant comparison is the signed difference in expected squared observable error between cut and direct execution. A favorable result under one noise source does not establish a rule across circuit families or device conditions.
+\topic{Where to look}Methods, numerical results by noise source, and discussion of homogeneous and heterogeneous computation.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2102.03788v1}{arXiv:2102.03788v1}\quad\textbar\quad \href{https://doi.org/10.1007/s42979-021-00508-9}{Journal article}}
+\end{document}

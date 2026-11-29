@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C3 / Cut or direct execution}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Fixed-Sequence Confidence-Interval Calibration for Finite-Sample Selective Risk Control\par}
+\vspace{3mm}{\small Sijin Dong, Xinyu Hao and Hiroyuki Shinnou\par\vspace{1mm}Stats 9(5), Article 109, 2026\par}
+\vspace{4mm}{\itshape How permissive can an acceptance rule be at a specified error rate?\par}
+\topic{Contribution}Dong and colleagues calibrate an uncertainty threshold against the population error probability among accepted predictions. Their guarantee allows a decision to abstain everywhere if the calibration data cannot support the target risk. They evaluate the procedure in simulation and on two question-answering benchmarks using seven language models.
+\topic{Method}Fix an ordered sequence of thresholds independently of the calibration sample, then proceed from strict to permissive. At each threshold, count accepted observations and their binary errors. Conditional on the accepted count, the error count is binomial for independent, identically distributed observations. Certify each threshold with a one-sided Hoeffding or Clopper--Pearson bound and stop at the first failure. Selecting an unsafe threshold requires certifying the first unsafe candidate, whose error probability is already controlled.
+\topic{Application to WQCC}A planner could order increasingly permissive switching rules using a score trained on separate circuits. For each calibration circuit, count a harm if any switched map exceeds the chosen mean squared error tolerance. The WQCC experiment tests three rules simultaneously with a Bonferroni correction and chooses among all eligible rules. Fixed-sequence testing would select the last rule in the certified prefix.
+\topic{Where to look}Algorithm 1, Theorems 1--2 and Section 3.5 explain calibration, the sampling assumptions and the effect of threshold order.\par
+\vspace{2mm}{\small \href{https://doi.org/10.3390/stats9050109}{Open-access article and full text}}
+\end{document}

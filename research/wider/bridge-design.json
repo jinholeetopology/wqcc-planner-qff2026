@@ -1,0 +1,19 @@
+{
+  "description": "Locally frozen controlled single-CX bridge transfer experiment, defined before scoring. Native geometry is an open line. Both estimators use the same fixed physical placement and channel after compilation.",
+  "widths": [6, 8],
+  "seeds": [621901, 621902, 621903, 621904, 621905, 621906],
+  "regimes": {
+    "polarized": [0.15, 0.50],
+    "tilted": [0.90, 1.35]
+  },
+  "circuit": "Generate independent uniform variates from seed + 1000*width. Initial Ry angles interpolate over the regime interval. Left-half forward CX ladder then right-half reverse CX ladder, one central CX left->right, then a forward CX ladder on the right. End with independent Ry analyzers in [-0.12,0.12]. Use the same latent angles in both regimes.",
+  "observables": ["endpoint ZZ", "mean Z across the whole circuit"],
+  "profiles": ["uniform_low", "bridge_056", "internal_056", "bridge_120", "internal_120"],
+  "noise": "All edges p=.003 except the specified hot edge with p=.056 or .120. Internal hotspot uses (0,1). One-qubit depolarization .0005*(1+.1*q) on x/sx. Symmetric readout .005*(1+.1*q). No idle/reset errors. Parameters p refer to Qiskit depolarizing strength.",
+  "arms": "Direct: shared all-Z bitstrings, 12000. Cut: exact Qiskit QPD of exactly the central CX for both targets, reuse native-circuit-plus-mask classes using C2's no-pilot Jeffreys allocation and distinct-shot reconstruction, 12000 total. Runtime backend and population evaluator use exactly the same physical edge rates. The single bridge is cut on both targets.",
+  "allocation": "No observation or population moments enter either ledger. Optimizer level 1 pinned to original physical sites; use same compiler for full and fragment circuits.",
+  "forced_fallback": "Track any infeasible cut, score it as direct. Publish every seed and profile.",
+  "primary": "Equal weight mean target MSE per case, means across the six seeds within each width/regime/profile. Delta = cut risk - direct risk; compare reductions in squared bias to the extra sampling variance.",
+  "decision_checks": ["always direct", "cut if central edge is hot", "cut if central edge is hot and preparation regime is polarized"],
+  "raw_check": "Run each arm with 12000 actual Aer shots on first polarized seed at bridge_056 for each width. One independent realization per arm. Compare ideal QPD means to full-circuit statevector on every circuit. Distinct outcomes and variance across the finite budget are integrated analytically for the primary population metric."
+}

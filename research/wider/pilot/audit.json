@@ -1,0 +1,13 @@
+{
+  "n_circuits": 512,
+  "replay_pairs": 20,
+  "replay_arms": 40,
+  "paired_physical_shots": 480000,
+  "standalone_or_reused_pilot_shots": 47872,
+  "independent_risk_checks": 6,
+  "max_original_risk_discrepancy": 0.0,
+  "max_binomial_discrepancy": 2.6645352591003757e-15,
+  "grouped_feasible_checked": 360,
+  "grouped_mag_variance_lower": 360,
+  "grouped_variance_saving_reversed_by_bias": 17
+}

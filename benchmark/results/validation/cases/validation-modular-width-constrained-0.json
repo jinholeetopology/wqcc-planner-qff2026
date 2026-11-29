@@ -1,0 +1,1076 @@
+{
+  "case_id": "validation-modular-width-constrained-0",
+  "planning_failures": {},
+  "plans": {
+    "starter": {
+      "choices": {
+        "primary": "auto_cut",
+        "magnetization_z": "auto_cut"
+      },
+      "target_shots": {
+        "primary": 5940,
+        "magnetization_z": 6060
+      },
+      "experiments": 84,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 3,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 11880
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 12120
+        }
+      }
+    },
+    "workbook_average": {
+      "choices": {
+        "primary": "auto_cut",
+        "magnetization_z": "auto_cut"
+      },
+      "target_shots": {
+        "primary": 5940,
+        "magnetization_z": 6060
+      },
+      "experiments": 84,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 3,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 11880
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 12120
+        }
+      }
+    },
+    "calibrated_mean": {
+      "choices": {
+        "primary": "auto_cut",
+        "magnetization_z": "auto_cut"
+      },
+      "target_shots": {
+        "primary": 5940,
+        "magnetization_z": 6060
+      },
+      "experiments": 84,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 3,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 11880
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 12120
+        }
+      }
+    },
+    "edge": {
+      "choices": {
+        "primary": "auto_cut",
+        "magnetization_z": "auto_cut"
+      },
+      "target_shots": {
+        "primary": 5940,
+        "magnetization_z": 6060
+      },
+      "experiments": 84,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 3,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 11880
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 1.5481675374291395,
+          "shot_weighted_two_qubit_gates": 12120
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 3525154181,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.27557878024618576,
+          "sampling_interval": [
+            0.12343113078964062,
+            0.4383646489278264
+          ],
+          "sampling_standard_error_approx": 0.014464247988527522,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 827039469,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.001507623025228882
+        },
+        "magnetization_z": {
+          "estimate": 0.45445628300935254,
+          "sampling_interval": [
+            0.023695641730398925,
+            0.8347617821943643
+          ],
+          "sampling_standard_error_approx": 0.01938365479527241,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3884665700,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00046975904774813676
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009886910364885094,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 3525154181,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.27557878024618576,
+          "sampling_interval": [
+            0.12343113078964062,
+            0.4383646489278264
+          ],
+          "sampling_standard_error_approx": 0.014464247988527522,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 827039469,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.001507623025228882
+        },
+        "magnetization_z": {
+          "estimate": 0.45445628300935254,
+          "sampling_interval": [
+            0.023695641730398925,
+            0.8347617821943643
+          ],
+          "sampling_standard_error_approx": 0.01938365479527241,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3884665700,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00046975904774813676
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009886910364885094,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 3525154181,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.27557878024618576,
+          "sampling_interval": [
+            0.12343113078964062,
+            0.4383646489278264
+          ],
+          "sampling_standard_error_approx": 0.014464247988527522,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 827039469,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.001507623025228882
+        },
+        "magnetization_z": {
+          "estimate": 0.45445628300935254,
+          "sampling_interval": [
+            0.023695641730398925,
+            0.8347617821943643
+          ],
+          "sampling_standard_error_approx": 0.01938365479527241,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3884665700,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00046975904774813676
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009886910364885094,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 3525154181,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.27557878024618576,
+          "sampling_interval": [
+            0.12343113078964062,
+            0.4383646489278264
+          ],
+          "sampling_standard_error_approx": 0.014464247988527522,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 827039469,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.001507623025228882
+        },
+        "magnetization_z": {
+          "estimate": 0.45445628300935254,
+          "sampling_interval": [
+            0.023695641730398925,
+            0.8347617821943643
+          ],
+          "sampling_standard_error_approx": 0.01938365479527241,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3884665700,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00046975904774813676
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009886910364885094,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 886170291,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2664899836593562,
+          "sampling_interval": [
+            0.11492726907160165,
+            0.4281125161747619
+          ],
+          "sampling_standard_error_approx": 0.014488827074152211,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 4217220876,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0022960310463568867
+        },
+        "magnetization_z": {
+          "estimate": 0.4543822657678411,
+          "sampling_interval": [
+            0.019645051412875442,
+            0.8349369893990699
+          ],
+          "sampling_standard_error_approx": 0.019457559654037178,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 815387951,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0004729730146606382
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013845020305087625,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 886170291,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2664899836593562,
+          "sampling_interval": [
+            0.11492726907160165,
+            0.4281125161747619
+          ],
+          "sampling_standard_error_approx": 0.014488827074152211,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 4217220876,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0022960310463568867
+        },
+        "magnetization_z": {
+          "estimate": 0.4543822657678411,
+          "sampling_interval": [
+            0.019645051412875442,
+            0.8349369893990699
+          ],
+          "sampling_standard_error_approx": 0.019457559654037178,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 815387951,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0004729730146606382
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013845020305087625,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 886170291,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2664899836593562,
+          "sampling_interval": [
+            0.11492726907160165,
+            0.4281125161747619
+          ],
+          "sampling_standard_error_approx": 0.014488827074152211,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 4217220876,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0022960310463568867
+        },
+        "magnetization_z": {
+          "estimate": 0.4543822657678411,
+          "sampling_interval": [
+            0.019645051412875442,
+            0.8349369893990699
+          ],
+          "sampling_standard_error_approx": 0.019457559654037178,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 815387951,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0004729730146606382
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013845020305087625,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 886170291,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2664899836593562,
+          "sampling_interval": [
+            0.11492726907160165,
+            0.4281125161747619
+          ],
+          "sampling_standard_error_approx": 0.014488827074152211,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 4217220876,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0022960310463568867
+        },
+        "magnetization_z": {
+          "estimate": 0.4543822657678411,
+          "sampling_interval": [
+            0.019645051412875442,
+            0.8349369893990699
+          ],
+          "sampling_standard_error_approx": 0.019457559654037178,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 815387951,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0004729730146606382
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013845020305087625,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 4285055020,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.28477836364766773,
+          "sampling_interval": [
+            0.12827580171922318,
+            0.4531317573999543
+          ],
+          "sampling_standard_error_approx": 0.014664367431629206,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3511290211,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0008778502744414709
+        },
+        "magnetization_z": {
+          "estimate": 0.4368549970265411,
+          "sampling_interval": [
+            0.008139396084110701,
+            0.8104990969232336
+          ],
+          "sampling_standard_error_approx": 0.01962500999621496,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2991992489,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0015425422391371509
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.001210196256789311,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 4285055020,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.28477836364766773,
+          "sampling_interval": [
+            0.12827580171922318,
+            0.4531317573999543
+          ],
+          "sampling_standard_error_approx": 0.014664367431629206,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3511290211,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0008778502744414709
+        },
+        "magnetization_z": {
+          "estimate": 0.4368549970265411,
+          "sampling_interval": [
+            0.008139396084110701,
+            0.8104990969232336
+          ],
+          "sampling_standard_error_approx": 0.01962500999621496,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2991992489,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0015425422391371509
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.001210196256789311,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 4285055020,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.28477836364766773,
+          "sampling_interval": [
+            0.12827580171922318,
+            0.4531317573999543
+          ],
+          "sampling_standard_error_approx": 0.014664367431629206,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3511290211,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0008778502744414709
+        },
+        "magnetization_z": {
+          "estimate": 0.4368549970265411,
+          "sampling_interval": [
+            0.008139396084110701,
+            0.8104990969232336
+          ],
+          "sampling_standard_error_approx": 0.01962500999621496,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2991992489,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0015425422391371509
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.001210196256789311,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 4285055020,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.28477836364766773,
+          "sampling_interval": [
+            0.12827580171922318,
+            0.4531317573999543
+          ],
+          "sampling_standard_error_approx": 0.014664367431629206,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3511290211,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0008778502744414709
+        },
+        "magnetization_z": {
+          "estimate": 0.4368549970265411,
+          "sampling_interval": [
+            0.008139396084110701,
+            0.8104990969232336
+          ],
+          "sampling_standard_error_approx": 0.01962500999621496,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2991992489,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0015425422391371509
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.001210196256789311,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 3633694195,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2953958693073504,
+          "sampling_interval": [
+            0.13821143209799436,
+            0.46340411681735444
+          ],
+          "sampling_standard_error_approx": 0.014766372127769689,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1021045370,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0003614193573331264
+        },
+        "magnetization_z": {
+          "estimate": 0.4577440558046171,
+          "sampling_interval": [
+            0.029632734315823958,
+            0.842079642127012
+          ],
+          "sampling_standard_error_approx": 0.019411393340674463,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2839796385,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00033805061227317157
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00034973498480314895,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 3633694195,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2953958693073504,
+          "sampling_interval": [
+            0.13821143209799436,
+            0.46340411681735444
+          ],
+          "sampling_standard_error_approx": 0.014766372127769689,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1021045370,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0003614193573331264
+        },
+        "magnetization_z": {
+          "estimate": 0.4577440558046171,
+          "sampling_interval": [
+            0.029632734315823958,
+            0.842079642127012
+          ],
+          "sampling_standard_error_approx": 0.019411393340674463,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2839796385,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00033805061227317157
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00034973498480314895,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 3633694195,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2953958693073504,
+          "sampling_interval": [
+            0.13821143209799436,
+            0.46340411681735444
+          ],
+          "sampling_standard_error_approx": 0.014766372127769689,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1021045370,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0003614193573331264
+        },
+        "magnetization_z": {
+          "estimate": 0.4577440558046171,
+          "sampling_interval": [
+            0.029632734315823958,
+            0.842079642127012
+          ],
+          "sampling_standard_error_approx": 0.019411393340674463,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2839796385,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00033805061227317157
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00034973498480314895,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 3633694195,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.2953958693073504,
+          "sampling_interval": [
+            0.13821143209799436,
+            0.46340411681735444
+          ],
+          "sampling_standard_error_approx": 0.014766372127769689,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1021045370,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0003614193573331264
+        },
+        "magnetization_z": {
+          "estimate": 0.4577440558046171,
+          "sampling_interval": [
+            0.029632734315823958,
+            0.842079642127012
+          ],
+          "sampling_standard_error_approx": 0.019411393340674463,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2839796385,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.00033805061227317157
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00034973498480314895,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 3489982849,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.26950315212420717,
+          "sampling_interval": [
+            0.11957439174640183,
+            0.4305403800236438
+          ],
+          "sampling_standard_error_approx": 0.014301260392643246,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1828785945,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0020163467370638956
+        },
+        "magnetization_z": {
+          "estimate": 0.5015483903304505,
+          "sampling_interval": [
+            0.05398563388656217,
+            0.8833906266330115
+          ],
+          "sampling_standard_error_approx": 0.01920602493703849,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 431155980,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0006460839657199312
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013312153513919134,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 3489982849,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.26950315212420717,
+          "sampling_interval": [
+            0.11957439174640183,
+            0.4305403800236438
+          ],
+          "sampling_standard_error_approx": 0.014301260392643246,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1828785945,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0020163467370638956
+        },
+        "magnetization_z": {
+          "estimate": 0.5015483903304505,
+          "sampling_interval": [
+            0.05398563388656217,
+            0.8833906266330115
+          ],
+          "sampling_standard_error_approx": 0.01920602493703849,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 431155980,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0006460839657199312
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013312153513919134,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 3489982849,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.26950315212420717,
+          "sampling_interval": [
+            0.11957439174640183,
+            0.4305403800236438
+          ],
+          "sampling_standard_error_approx": 0.014301260392643246,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1828785945,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0020163467370638956
+        },
+        "magnetization_z": {
+          "estimate": 0.5015483903304505,
+          "sampling_interval": [
+            0.05398563388656217,
+            0.8833906266330115
+          ],
+          "sampling_standard_error_approx": 0.01920602493703849,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 431155980,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0006460839657199312
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013312153513919134,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 3489982849,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.26950315212420717,
+          "sampling_interval": [
+            0.11957439174640183,
+            0.4305403800236438
+          ],
+          "sampling_standard_error_approx": 0.014301260392643246,
+          "confidence": 0.975,
+          "physical_shots": 5940,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1828785945,
+          "ideal_reference": 0.31440690182357967,
+          "squared_error": 0.0020163467370638956
+        },
+        "magnetization_z": {
+          "estimate": 0.5015483903304505,
+          "sampling_interval": [
+            0.05398563388656217,
+            0.8833906266330115
+          ],
+          "sampling_standard_error_approx": 0.01920602493703849,
+          "confidence": 0.975,
+          "physical_shots": 6060,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 431155980,
+          "ideal_reference": 0.4761302085363109,
+          "squared_error": 0.0006460839657199312
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0013312153513919134,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 3
+      },
+      "replay_source": "starter"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - Evaluating Quantum Wire Cutting for QAOA: Performance Benchmarks in Ideal and Noisy Environments},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2026\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright Evaluating Quantum Wire Cutting for QAOA: Performance Benchmarks in Ideal and Noisy Environments\par}
+\vspace{7pt}
+{\small\raggedright Michel Meulen, Niels M. P. Neumann, Jasper Verbree\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright What happens when the total shot budget stays fixed as the number of cuts grows?\par}
+
+\notesection{Contribution}
+Meulen, Neumann and Verbree compare three wire-cutting prescriptions at equal shot
+budgets. The randomized Clifford scheme gives the smallest Hellinger distance in their
+method comparison. They then carry that scheme into a separate QAOA simulation. On their
+noisy MaxCut examples, cutting reduced the frequency of finding an optimal solution. The
+two findings concern different experiments and different accuracy measures.
+
+\notesection{Method}
+The first experiment varies the shot count for Pauli cutting, randomized Clifford
+cutting, and a random-rotation variant. The second considers graphs with 7, 10 and 12
+vertices. A width limit of five qubits requires one, two, and three wire cuts
+respectively. Cut and uncut circuits are simulated under ideal conditions and under a
+noise model derived from IBM Brisbane. At total budgets of 2,000 to 4,000 shots, each
+additional fragment configuration competes for the same samples. In the reported noisy
+trials the largest cut instance never yielded the correct outcome.
+
+\notesection{Relevance to the WQCC experiment}
+This is a precedent for a cut plan losing accuracy under a shared budget. WQCC compares
+gate-cut plans by observable RMSE. The closest transferable design choice is to hold
+total shots constant, then report the settings and shots per target alongside each
+result.
+
+\notesection{Source}
+{\small\raggedright Secs. 3--4, Table 1 and Figs. 4--5 for the two experiments.\par
+\href{https://arxiv.org/abs/2602.03482v1}{arXiv:2602.03482v1}\par}
+\end{document}

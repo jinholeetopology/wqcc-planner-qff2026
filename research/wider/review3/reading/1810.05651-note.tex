@@ -1,0 +1,34 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,microtype}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.46em}
+\pagestyle{empty}
+\begin{document}
+\textsc{WQCC Planner \(\,\vert\,\) Research reading note}
+
+{\LARGE\bfseries Detecting changes across calibration blocks\par}
+\vspace{0.35em}
+Kenneth Rudinger, Timothy Proctor, Dylan Langharst, Mohan Sarovar, Kevin Young, and Robin Blume-Kohout.
+\emph{Probing context-dependent errors in quantum processors.}
+Physical Review X \textbf{9}, 021045 (2019).
+\href{https://arxiv.org/abs/1810.05651}{arXiv:1810.05651};
+\href{https://doi.org/10.1103/PhysRevX.9.021045}{journal article}.
+
+\section*{Contribution}
+The authors test whether repetitions of a fixed quantum circuit yield different measurement distributions under different experimental conditions. Their tests use the observed outcomes directly and do not require a fitted gate-error model. A collection of weak changes across many circuits can provide evidence even when individual circuits have too few observations to resolve the changes. Their hardware study uses a 16-qubit IBM processor and contrasts spectator activity and measurement times.
+
+\section*{Methodology}
+For a given circuit let \(n_{cx}\) count outcome \(x\) in context \(c\), \(N_c\) be the number of shots in that context, and \(N=\sum_cN_c\). Under a shared multinomial distribution the fitted probability is \(\hat p_x=\sum_c n_{cx}/N\). Allowing separate distributions gives \(\hat p_{cx}=n_{cx}/N_c\). The log-likelihood ratio statistic is
+\[
+   G^2=2\sum_{c,x:\,n_{cx}>0}n_{cx}\log(\hat p_{cx}/\hat p_x).
+\]
+With \(C\) contexts and \(K\) populated outcome categories, the usual large-sample reference under a regular null is \(\chi^2_{(C-1)(K-1)}\). The paper develops both per-circuit tests with multiplicity control and a test that sums the statistics across independent circuit data sets. The statistic grows with sample size, so the authors also quantify the magnitude of distribution changes, including through total variation distance.
+
+\section*{Application to the WQCC experiment}
+Preselect the same circuits, physical layouts, and endpoint parity outcome in every calibration block. Compare positive-parity frequencies between blocks within each circuit, interleaving policies within a block to limit order effects. For two blocks, total variation on binary parity is \(|p_1-p_2|\). This puts a measured effect on the same scale as the planner's one-percentage-point pilot stress test.
+
+Repeat independently budgeted policy executions within blocks to estimate the separate quantity of interest, the policy MSE difference. A change in parity frequency alone cannot determine the sign of that difference. Reused full and thinned views of one shot record share samples and require paired analysis. Labeling those two views as independent contexts would invalidate the multinomial comparison.
+\end{document}

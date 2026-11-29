@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C1\enspace /\enspace Observable-dependent bias}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Pauli path simulations of noisy quantum circuits beyond average-case\par}
+\vspace{3mm}{\small Guillermo González-García, J. Ignacio Cirac and Rahul Trivedi\par}
+\vspace{5mm}{\itshape When does noise suppress the proliferation of Pauli paths?\par}
+\topic{Contribution}The authors give sufficient conditions for efficient deterministic simulation of noisy expectation values outside random-circuit averages. For a two-dimensional Clifford+$T$ model, sufficient noise relative to the local density of $T$ gates makes polynomial-time approximation possible. A second construction shows how a seemingly reasonable path cutoff can give large errors in short circuits.
+\topic{Method}Expand the noisy expectation as a sum over paths of intermediate Pauli operators. Clifford layers move terms without branching. Non-Clifford rotations can create branches, and local depolarization attenuates paths. Bound the number and magnitude of paths using a condition on every sufficiently large connected set of gates. Compare the resulting tail bound against an explicit circuit for which low-weight truncation loses important cancellations.
+\topic{Application to WQCC}For a cut-plan certificate, record discarded coefficient mass along each compiled fragment. This supplies an instance-level error ledger even if the geometric $T$-density condition cannot be established. Agreement on a handful of low-depth examples gives little information about the tail for a new non-Clifford circuit.
+\topic{Where to look}Theorems 1 and 3 and Fig. 2.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2407.16068v2}{arXiv:2407.16068v2}\quad\textbar\quad \href{https://doi.org/10.22331/q-2025-05-05-1730}{Journal article}}
+\end{document}

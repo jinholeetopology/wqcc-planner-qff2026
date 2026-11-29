@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C1\enspace /\enspace Observable-dependent bias}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Mitigating large circuits with a learned small-circuit mitigator\par}
+\vspace{3mm}{\small Thi Ha Kyaw, Pablo Díez-Valle and Gaurav Saxena\par}
+\vspace{5mm}{\itshape Can an error mitigator trained on small circuits transfer to a larger cut circuit?\par}
+\topic{Contribution}The authors train a model on small circuits with computable ideal labels, apply it to individual fragment outputs, and reconstruct a larger result. Their simulations cover random circuits and a holographic Ising-chain eigensolver under a fixed shot budget. They compare against established mitigation methods and examine transfer across circuit sizes and depths.
+\topic{Method}A graph neural network takes circuit structure and noisy information as inputs and learns a correction to fragment outcome probabilities. Training labels come from ideal simulation of tractable circuits. At inference, the trained fragment mitigator is reused without a fresh noise-amplified circuit for each request. Corrected fragment outputs are combined through the reconstruction map. This separates the one-time training bill from the shot cost of a new circuit.
+\topic{Application to WQCC}A learned residual is a candidate alternative to an analytic bias score. Errors in fragment predictions can be amplified by signed reconstruction. Train and calibrate residuals on different circuits, then evaluate the final observable risk after combining fragments. Device drift and the difference between simulated and physical noise are transfer tests still needed for a WQCC deployment.
+\topic{Where to look}Secs. III--V, especially the training split, graph network and fragment-wise reconstruction.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2611.28261v1}{arXiv:2611.28261v1}}
+\end{document}

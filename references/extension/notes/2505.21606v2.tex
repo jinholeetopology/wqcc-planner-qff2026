@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C1\enspace /\enspace Observable-dependent bias}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Pauli Propagation: A Computational Framework for Simulating Quantum Systems\par}
+\vspace{3mm}{\small Manuel S. Rudolph, Tyson Jones, Yanting Teng, Armando Angrisani and Zoë Holmes\par}
+\vspace{5mm}{\itshape How can a sparse Pauli representation be propagated in practice?\par}
+\topic{Contribution}The paper organizes Pauli propagation into an executable framework and presents the Julia implementation PauliPropagation.jl. Its contribution joins the operator-level mathematics to data structures, traversal orders, truncation choices and observable evaluation, so that numerical performance can be discussed in terms of the paths actually retained.
+\topic{Method}Represent the target operator as weighted Pauli strings and propagate through the circuit in the Heisenberg picture. A Clifford gate permutes strings up to signs. A generic Pauli rotation can split an anticommuting string. The branching representation can be traversed as a tree or merged by common strings. Truncation by magnitude, weight or other criteria trades memory against accuracy. An overlap with the input state yields the target expectation.
+\topic{Application to WQCC}The WQCC extension can reuse sparse propagation while accumulating a separate bound on discarded coefficients. For a prediction of hardware-induced bias it matters whether two large ideal/noisy expansions each incur error or their signed difference stays sparse. A fast implementation of a truncated expectation does not by itself certify either case.
+\topic{Where to look}Secs. II--IV and Figs. 3--4.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2505.21606v2}{arXiv:2505.21606v2}\quad\textbar\quad \href{https://doi.org/10.1103/6vd7-l9bn}{Journal article}}
+\end{document}

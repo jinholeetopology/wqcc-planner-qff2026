@@ -1,0 +1,55 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - CutQC: Using Small Quantum Computers for Large Quantum Circuit Evaluations},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2020\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright CutQC: Using Small Quantum Computers for Large Quantum Circuit Evaluations\par}
+\vspace{7pt}
+{\small\raggedright Wei Tang, Teague Tomesh, Martin Suchara, Jeffrey Larson, Margaret Martonosi\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright How can a system find wire cuts and reconstruct useful output probabilities?\par}
+
+\notesection{Contribution}
+Tang and colleagues build CutQC, an end-to-end system that selects wire cuts, executes
+width-limited subcircuits, and reconstructs output statistics. The work identifies a
+second resource bottleneck after a quantum circuit has been made small enough to run.
+Storing or assembling all $2^n$ output probabilities can exhaust classical resources
+even when each fragment is easy to execute.
+
+\notesection{Method}
+A mixed-integer program assigns circuit operations to subcircuits subject to width and
+cut constraints and accounts for classical postprocessing cost. A cut replaces the
+quantum wire by boundary measurement and state-preparation settings. Weighted
+combinations of products of fragment outputs reconstruct the desired probabilities. The
+dynamic-definition procedure initially groups bitstrings into bins, then resolves
+selected bins in greater detail. This allows the system to concentrate classical work on
+high-probability regions. The paper evaluates the workflow with both simulations and
+quantum hardware.
+
+\notesection{Relevance to the WQCC experiment}
+WQCC requests a small set of expectation values. For a product observable, fragment data
+can often be contracted directly for that observable. A cost comparison with CutQC
+therefore needs to specify what output is materialized, whether the width bound is
+satisfied, and which measurement and classical reconstruction costs are charged.
+
+\notesection{Source}
+{\small\raggedright Secs. 3--4 and 6, particularly Fig. 5 and the dynamic-definition algorithm in Sec. 4.3.\par
+\href{https://arxiv.org/abs/2012.02333v3}{arXiv:2012.02333v3}\enspace$\cdot$\enspace\href{https://doi.org/10.1145/3445814.3446758}{Published article}\par}
+\end{document}

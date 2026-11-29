@@ -1,0 +1,53 @@
+\section{C3. Calibrating the decision to cut against direct execution}\label{sec:extension-c3}
+
+A planner can switch to a cut plan when a defective coupler separates modules and retain direct execution elsewhere. The question is how much evidence supports that switch on a new circuit. We propose counting a circuit as harmed if \emph{any} calibration map on which the rule switches increases the fixed-budget mean squared error (MSE). This treats the circuit as the statistical unit and tests the two maps as a matched intervention.
+
+\paragraph{Prior work and the proposed difference.}
+\href{https://doi.org/10.1007/s42979-021-00508-9}{Ayral et al. (2021)} studied how gate errors, readout errors and decoherence affect the success probability of fragmented circuits. \href{https://arxiv.org/abs/2604.24422v1}{Pal et al. (2026)} use low-noise connected components to select constraints for cut finding. Our experiment holds the candidate circuits fixed and compares expectation-value MSE after their final integer allocations. \href{https://arxiv.org/abs/1705.08500}{Geifman and El-Yaniv (2017)} control classification error among accepted predictions. \href{https://arxiv.org/abs/2110.01052v5}{Angelopoulos et al. (2022 preprint)} formulate calibration as multiple testing. \href{https://www.mdpi.com/2571-905x/9/5/109}{Dong, Hao and Shinnou (2026)} use one-sided binomial bounds with fixed-sequence testing for acceptance-conditioned errors. We adapt those statistical ideas to a harmful change in a two-observable plan on any switched map of the same circuit. Direct execution supplies both the fallback action and the comparison outcome.
+
+\paragraph{Finite-sample statement.}
+Let the independent draws be circuits $C_i$, each with its entire fixed panel of $H$ calibration maps. Fix $K$ candidate switch rules independently of the calibration draws. For rule $g$, let $S_g(C)$ indicate a switch on at least one map, and define
+\[
+ D_g(C)=\max_{h:\,g(C,h)=1}\{R_{\rm cut}(C,h)-R_{\rm direct}(C,h)\},
+ \qquad q_g=\Pr\{D_g(C)>\tau\mid S_g(C)=1\}.
+\]
+Here $R$ averages the two target MSEs at the specified physical budget. Only switched circuits enter this conditional probability. Let $M_g$ count switched calibration circuits and $J_g$ count those with $D_g>\tau$. Conditional on $M_g$, the latter has law $\mathrm{Binomial}(M_g,q_g)$ for identically distributed independent circuit draws. This uses no independence assumption between maps within a circuit.
+
+Use the one-sided \href{https://doi.org/10.1093/biomet/26.4.404}{Clopper--Pearson bound}
+\[
+ U_g=\mathrm{Beta}^{-1}_{1-\delta/K}(J_g+1,M_g-J_g)
+\]
+when $J_g<M_g$, and $U_g=1$ otherwise. A union bound gives simultaneous coverage of every $q_g$ with positive switch probability, at confidence $1-\delta$. Select the eligible rule ($U_g\le\alpha$) that switched on the most calibration maps. If none qualify, run direct. Thus any selected nontrivial rule controls the probability of harming a switched circuit on at least one switched map under the specified circuit law. The magnitude of harm and the conditional risk for a particular family require separate evidence. With zero harms, $U_g=1-(\delta/K)^{1/M_g}$. At $K=3$, $\delta=0.05$, certifying a 25\% limit requires 15 switched circuits even with a perfect calibration record. A 5\% limit requires 80.
+
+\paragraph{When a frequency bound also implies a mean gain.}
+Recalibrate with threshold $\tau=-a$, where $a>0$ is a minimum worthwhile gain, and suppose every switched gap has a prevalidated upper bound $b\ge0$. With equal map weights, a successful switched circuit lowers its map-averaged MSE by at least $a/H$. A failed circuit can increase it by at most $b$. Consequently a certified $q_g\le\alpha$ gives
+\[
+ \mathbb{E}\,[R_g-R_{\rm direct}\mid S_g=1]\le
+ -(1-\alpha)a/H+\alpha b.
+\]
+This expression is negative if $\alpha<a/(a+Hb)$. The factors $H$ and $b$ matter because rare but large losses can outweigh many small wins. The experiment below uses $\tau=10^{-12}$ for numerical ties. Its mean improvement is measured on the holdout.
+
+\paragraph{Fresh calibration and independent test.}
+We drew 48 calibration circuits and 24 test circuits with independent random streams. Each draw chooses a family uniformly from QAOA, spin dynamics, variational energy and modular circuits, then generates a fresh four-qubit seed. Every draw uses the same four-site line twice, moving the CX depolarizing rate 0.056 from the left to the center edge. The other two edges have rate 0.003. Both actions spend 12,000 shots across both targets. A switch uses the workbook's structured partition for the primary target and direct measurement for magnetization. The fallback measures both targets directly. The risk labels come from the synthetic channel and the exact independent-product finite-shot moment formula. A switch rule sees only the map and circuit family.
+
+The earlier eight development circuits motivated three rules. They allow cutting under both maps, only on a center hotspot, or only on a center hotspot for spin and modular circuits. The program writes the design before scoring, selects with $\alpha=0.25$ and $\delta=0.05$, and evaluates test circuits after selection. Each test root risk is the square root of averaged population MSE across the 24 circuits and their two maps.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}\hline
+Switch rule & Calibration $J/M$ & $U_g$ & Test switches$^*$ & Test root risk\\ \hline
+Direct fallback & --- & --- & 0 & 0.044922\\
+Both maps & 48/48 & 1.0000 & 48 & 0.049444\\
+Center map & 15/48 & 0.4747 & 24 & 0.036998\\
+Center, spin or modular & 0/24 & 0.1568 & 15 & \textbf{0.036573}\\ \hline
+\end{tabular}
+\end{center}
+{\small $^*$Number of switched profiles among 48 test profiles. The selected rule switched on 15 distinct test circuits with zero observed harms.}
+
+Only the last rule qualified. Its held-out mean MSE fell by 0.00068046, about 33.7\% relative to direct. The center-only rule lowered held-out mean loss despite failing the calibration criterion. The two outcomes illustrate the difference between controlling harmful switches and minimizing average MSE. The results apply to the frozen synthetic generator, these two actions and this hotspot panel.
+
+\paragraph{Conjecture C3 and a discriminating experiment.}
+An observable-sensitive switch score, calibrated on entire circuits, can retain the same harmful-switch limit while covering more useful cuts than the family-and-hotspot rule. Fit the score on separate development seeds with the compiled cut boundary, backward Pauli support, per-map exposure contrast and post-allocation fragment variance bound as features. Freeze its thresholds and calibrate them with independent circuit clusters. Compare held-out switch coverage, $J/M$, mean paired MSE difference and worst-profile excess. Increased coverage accompanied by a positive mean difference would undermine the accuracy claim even if calibration succeeds. Calibrate separately on predeclared physical regimes when their frequency or noise distribution changes.
+
+On hardware, true MSE labels cost data. On tractable calibration circuits, use independent execution blocks to bound each plan's MSE around a known ideal reference. Mark a switch as harmful whenever its upper gap bound exceeds $\tau$, including unresolved comparisons. A simultaneous label-error budget $\eta$ ensures these conservative flags dominate the unknown true failures with probability at least $1-\eta$. Monotonicity of $U_g$ and a union bound yield confidence at least $1-\delta-\eta$. Log both calibration shots and deployment shots separately. If the device drifts between those phases, repeat calibration on independent time blocks. A single device trajectory cannot by itself justify an independent-circuit deployment guarantee.
+
+\smallskip\noindent\textit{Reproduction.} Run \texttt{research/extension/c3\_switch.py} with the project Python environment. The adjacent \texttt{c3\_design.json} and \texttt{c3\_results.json} contain the seeds, frozen rules, circuit-level labels and holdout table.

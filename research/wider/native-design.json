@@ -1,0 +1,15 @@
+{
+  "experiment": "Natural modular transfer and a graph-based two-qubit partition",
+  "budget_each_action": 12000,
+  "generator": "Original WQCC modular v2: one layer, ring, weighted, relabel=true, disorder=0.4, coupling_strength=1.0, module_size=width/2. Preserve all other template choices.",
+  "template": "validation-modular-direct-feasible-0",
+  "seeds": {
+    "6": [17639001,17639002,17639003,17639004,17639005,17639006,17639007,17639008,17639009,17639010,17639011,17639012,17639013,17639014,17639015,17639016,17639017,17639018,17639019,17639020,17639021,17639022,17639023,17639024],
+    "8": [17648001,17648002,17648003,17648004,17648005,17648006,17648007,17648008,17648009,17648010,17648011,17648012,17648013,17648014,17648015,17648016,17648017,17648018,17648019,17648020,17648021,17648022,17648023,17648024]
+  },
+  "archived_six": [368359774,814301,814302,814303,814304],
+  "primary_policy": "Original contiguous pair structured cut on primary, native direct magnetization, physically identical signed settings pooled, same independent Jeffreys design as C2. If infeasible use shared direct.",
+  "secondary_policy": "New seeds also compare a geometry-only partition for the primary. Among all perfect pairings of original circuit wires find the one internalizing the largest number of original two-qubit interactions; ties minimize the lexicographic ordered pairs. Within equal count prefer the original contiguous partition if it also attains the maximum. Reorder the primary wires to contiguous pairs for the workbook cut. Keep the original shared direct comparator and direct magnetization circuit unchanged. Fall back to shared direct on infeasibility. Both policies fixed prior to simulation, without ideal/noisy means.",
+  "direct": "One physical all-Z readout shared by both targets, all 12000 records.",
+  "analysis": "Keep every seed. Two-target equal mean risk and all-circuit signed cut-minus-direct difference, feasible frequency, physical ledger, per-target squared bias and variance, QPD recipes and class sizes. Exact reconstruction identity checked against logical ideal. Old cases are reconstruction checks, excluded from fresh cohort means."
+}

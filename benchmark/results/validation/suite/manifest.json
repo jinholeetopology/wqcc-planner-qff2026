@@ -1,0 +1,2629 @@
+{
+  "schema": "wqcc-benchmark-v2",
+  "generator_environment": {
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "qiskit": "2.5.2",
+      "qiskit-aer": "0.17.2",
+      "qiskit-addon-cutting": "0.10.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "provenance": {
+    "comparison": "validation",
+    "specifications": [
+      {
+        "kwargs": {
+          "family": "qaoa",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 1663996438,
+          "layers": 1,
+          "max_width": 6,
+          "shots": 24000,
+          "graph": "ring",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "qaoa/direct-feasible",
+        "required": true,
+        "case_id": "validation-qaoa-direct-feasible-0"
+      },
+      {
+        "kwargs": {
+          "family": "qaoa",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 1833058496,
+          "layers": 1,
+          "max_width": 3,
+          "shots": 24000,
+          "graph": "modular",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "qaoa/width-constrained",
+        "required": true,
+        "case_id": "validation-qaoa-width-constrained-0"
+      },
+      {
+        "kwargs": {
+          "family": "spin",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 883528829,
+          "layers": 1,
+          "max_width": 6,
+          "shots": 24000,
+          "graph": "star",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "spin/direct-feasible",
+        "required": true,
+        "case_id": "validation-spin-direct-feasible-0"
+      },
+      {
+        "kwargs": {
+          "family": "spin",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 745941761,
+          "layers": 1,
+          "max_width": 3,
+          "shots": 24000,
+          "graph": "modular",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "spin/width-constrained",
+        "required": true,
+        "case_id": "validation-spin-width-constrained-0"
+      },
+      {
+        "kwargs": {
+          "family": "variational",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 852876694,
+          "layers": 1,
+          "max_width": 6,
+          "shots": 24000,
+          "graph": "tree",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "variational/direct-feasible",
+        "required": true,
+        "case_id": "validation-variational-direct-feasible-0"
+      },
+      {
+        "kwargs": {
+          "family": "variational",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 987097864,
+          "layers": 1,
+          "max_width": 3,
+          "shots": 24000,
+          "graph": "modular",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "variational/width-constrained",
+        "required": true,
+        "case_id": "validation-variational-width-constrained-0"
+      },
+      {
+        "kwargs": {
+          "family": "modular",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 368359774,
+          "layers": 1,
+          "max_width": 6,
+          "shots": 24000,
+          "graph": "modular",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "modular/direct-feasible",
+        "required": true,
+        "case_id": "validation-modular-direct-feasible-0"
+      },
+      {
+        "kwargs": {
+          "family": "modular",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 1973227422,
+          "layers": 1,
+          "max_width": 3,
+          "shots": 24000,
+          "graph": "modular",
+          "module_size": 3,
+          "weighted": true,
+          "relabel": true,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "hardware": {
+            "name": "synthetic-validation-0",
+            "topology": "ring",
+            "one_qubit_error": 0.0008,
+            "two_qubit_error": 0.015,
+            "readout_error": 0.006
+          }
+        },
+        "split": "validation",
+        "stratum": "modular/width-constrained",
+        "required": true,
+        "case_id": "validation-modular-width-constrained-0"
+      },
+      {
+        "kwargs": {
+          "family": "product",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 581855010,
+          "max_width": 6,
+          "shots": 24000,
+          "product_state": "zero",
+          "relabel": true,
+          "hardware": {
+            "name": "ideal-control",
+            "topology": "line",
+            "one_qubit_error": 0.0,
+            "two_qubit_error": 0.0,
+            "readout_error": 0.0
+          }
+        },
+        "split": "validation",
+        "stratum": "product/no-cut-control",
+        "required": true,
+        "case_id": "validation-product-zero"
+      },
+      {
+        "kwargs": {
+          "family": "product",
+          "generator_version": 2,
+          "n_qubits": 6,
+          "seed": 2125489273,
+          "max_width": 6,
+          "shots": 24000,
+          "product_state": "alternating",
+          "relabel": true,
+          "hardware": {
+            "name": "ideal-control",
+            "topology": "line",
+            "one_qubit_error": 0.0,
+            "two_qubit_error": 0.0,
+            "readout_error": 0.0
+          }
+        },
+        "split": "validation",
+        "stratum": "product/no-cut-control",
+        "required": true,
+        "case_id": "validation-product-alternating"
+      }
+    ]
+  },
+  "private": false,
+  "cases": [
+    {
+      "case_id": "validation-qaoa-direct-feasible-0",
+      "split": "validation",
+      "stratum": "qaoa/direct-feasible",
+      "required": true,
+      "instance": {
+        "instance_id": "qaoa-v2-n6-l1-s1663996438-41b60b7767dc0082",
+        "family": "qaoa",
+        "seed": 1663996438,
+        "n_qubits": 6,
+        "max_width": 6,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "ZZIIII",
+            0.20850794355610594
+          ],
+          [
+            "ZIIIZI",
+            0.11259750148946056
+          ],
+          [
+            "IZIIIZ",
+            0.18754873855503626
+          ],
+          [
+            "IIIZIZ",
+            0.16149699357193775
+          ],
+          [
+            "IIZZII",
+            0.23404036443550885
+          ],
+          [
+            "IIZIZI",
+            0.09580845839195068
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "ring",
+          "logical_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              5,
+              4
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "edge_weights": [
+            1.1219971982603059,
+            0.605895770912397,
+            1.0092141124560197,
+            0.8690276793527493,
+            1.2593891086255073,
+            0.515552645391096
+          ],
+          "logical_to_circuit": [
+            5,
+            4,
+            0,
+            2,
+            3,
+            1
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 5.381076514998075,
+            "coefficient_l1": 1.0000000000000002,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 1663996438,
+          "gammas": [
+            0.5762190954155514
+          ],
+          "betas": [
+            0.21871567848397555
+          ],
+          "target": "weighted mean edge ZZ",
+          "objective": "normalized weighted MaxCut = (1 - expectation) / 2",
+          "qaoa_phase_convention": "exp(-i gamma sum w*(I-ZZ)/2); RX(2 beta) mixer",
+          "fingerprint": "41b60b7767dc0082"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "ZZIIII",
+            0.20850794355610594
+          ],
+          [
+            "ZIIIZI",
+            0.11259750148946056
+          ],
+          [
+            "IZIIIZ",
+            0.18754873855503626
+          ],
+          [
+            "IIIZIZ",
+            0.16149699357193775
+          ],
+          [
+            "IIZZII",
+            0.23404036443550885
+          ],
+          [
+            "IIZIZI",
+            0.09580845839195068
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-000.qpy",
+      "circuit_sha256": "359681f82285a565e8091935c8655117c0968544db605184b35cab55991bb49b"
+    },
+    {
+      "case_id": "validation-qaoa-width-constrained-0",
+      "split": "validation",
+      "stratum": "qaoa/width-constrained",
+      "required": true,
+      "instance": {
+        "instance_id": "qaoa-v2-n6-l1-s1833058496-1481718fd6eb407c",
+        "family": "qaoa",
+        "seed": 1833058496,
+        "n_qubits": 6,
+        "max_width": 3,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "IZIZII",
+            0.1587609307223793
+          ],
+          [
+            "IZIIZI",
+            0.24334070536108685
+          ],
+          [
+            "IIIZIZ",
+            0.15620713854989882
+          ],
+          [
+            "ZIIIIZ",
+            0.16177771642361363
+          ],
+          [
+            "ZIZIII",
+            0.2799135089430215
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "modular",
+          "logical_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "edge_weights": [
+            0.8352568800995487,
+            1.2802393979192896,
+            0.8218211281629545,
+            0.8511284865538357,
+            1.4726525166717754
+          ],
+          "logical_to_circuit": [
+            4,
+            2,
+            1,
+            0,
+            5,
+            3
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 5.261098409407404,
+            "coefficient_l1": 1.0000000000000002,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 1833058496,
+          "gammas": [
+            0.2983267390767662
+          ],
+          "betas": [
+            0.3912898604668865
+          ],
+          "target": "weighted mean edge ZZ",
+          "objective": "normalized weighted MaxCut = (1 - expectation) / 2",
+          "qaoa_phase_convention": "exp(-i gamma sum w*(I-ZZ)/2); RX(2 beta) mixer",
+          "fingerprint": "1481718fd6eb407c"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "IZIZII",
+            0.1587609307223793
+          ],
+          [
+            "IZIIZI",
+            0.24334070536108685
+          ],
+          [
+            "IIIZIZ",
+            0.15620713854989882
+          ],
+          [
+            "ZIIIIZ",
+            0.16177771642361363
+          ],
+          [
+            "ZIZIII",
+            0.2799135089430215
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-001.qpy",
+      "circuit_sha256": "49ba56529ec3dc8726bde1833cfaae7ec0f8a6081c8c94bf9b312de300b4912f"
+    },
+    {
+      "case_id": "validation-spin-direct-feasible-0",
+      "split": "validation",
+      "stratum": "spin/direct-feasible",
+      "required": true,
+      "instance": {
+        "instance_id": "spin-v2-n6-l1-s883528829-16b00604c7061dc3",
+        "family": "spin",
+        "seed": 883528829,
+        "n_qubits": 6,
+        "max_width": 6,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "IIIIIX",
+            0.16666666666666666
+          ],
+          [
+            "IIIXII",
+            0.16666666666666666
+          ],
+          [
+            "XIIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIXI",
+            0.16666666666666666
+          ],
+          [
+            "IIXIII",
+            0.16666666666666666
+          ],
+          [
+            "IXIIII",
+            0.16666666666666666
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "star",
+          "logical_edges": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "edge_weights": [
+            1.1721288498574784,
+            1.2023022319675332,
+            1.4004366438198934,
+            0.8723432895665927,
+            1.1286869011922902
+          ],
+          "logical_to_circuit": [
+            0,
+            2,
+            5,
+            1,
+            3,
+            4
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 6.0,
+            "coefficient_l1": 0.9999999999999999,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 883528829,
+          "couplings_zz": [
+            1.1721288498574784,
+            1.2023022319675332,
+            -1.4004366438198934,
+            0.8723432895665927,
+            1.1286869011922902
+          ],
+          "fields_x": [
+            0.6460386608234671,
+            0.6296517373459288,
+            0.44897351760980775,
+            0.5113870842194151,
+            0.5528427943117629,
+            0.9081758062552203
+          ],
+          "fields_z": [
+            -0.27145749538111,
+            -0.24867101872678826,
+            0.35938221427413597,
+            -0.11468236534604026,
+            -0.20893238860612834,
+            -0.33067711969071517
+          ],
+          "hamiltonian_logical": [
+            [
+              "IIIZIZ",
+              1.1721288498574784
+            ],
+            [
+              "IIIZZI",
+              1.2023022319675332
+            ],
+            [
+              "IIZZII",
+              -1.4004366438198934
+            ],
+            [
+              "IZIZII",
+              0.8723432895665927
+            ],
+            [
+              "ZIIZII",
+              1.1286869011922902
+            ],
+            [
+              "IIIIIX",
+              0.6460386608234671
+            ],
+            [
+              "IIIIXI",
+              0.6296517373459288
+            ],
+            [
+              "IIIXII",
+              0.44897351760980775
+            ],
+            [
+              "IIXIII",
+              0.5113870842194151
+            ],
+            [
+              "IXIIII",
+              0.5528427943117629
+            ],
+            [
+              "XIIIII",
+              0.9081758062552203
+            ],
+            [
+              "IIIIIZ",
+              -0.27145749538111
+            ],
+            [
+              "IIIIZI",
+              -0.24867101872678826
+            ],
+            [
+              "IIIZII",
+              0.35938221427413597
+            ],
+            [
+              "IIZIII",
+              -0.11468236534604026
+            ],
+            [
+              "IZIIII",
+              -0.20893238860612834
+            ],
+            [
+              "ZIIIII",
+              -0.33067711969071517
+            ]
+          ],
+          "time_step": 0.2957900100717456,
+          "total_time": 0.2957900100717456,
+          "target": "mean transverse magnetization X",
+          "evolution": "first-order product formula: U_step=exp(-i dt H_X) exp(-i dt H_Z); fixed disorder",
+          "fingerprint": "16b00604c7061dc3"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "IIIIIX",
+            0.16666666666666666
+          ],
+          [
+            "IIIXII",
+            0.16666666666666666
+          ],
+          [
+            "XIIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIXI",
+            0.16666666666666666
+          ],
+          [
+            "IIXIII",
+            0.16666666666666666
+          ],
+          [
+            "IXIIII",
+            0.16666666666666666
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-002.qpy",
+      "circuit_sha256": "cd2a4dde50ae658f9e0396b8409318db2ee58fc61284cffe963a1862c532626c"
+    },
+    {
+      "case_id": "validation-spin-width-constrained-0",
+      "split": "validation",
+      "stratum": "spin/width-constrained",
+      "required": true,
+      "instance": {
+        "instance_id": "spin-v2-n6-l1-s745941761-3924782a29ae3fdc",
+        "family": "spin",
+        "seed": 745941761,
+        "n_qubits": 6,
+        "max_width": 3,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "XIIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIXIII",
+            0.16666666666666666
+          ],
+          [
+            "IXIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIXI",
+            0.16666666666666666
+          ],
+          [
+            "IIIXII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIIX",
+            0.16666666666666666
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "modular",
+          "logical_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              5,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "edge_weights": [
+            0.8627708782157317,
+            1.3167597937478408,
+            0.8669305904854019,
+            1.3023298798017038,
+            1.3118579733996159
+          ],
+          "logical_to_circuit": [
+            5,
+            3,
+            4,
+            1,
+            2,
+            0
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 6.0,
+            "coefficient_l1": 0.9999999999999999,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 745941761,
+          "couplings_zz": [
+            0.8627708782157317,
+            1.3167597937478408,
+            0.8669305904854019,
+            -1.3023298798017038,
+            1.3118579733996159
+          ],
+          "fields_x": [
+            0.7877119812157994,
+            0.439755027758914,
+            0.27673334036379565,
+            0.8028504343678486,
+            0.8879414357600737,
+            0.979172499709948
+          ],
+          "fields_z": [
+            0.37943359366325524,
+            0.27910857697825237,
+            -0.016123130197682745,
+            0.2779643317018389,
+            -0.2474246721677691,
+            -0.2098541967010677
+          ],
+          "hamiltonian_logical": [
+            [
+              "IIIIZZ",
+              0.8627708782157317
+            ],
+            [
+              "IIIZZI",
+              1.3167597937478408
+            ],
+            [
+              "IZIZII",
+              0.8669305904854019
+            ],
+            [
+              "IZZIII",
+              -1.3023298798017038
+            ],
+            [
+              "ZZIIII",
+              1.3118579733996159
+            ],
+            [
+              "IIIIIX",
+              0.7877119812157994
+            ],
+            [
+              "IIIIXI",
+              0.439755027758914
+            ],
+            [
+              "IIIXII",
+              0.27673334036379565
+            ],
+            [
+              "IIXIII",
+              0.8028504343678486
+            ],
+            [
+              "IXIIII",
+              0.8879414357600737
+            ],
+            [
+              "XIIIII",
+              0.979172499709948
+            ],
+            [
+              "IIIIIZ",
+              0.37943359366325524
+            ],
+            [
+              "IIIIZI",
+              0.27910857697825237
+            ],
+            [
+              "IIIZII",
+              -0.016123130197682745
+            ],
+            [
+              "IIZIII",
+              0.2779643317018389
+            ],
+            [
+              "IZIIII",
+              -0.2474246721677691
+            ],
+            [
+              "ZIIIII",
+              -0.2098541967010677
+            ]
+          ],
+          "time_step": 0.1717404727490356,
+          "total_time": 0.1717404727490356,
+          "target": "mean transverse magnetization X",
+          "evolution": "first-order product formula: U_step=exp(-i dt H_X) exp(-i dt H_Z); fixed disorder",
+          "fingerprint": "3924782a29ae3fdc"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "XIIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIXIII",
+            0.16666666666666666
+          ],
+          [
+            "IXIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIXI",
+            0.16666666666666666
+          ],
+          [
+            "IIIXII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIIX",
+            0.16666666666666666
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-003.qpy",
+      "circuit_sha256": "4021932c4e3fcb0f7263dbc9e98983b0304ea616318dcebba7a32d0c73d6efd0"
+    },
+    {
+      "case_id": "validation-variational-direct-feasible-0",
+      "split": "validation",
+      "stratum": "variational/direct-feasible",
+      "required": true,
+      "instance": {
+        "instance_id": "variational-v2-n6-l1-s852876694-0356a53f29eb53ab",
+        "family": "variational",
+        "seed": 852876694,
+        "n_qubits": 6,
+        "max_width": 6,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "IIZZII",
+            0.12220438407788092
+          ],
+          [
+            "IIIZZI",
+            0.09540737345611293
+          ],
+          [
+            "ZZIIII",
+            0.15777255512492983
+          ],
+          [
+            "IIZIIZ",
+            -0.06967858230988383
+          ],
+          [
+            "ZIZIII",
+            -0.1308497431198231
+          ],
+          [
+            "IIIXII",
+            0.036155738472191556
+          ],
+          [
+            "IXIIII",
+            0.03645148077551034
+          ],
+          [
+            "IIXIII",
+            0.07326869787233362
+          ],
+          [
+            "IIIIXI",
+            0.05841636995928213
+          ],
+          [
+            "IIIIIX",
+            0.03243925623581627
+          ],
+          [
+            "XIIIII",
+            0.029900989107627278
+          ],
+          [
+            "IIIZII",
+            0.02673214322563034
+          ],
+          [
+            "IZIIII",
+            0.026882804869723467
+          ],
+          [
+            "IIZIII",
+            0.02019458837016213
+          ],
+          [
+            "IIIIZI",
+            0.038189081890088565
+          ],
+          [
+            "IIIIIZ",
+            -0.011248015376773121
+          ],
+          [
+            "ZIIIII",
+            -0.0342081957562306
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "tree",
+          "logical_edges": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "edge_weights": [
+            1.156705630849464,
+            0.9030629050993141,
+            1.493370342509224,
+            0.6595312362614223,
+            1.2385368643194248
+          ],
+          "logical_to_circuit": [
+            2,
+            4,
+            3,
+            1,
+            0,
+            5
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 9.465336612738009,
+            "coefficient_l1": 1.0,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 852876694,
+          "couplings_zz": [
+            1.156705630849464,
+            0.9030629050993141,
+            1.493370342509224,
+            -0.6595312362614223,
+            -1.2385368643194248
+          ],
+          "fields_x": [
+            0.3422262351214149,
+            0.3450255355729537,
+            0.6935128885386388,
+            0.5529306053588419,
+            0.3070484797388615,
+            0.28302292695750486
+          ],
+          "fields_z": [
+            0.2530287340105152,
+            0.25445479718648517,
+            0.1911485766792688,
+            0.36147251502110533,
+            -0.10646625176641074,
+            -0.3237920877471585
+          ],
+          "hamiltonian_logical": [
+            [
+              "IIIZIZ",
+              1.156705630849464
+            ],
+            [
+              "IIZIIZ",
+              0.9030629050993141
+            ],
+            [
+              "ZIIIZI",
+              1.493370342509224
+            ],
+            [
+              "IZIZII",
+              -0.6595312362614223
+            ],
+            [
+              "ZIIZII",
+              -1.2385368643194248
+            ],
+            [
+              "IIIIIX",
+              0.3422262351214149
+            ],
+            [
+              "IIIIXI",
+              0.3450255355729537
+            ],
+            [
+              "IIIXII",
+              0.6935128885386388
+            ],
+            [
+              "IIXIII",
+              0.5529306053588419
+            ],
+            [
+              "IXIIII",
+              0.3070484797388615
+            ],
+            [
+              "XIIIII",
+              0.28302292695750486
+            ],
+            [
+              "IIIIIZ",
+              0.2530287340105152
+            ],
+            [
+              "IIIIZI",
+              0.25445479718648517
+            ],
+            [
+              "IIIZII",
+              0.1911485766792688
+            ],
+            [
+              "IIZIII",
+              0.36147251502110533
+            ],
+            [
+              "IZIIII",
+              -0.10646625176641074
+            ],
+            [
+              "ZIIIII",
+              -0.3237920877471585
+            ]
+          ],
+          "ansatz_parameters": [
+            [
+              [
+                0.7051560480269755,
+                -0.5310021750945294
+              ],
+              [
+                -0.8870609658774382,
+                -1.1863153872794405
+              ],
+              [
+                -0.1765889025549435,
+                -0.06321467924113193
+              ],
+              [
+                0.021881202658410714,
+                0.32610903497407573
+              ],
+              [
+                -0.8485832275153549,
+                0.30458658255440785
+              ],
+              [
+                -0.39023811156596355,
+                0.6138737356150903
+              ]
+            ]
+          ],
+          "target": "normalized disordered Ising energy at fixed trial parameters",
+          "optimizer_included": false,
+          "fingerprint": "0356a53f29eb53ab"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "IIZZII",
+            0.12220438407788092
+          ],
+          [
+            "IIIZZI",
+            0.09540737345611293
+          ],
+          [
+            "ZZIIII",
+            0.15777255512492983
+          ],
+          [
+            "IIZIIZ",
+            -0.06967858230988383
+          ],
+          [
+            "ZIZIII",
+            -0.1308497431198231
+          ],
+          [
+            "IIIXII",
+            0.036155738472191556
+          ],
+          [
+            "IXIIII",
+            0.03645148077551034
+          ],
+          [
+            "IIXIII",
+            0.07326869787233362
+          ],
+          [
+            "IIIIXI",
+            0.05841636995928213
+          ],
+          [
+            "IIIIIX",
+            0.03243925623581627
+          ],
+          [
+            "XIIIII",
+            0.029900989107627278
+          ],
+          [
+            "IIIZII",
+            0.02673214322563034
+          ],
+          [
+            "IZIIII",
+            0.026882804869723467
+          ],
+          [
+            "IIZIII",
+            0.02019458837016213
+          ],
+          [
+            "IIIIZI",
+            0.038189081890088565
+          ],
+          [
+            "IIIIIZ",
+            -0.011248015376773121
+          ],
+          [
+            "ZIIIII",
+            -0.0342081957562306
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-004.qpy",
+      "circuit_sha256": "4c24a9c75d71d16d9101c1b5030164713ae45f20fede84986601a1c446ec8933"
+    },
+    {
+      "case_id": "validation-variational-width-constrained-0",
+      "split": "validation",
+      "stratum": "variational/width-constrained",
+      "required": true,
+      "instance": {
+        "instance_id": "variational-v2-n6-l1-s987097864-5d2edbe2b3610e10",
+        "family": "variational",
+        "seed": 987097864,
+        "n_qubits": 6,
+        "max_width": 3,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "IZIIIZ",
+            -0.0904795445277768
+          ],
+          [
+            "IZIIZI",
+            0.07520148854630312
+          ],
+          [
+            "ZZIIII",
+            0.12604153350985367
+          ],
+          [
+            "ZIZIII",
+            0.1348864103597018
+          ],
+          [
+            "ZIIZII",
+            0.10496030654064056
+          ],
+          [
+            "IXIIII",
+            0.04322367788230947
+          ],
+          [
+            "IIIIIX",
+            0.0819979828461697
+          ],
+          [
+            "IIIIXI",
+            0.04902984380122947
+          ],
+          [
+            "XIIIII",
+            0.027034421547644297
+          ],
+          [
+            "IIXIII",
+            0.05738323542135242
+          ],
+          [
+            "IIIXII",
+            0.09470834211133257
+          ],
+          [
+            "IZIIII",
+            0.012767399066746104
+          ],
+          [
+            "IIIIIZ",
+            -0.034376023957302326
+          ],
+          [
+            "IIIIZI",
+            0.027128615798240285
+          ],
+          [
+            "ZIIIII",
+            0.016476572590480368
+          ],
+          [
+            "IIZIII",
+            0.02311435784181756
+          ],
+          [
+            "IIIZII",
+            -0.001190243651099462
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "modular",
+          "logical_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "edge_weights": [
+            0.9948998898350088,
+            0.8269046120935865,
+            1.385934339723518,
+            1.4831913169711946,
+            1.1541282392538355
+          ],
+          "logical_to_circuit": [
+            4,
+            0,
+            1,
+            5,
+            3,
+            2
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 10.995854311905594,
+            "coefficient_l1": 1.0,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 987097864,
+          "couplings_zz": [
+            -0.9948998898350088,
+            0.8269046120935865,
+            1.385934339723518,
+            1.4831913169711946,
+            1.1541282392538355
+          ],
+          "fields_x": [
+            0.4752812648186111,
+            0.901637873246616,
+            0.5391250193738069,
+            0.29726656074453806,
+            0.6309776966389719,
+            1.0413991319783265
+          ],
+          "fields_z": [
+            0.1403884600798996,
+            -0.3779937512570728,
+            0.29830230700111066,
+            0.18117399176445909,
+            0.2541621113418785,
+            -0.013087745783160278
+          ],
+          "hamiltonian_logical": [
+            [
+              "IIIIZZ",
+              -0.9948998898350088
+            ],
+            [
+              "IIIZIZ",
+              0.8269046120935865
+            ],
+            [
+              "IIZIIZ",
+              1.385934339723518
+            ],
+            [
+              "IZZIII",
+              1.4831913169711946
+            ],
+            [
+              "ZIZIII",
+              1.1541282392538355
+            ],
+            [
+              "IIIIIX",
+              0.4752812648186111
+            ],
+            [
+              "IIIIXI",
+              0.901637873246616
+            ],
+            [
+              "IIIXII",
+              0.5391250193738069
+            ],
+            [
+              "IIXIII",
+              0.29726656074453806
+            ],
+            [
+              "IXIIII",
+              0.6309776966389719
+            ],
+            [
+              "XIIIII",
+              1.0413991319783265
+            ],
+            [
+              "IIIIIZ",
+              0.1403884600798996
+            ],
+            [
+              "IIIIZI",
+              -0.3779937512570728
+            ],
+            [
+              "IIIZII",
+              0.29830230700111066
+            ],
+            [
+              "IIZIII",
+              0.18117399176445909
+            ],
+            [
+              "IZIIII",
+              0.2541621113418785
+            ],
+            [
+              "ZIIIII",
+              -0.013087745783160278
+            ]
+          ],
+          "ansatz_parameters": [
+            [
+              [
+                0.11227253454036194,
+                -0.9502838414819872
+              ],
+              [
+                0.18668265253482855,
+                -0.5611710493643075
+              ],
+              [
+                0.5519564151582658,
+                -0.9530266948350036
+              ],
+              [
+                -0.6413681240277742,
+                -0.019951435955870345
+              ],
+              [
+                -1.1290556647831362,
+                -0.5851619289487802
+              ],
+              [
+                -1.0169436663662634,
+                -0.9147949147499386
+              ]
+            ]
+          ],
+          "target": "normalized disordered Ising energy at fixed trial parameters",
+          "optimizer_included": false,
+          "fingerprint": "5d2edbe2b3610e10"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "IZIIIZ",
+            -0.0904795445277768
+          ],
+          [
+            "IZIIZI",
+            0.07520148854630312
+          ],
+          [
+            "ZZIIII",
+            0.12604153350985367
+          ],
+          [
+            "ZIZIII",
+            0.1348864103597018
+          ],
+          [
+            "ZIIZII",
+            0.10496030654064056
+          ],
+          [
+            "IXIIII",
+            0.04322367788230947
+          ],
+          [
+            "IIIIIX",
+            0.0819979828461697
+          ],
+          [
+            "IIIIXI",
+            0.04902984380122947
+          ],
+          [
+            "XIIIII",
+            0.027034421547644297
+          ],
+          [
+            "IIXIII",
+            0.05738323542135242
+          ],
+          [
+            "IIIXII",
+            0.09470834211133257
+          ],
+          [
+            "IZIIII",
+            0.012767399066746104
+          ],
+          [
+            "IIIIIZ",
+            -0.034376023957302326
+          ],
+          [
+            "IIIIZI",
+            0.027128615798240285
+          ],
+          [
+            "ZIIIII",
+            0.016476572590480368
+          ],
+          [
+            "IIZIII",
+            0.02311435784181756
+          ],
+          [
+            "IIIZII",
+            -0.001190243651099462
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-005.qpy",
+      "circuit_sha256": "ec3c5bc06071cf22373570153a290918e3d27a0c62e2e21f0299d073cfd3e2ce"
+    },
+    {
+      "case_id": "validation-modular-direct-feasible-0",
+      "split": "validation",
+      "stratum": "modular/direct-feasible",
+      "required": true,
+      "instance": {
+        "instance_id": "modular-v2-n6-l1-s368359774-9e5fdbd0d2ed1fe8",
+        "family": "modular",
+        "seed": 368359774,
+        "n_qubits": 6,
+        "max_width": 6,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "ZIIIZI",
+            1.0
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "modular",
+          "logical_edges": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              1,
+              0
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "edge_weights": [
+            0.5223605356753045,
+            0.5751951615318641,
+            1.021467664282456,
+            1.3389542315152907,
+            1.320687457106285
+          ],
+          "logical_to_circuit": [
+            1,
+            4,
+            0,
+            3,
+            2,
+            5
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 1.0,
+            "coefficient_l1": 1.0,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 368359774,
+          "controlled_gates": [
+            {
+              "layer": 0,
+              "axis": "y",
+              "angle": 0.35059221375133726,
+              "logical_control": 1,
+              "logical_target": 3,
+              "control": 4,
+              "target": 3
+            }
+          ],
+          "ansatz_parameters": [
+            [
+              [
+                0.6270295980651398,
+                0.44653908224137384
+              ],
+              [
+                0.37034397782926776,
+                0.30352509373185377
+              ],
+              [
+                0.8091209083510998,
+                0.6219756487460855
+              ],
+              [
+                0.6549447470549573,
+                0.1878238178856191
+              ],
+              [
+                0.8895025213643073,
+                0.7638509264104869
+              ],
+              [
+                0.6545021332795139,
+                0.4073588990258526
+              ]
+            ]
+          ],
+          "target": "logical endpoint ZZ correlation",
+          "fingerprint": "9e5fdbd0d2ed1fe8"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "ZIIIZI",
+            1.0
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-006.qpy",
+      "circuit_sha256": "db5d94a4443be5c06dc288bb73d6be81493f107f623558ba7ff610d60a4f5ae5"
+    },
+    {
+      "case_id": "validation-modular-width-constrained-0",
+      "split": "validation",
+      "stratum": "modular/width-constrained",
+      "required": true,
+      "instance": {
+        "instance_id": "modular-v2-n6-l1-s1973227422-3f48c2fe907b7778",
+        "family": "modular",
+        "seed": 1973227422,
+        "n_qubits": 6,
+        "max_width": 3,
+        "shots": 12000,
+        "hardware": {
+          "name": "synthetic-validation-0",
+          "topology": "ring",
+          "one_qubit_error": 0.0008,
+          "two_qubit_error": 0.015,
+          "readout_error": 0.006
+        },
+        "observable": [
+          [
+            "ZIIIZI",
+            1.0
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "modular",
+          "logical_edges": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "edges": [
+            [
+              5,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "edge_weights": [
+            1.0058135800818666,
+            1.251828191440005,
+            0.7765200782759749,
+            0.8487475770146201,
+            0.9755818986479718
+          ],
+          "logical_to_circuit": [
+            5,
+            4,
+            3,
+            2,
+            0,
+            1
+          ],
+          "module_size": 3,
+          "disorder": 0.4,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 1.0,
+            "coefficient_l1": 1.0,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 1973227422,
+          "controlled_gates": [
+            {
+              "layer": 0,
+              "axis": "z",
+              "angle": 0.24486509268958465,
+              "logical_control": 2,
+              "logical_target": 5,
+              "control": 3,
+              "target": 1
+            }
+          ],
+          "ansatz_parameters": [
+            [
+              [
+                0.9884377645250372,
+                0.6742624345748442
+              ],
+              [
+                0.9889741028908089,
+                0.8381264474757816
+              ],
+              [
+                0.7837431561397691,
+                0.7679142862095005
+              ],
+              [
+                0.9374189719909269,
+                0.4378493571361431
+              ],
+              [
+                0.18673281797994212,
+                0.3303999927689935
+              ],
+              [
+                0.44802132017339963,
+                0.6043081763581788
+              ]
+            ]
+          ],
+          "target": "logical endpoint ZZ correlation",
+          "fingerprint": "3f48c2fe907b7778"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "ZIIIZI",
+            1.0
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-007.qpy",
+      "circuit_sha256": "2227085baf5a3e90e1b94fd5b875f2a8db76c065d5017a79e1c4bcfe6d450ed0"
+    },
+    {
+      "case_id": "validation-product-zero",
+      "split": "validation",
+      "stratum": "product/no-cut-control",
+      "required": true,
+      "instance": {
+        "instance_id": "product-v2-n6-l1-s581855010-ce6a0d71a9bc06ab",
+        "family": "product",
+        "seed": 581855010,
+        "n_qubits": 6,
+        "max_width": 6,
+        "shots": 12000,
+        "hardware": {
+          "name": "ideal-control",
+          "topology": "line",
+          "one_qubit_error": 0.0,
+          "two_qubit_error": 0.0,
+          "readout_error": 0.0
+        },
+        "observable": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "tree",
+          "logical_edges": [],
+          "edges": [],
+          "edge_weights": [],
+          "logical_to_circuit": [
+            0,
+            4,
+            1,
+            3,
+            2,
+            5
+          ],
+          "module_size": 3,
+          "disorder": 0.35,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 6.0,
+            "coefficient_l1": 0.9999999999999999,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 581855010,
+          "target": "mean Z",
+          "product_state": "zero",
+          "analytic_reference": 1.0,
+          "control_note": "No entangling interactions; cutting cannot improve zero ideal sampling error for basis-state controls.",
+          "fingerprint": "ce6a0d71a9bc06ab"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-008.qpy",
+      "circuit_sha256": "a3d32e5d939057e0f05e75161ef4d65d1ac7e975375655183a7b2d88bd825de3"
+    },
+    {
+      "case_id": "validation-product-alternating",
+      "split": "validation",
+      "stratum": "product/no-cut-control",
+      "required": true,
+      "instance": {
+        "instance_id": "product-v2-n6-l1-s2125489273-d77022c95cc7c96d",
+        "family": "product",
+        "seed": 2125489273,
+        "n_qubits": 6,
+        "max_width": 6,
+        "shots": 12000,
+        "hardware": {
+          "name": "ideal-control",
+          "topology": "line",
+          "one_qubit_error": 0.0,
+          "two_qubit_error": 0.0,
+          "readout_error": 0.0
+        },
+        "observable": [
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ],
+        "metadata": {
+          "generator_version": 2,
+          "layers": 1,
+          "graph": "tree",
+          "logical_edges": [],
+          "edges": [],
+          "edge_weights": [],
+          "logical_to_circuit": [
+            4,
+            2,
+            3,
+            0,
+            1,
+            5
+          ],
+          "module_size": 3,
+          "disorder": 0.35,
+          "coupling_strength": 1.0,
+          "weighted": true,
+          "normalization": {
+            "rule": "divide_by_coefficient_l1",
+            "scale": 6.0,
+            "coefficient_l1": 0.9999999999999999,
+            "ideal_spectral_radius_upper_bound": 1.0
+          },
+          "parameter_seed": 2125489273,
+          "target": "mean Z",
+          "product_state": "alternating",
+          "analytic_reference": 0.0,
+          "control_note": "No entangling interactions; cutting cannot improve zero ideal sampling error for basis-state controls.",
+          "fingerprint": "d77022c95cc7c96d"
+        }
+      },
+      "targets": {
+        "primary": [
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ],
+        "magnetization_z": [
+          [
+            "IIIIIZ",
+            0.16666666666666666
+          ],
+          [
+            "IIIIZI",
+            0.16666666666666666
+          ],
+          [
+            "IIIZII",
+            0.16666666666666666
+          ],
+          [
+            "IIZIII",
+            0.16666666666666666
+          ],
+          [
+            "IZIIII",
+            0.16666666666666666
+          ],
+          [
+            "ZIIIII",
+            0.16666666666666666
+          ]
+        ]
+      },
+      "circuit_file": "circuit-009.qpy",
+      "circuit_sha256": "811279de5e6be842e47b37250b81f791fb143a4d3e8610872ab9d378241fa00f"
+    }
+  ]
+}

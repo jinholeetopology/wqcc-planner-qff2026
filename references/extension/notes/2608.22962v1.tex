@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C2\enspace /\enspace Finite-shot reconstruction}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Batched and Complete U-Statistics for Trace-Polynomial Estimation from Classical Shadows\par}
+\vspace{3mm}{\small Xinyu Song\par}
+\vspace{5mm}{\itshape Why does complete sample reuse change the finite-shot error of a polynomial?\par}
+\topic{Contribution}Song compares unbiased estimators of trace moments formed from independent shadow measurements. Using all distinct tuples can suppress a degenerate variance term considerably more strongly than disjoint batching. The paper gives an exact covariance identity across degrees for polynomial combinations. The bounds for higher-order terms retain a dependence on ambient dimension.
+\topic{Method}The same symmetric kernel is evaluated either on disjoint batches or on every tuple of the required degree with distinct indices. Decompose the kernel into orthogonal Hoeffding components. Their finite-sample weights depend on which observations are shared. For projected global Clifford shadows and a null block of rank $s$, the quadratic comparison exhibits terms of orders $s^2/N$ and $s^2/N^2$ under the two constructions.
+\topic{Application to WQCC}For cut-circuit parities, signed terms in the same observable can also draw on the same physical stream. Their estimated products then have cross-covariances, including possible cancellations. This paper supplies a precedent for retaining those terms. The snapshot model and its dimension-dependent constants are specific to classical shadows. The WQCC ledger needs coefficients for bounded parity outcomes and potentially unequal stream sizes.
+\topic{Where to look}Secs. 3--6, Theorem 4.1 and Theorem 6.2.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2608.22962v1}{arXiv:2608.22962v1}}
+\end{document}

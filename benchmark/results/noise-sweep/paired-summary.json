@@ -1,0 +1,35 @@
+{
+  "starter": {
+    "better": 5,
+    "tied": 3,
+    "worse": 8,
+    "incomplete": 0,
+    "changed_cases": 13,
+    "changed_targets": 26,
+    "common_strata_rmse_edge": 0.03125419758429609,
+    "common_strata_rmse_starter": 0.028785572175942905,
+    "common_complete_cases": 16
+  },
+  "workbook_average": {
+    "better": 0,
+    "tied": 15,
+    "worse": 1,
+    "incomplete": 0,
+    "changed_cases": 1,
+    "changed_targets": 2,
+    "common_strata_rmse_edge": 0.03125419758429609,
+    "common_strata_rmse_workbook_average": 0.030063021284308232,
+    "common_complete_cases": 16
+  },
+  "calibrated_mean": {
+    "better": 0,
+    "tied": 16,
+    "worse": 0,
+    "incomplete": 0,
+    "changed_cases": 0,
+    "changed_targets": 0,
+    "common_strata_rmse_edge": 0.03125419758429609,
+    "common_strata_rmse_calibrated_mean": 0.03125419758429609,
+    "common_complete_cases": 16
+  }
+}

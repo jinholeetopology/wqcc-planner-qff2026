@@ -1,0 +1,24 @@
+\paragraph{Six full-width circuits on Garnet.}
+The architecture snapshot of 29 November 2026 lists 20 qubits. Nineteen
+have both an ordinary phased rotation (PRX) and a standard measurement
+locus. These qubits support 27 CZ edges. QB12 lacks the two required
+single-qubit operations. For each scheduled seed we embedded the
+connected logical interaction graph into the eligible CZ graph by an
+injective search. Every required logical pair maps to a calibrated edge.
+Qiskit 2.5.2 then compiled the full-width circuit with routing disabled.
+The four six-qubit circuits each use six CZ gates and 28--29 PRX gates.
+The two eight-qubit circuits each use eight CZ gates and 36--39 PRX gates.
+Each program ends in one joint $Z$ measurement in logical wire order.
+IQM defines this operation on groups using the single-qubit measurement
+loci (\href{https://docs.iqm.tech/iqm-pulse/api/iqm.pulse.gates.measure.Measure_Factorizable.html}{IQM measurement specification}).
+
+The program archive gives the physical labels for every gate, probe
+column and seed. We replayed its native instructions locally, decoded all
+$2^n$ outcome probabilities, and compared them with the logical circuit.
+The maximum absolute probability error was below $1.4\times10^{-15}$.
+The archived ideal endpoint $ZZ$ and mean $Z$ agreed with the decoded
+means to the same tolerance. This certifies the shared full-width
+setting at the operation-locus and noiseless logical levels for this
+one calibration. Separate-readout settings and signed fragments require
+their own compilation and decoding checks. Pulse timing, simultaneous
+readout error and empirical MSE require device evidence.

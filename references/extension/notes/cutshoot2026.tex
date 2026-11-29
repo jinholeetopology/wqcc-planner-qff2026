@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C2 / Shot allocation}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Cut\&Shoot: Distributed Execution of Quantum Circuit Fragments\par}
+\vspace{3mm}{\small Giuseppe Bisicchia, Alessandro Bocci, Jose Garcia-Alonso, Juan M. Murillo and Antonio Brogi\par\vspace{1mm}IEEE Transactions on Quantum Engineering 7, Article 3102214, 2026\par}
+\vspace{4mm}{\itshape Which processor should execute each shot of a cut circuit?\par}
+\topic{Contribution}Bisicchia and colleagues combine circuit cutting with shot distribution across multiple processors. Their 107,100 simulated runs compare this combination with cutting alone, multi-device execution of the uncut circuit, and single-device execution. They measure elapsed time and the absolute deviation of the estimated expectation value from an ideal simulation.
+\topic{Method}For an initial budget $S$ and $F$ fragments, the equal-split policy assigns $S/F$ shots per fragment. A second policy gives every fragment $S$ shots, raising the total to $FS$. Their gate-count policies reserve 20\% of $S$ for an equal split and weight the other 80\% by each fragment's two-qubit gate count or its exponential. In simulations, the exponential gate-count rule was among the fastest and had one of the lowest errors while preserving the total budget.
+\topic{Application to WQCC}The gate-count policies offer a baseline for testing whether measured coupler error rates add information beyond gate counts. Give both rules the same compiled fragments, reconstruction weights and total physical shots. Report mean squared error for each target, including both squared bias and sampling variance. Keep the $FS$ policy in a separately costed comparison because its lower error also reflects additional measurements.
+\topic{Where to look}Section III-B (PDF p.\ 5) specifies the six allocation rules. Section IV (pp.\ 6--7) describes the experiments and error measure. Figures 5(b) and 6(b) (p.\ 9) compare the policies across runtimes and shot counts.\par
+\vspace{2mm}{\small \href{https://doi.org/10.1109/TQE.2026.3675340}{Publisher record}\enspace$\cdot$\enspace\href{https://github.com/di-unipi-socc/Cut-and-Shoot}{Authors' implementation}}
+\end{document}

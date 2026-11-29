@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C2\enspace /\enspace Finite-shot reconstruction}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}ShotQC: Reducing Sampling Overhead in Quantum Circuit Cutting\par}
+\vspace{3mm}{\small Po-Hung Chen, Bo-Hung Chen, Dah-Wei Chiou and Jie-Hong Roland Jiang\par}
+\vspace{5mm}{\itshape Which measurement configurations dominate reconstruction variance?\par}
+\topic{Contribution}ShotQC reduces the variance of circuit-cutting reconstruction by jointly considering the number of shots sent to each subcircuit configuration and the free parameters of an equivalent wire-cut decomposition. The benchmarks show that the benefit depends on the circuit and how concentrated its output is. This fourth version has a revised title and author order relative to the official v3 copy retained in the main archive.
+\topic{Method}View a reconstructed output as a multilinear function of configuration probability vectors. A first-order covariance calculation estimates how each configuration contributes to uncertainty. Solve for a shot distribution under a fixed total, use preliminary samples to estimate unknown probabilities and optionally update the plan between later measurement segments. Cut reparameterization can change the sensitivities themselves. The extensive benchmark section compares settings of these components.
+\topic{Application to WQCC}For reused WQCC parity streams, two nominal recipe rows can use the same recorded shots. A covariance model must then include repeated powers and cross-recipe terms. ShotQC supplies a relevant adaptive-allocation baseline. Meaningful comparisons charge pilot measurements and identify precisely which estimand and reconstruction coefficients are being optimized.
+\topic{Where to look}Secs. IV--V, Figs. 2--4 and the variance/allocation derivation in Sec. IV.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2412.17704v4}{arXiv:2412.17704v4}}
+\end{document}

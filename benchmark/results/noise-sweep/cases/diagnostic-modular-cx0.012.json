@@ -1,0 +1,1076 @@
+{
+  "case_id": "diagnostic-modular-cx0.012",
+  "planning_failures": {},
+  "plans": {
+    "starter": {
+      "choices": {
+        "primary": "direct",
+        "magnetization_z": "direct"
+      },
+      "target_shots": {
+        "primary": 5997,
+        "magnetization_z": 6003
+      },
+      "experiments": 5,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 0,
+          "decision": "direct_or_factorized",
+          "maximum_qpd_overhead": 1.0,
+          "shot_weighted_two_qubit_gates": 23988
+        },
+        "magnetization_z": {
+          "gate_cuts": 0,
+          "decision": "direct_or_factorized",
+          "maximum_qpd_overhead": 1.0,
+          "shot_weighted_two_qubit_gates": 24012
+        }
+      }
+    },
+    "workbook_average": {
+      "choices": {
+        "primary": "structured_cut",
+        "magnetization_z": "structured_cut"
+      },
+      "target_shots": {
+        "primary": 5964,
+        "magnetization_z": 6036
+      },
+      "experiments": 60,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 2.2445517628518186,
+          "shot_weighted_two_qubit_gates": 5964
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 2.2445517628518186,
+          "shot_weighted_two_qubit_gates": 6036
+        }
+      }
+    },
+    "calibrated_mean": {
+      "choices": {
+        "primary": "structured_cut",
+        "magnetization_z": "structured_cut"
+      },
+      "target_shots": {
+        "primary": 5964,
+        "magnetization_z": 6036
+      },
+      "experiments": 60,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 2.2445517628518186,
+          "shot_weighted_two_qubit_gates": 5964
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 2.2445517628518186,
+          "shot_weighted_two_qubit_gates": 6036
+        }
+      }
+    },
+    "edge": {
+      "choices": {
+        "primary": "structured_cut",
+        "magnetization_z": "structured_cut"
+      },
+      "target_shots": {
+        "primary": 5964,
+        "magnetization_z": 6036
+      },
+      "experiments": 60,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 2.2445517628518186,
+          "shot_weighted_two_qubit_gates": 5964
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 2.2445517628518186,
+          "shot_weighted_two_qubit_gates": 6036
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1479216506,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.376354844088711,
+          "sampling_interval": [
+            0.33812650057221394,
+            0.41458318760520807
+          ],
+          "sampling_standard_error_approx": 0.01196473743337963,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2672020022,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.001480406823876773
+        },
+        "magnetization_z": {
+          "estimate": 0.6831148123473241,
+          "sampling_interval": [
+            0.5954378397966763,
+            0.7707917848979717
+          ],
+          "sampling_standard_error_approx": 0.0091213304576455,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1921129358,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.001095168652361055
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.001287787738118914,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1479216506,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3718918019499255,
+          "sampling_interval": [
+            0.12564188003455626,
+            0.637267109997063
+          ],
+          "sampling_standard_error_approx": 0.02262581047425089,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2672020022,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.001843766080407328
+        },
+        "magnetization_z": {
+          "estimate": 0.7085770611870843,
+          "sampling_interval": [
+            0.17866723441084967,
+            1.0868865162581707
+          ],
+          "sampling_standard_error_approx": 0.018994345241596513,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1921129358,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 5.823343700071242e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009509997587040203,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1479216506,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3718918019499255,
+          "sampling_interval": [
+            0.12564188003455626,
+            0.637267109997063
+          ],
+          "sampling_standard_error_approx": 0.02262581047425089,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2672020022,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.001843766080407328
+        },
+        "magnetization_z": {
+          "estimate": 0.7085770611870843,
+          "sampling_interval": [
+            0.17866723441084967,
+            1.0868865162581707
+          ],
+          "sampling_standard_error_approx": 0.018994345241596513,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1921129358,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 5.823343700071242e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009509997587040203,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1479216506,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3718918019499255,
+          "sampling_interval": [
+            0.12564188003455626,
+            0.637267109997063
+          ],
+          "sampling_standard_error_approx": 0.02262581047425089,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2672020022,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.001843766080407328
+        },
+        "magnetization_z": {
+          "estimate": 0.7085770611870843,
+          "sampling_interval": [
+            0.17866723441084967,
+            1.0868865162581707
+          ],
+          "sampling_standard_error_approx": 0.018994345241596513,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1921129358,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 5.823343700071242e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0009509997587040203,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1357464563,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3613473403368351,
+          "sampling_interval": [
+            0.32311899682033807,
+            0.3995756838533321
+          ],
+          "sampling_standard_error_approx": 0.012041650669204004,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2690840292,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0028604910783302166
+        },
+        "magnetization_z": {
+          "estimate": 0.6777830335332,
+          "sampling_interval": [
+            0.5901060609825525,
+            0.7654600060838477
+          ],
+          "sampling_standard_error_approx": 0.009157988596066933,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 275385582,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.001476489175329201
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0021684901268297085,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1357464563,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3473928079289728,
+          "sampling_interval": [
+            0.1100093852028314,
+            0.6025233654796073
+          ],
+          "sampling_standard_error_approx": 0.022739546442014372,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2690840292,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.004547896166460552
+        },
+        "magnetization_z": {
+          "estimate": 0.6805424626545398,
+          "sampling_interval": [
+            0.15985871008090907,
+            1.0666810117745342
+          ],
+          "sampling_standard_error_approx": 0.01940505069346548,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 275385582,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.001272040882402789
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0029099685244316706,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1357464563,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3473928079289728,
+          "sampling_interval": [
+            0.1100093852028314,
+            0.6025233654796073
+          ],
+          "sampling_standard_error_approx": 0.022739546442014372,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2690840292,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.004547896166460552
+        },
+        "magnetization_z": {
+          "estimate": 0.6805424626545398,
+          "sampling_interval": [
+            0.15985871008090907,
+            1.0666810117745342
+          ],
+          "sampling_standard_error_approx": 0.01940505069346548,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 275385582,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.001272040882402789
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0029099685244316706,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1357464563,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3473928079289728,
+          "sampling_interval": [
+            0.1100093852028314,
+            0.6025233654796073
+          ],
+          "sampling_standard_error_approx": 0.022739546442014372,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2690840292,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.004547896166460552
+        },
+        "magnetization_z": {
+          "estimate": 0.6805424626545398,
+          "sampling_interval": [
+            0.15985871008090907,
+            1.0666810117745342
+          ],
+          "sampling_standard_error_approx": 0.01940505069346548,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 275385582,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.001272040882402789
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0029099685244316706,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 1697762124,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.4020343505085876,
+          "sampling_interval": [
+            0.36380600699209054,
+            0.44026269402508467
+          ],
+          "sampling_standard_error_approx": 0.011824604758171368,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3189217162,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0001637516607230941
+        },
+        "magnetization_z": {
+          "estimate": 0.684116811014879,
+          "sampling_interval": [
+            0.5964398384642314,
+            0.7717937835655266
+          ],
+          "sampling_standard_error_approx": 0.0091271295255222,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1856475635,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.001029853703659768
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0005968026821914311,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 1697762124,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.40617676345234704,
+          "sampling_interval": [
+            0.15934469170218216,
+            0.6734170969395069
+          ],
+          "sampling_standard_error_approx": 0.022483364409601633,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3189217162,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 7.489406710197773e-05
+        },
+        "magnetization_z": {
+          "estimate": 0.7001615095830311,
+          "sampling_interval": [
+            0.18664404739789658,
+            1.0933489926318254
+          ],
+          "sampling_standard_error_approx": 0.018462643988931667,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1856475635,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.00025749450156231093
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00016619428433214432,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 1697762124,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.40617676345234704,
+          "sampling_interval": [
+            0.15934469170218216,
+            0.6734170969395069
+          ],
+          "sampling_standard_error_approx": 0.022483364409601633,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3189217162,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 7.489406710197773e-05
+        },
+        "magnetization_z": {
+          "estimate": 0.7001615095830311,
+          "sampling_interval": [
+            0.18664404739789658,
+            1.0933489926318254
+          ],
+          "sampling_standard_error_approx": 0.018462643988931667,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1856475635,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.00025749450156231093
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00016619428433214432,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 1697762124,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.40617676345234704,
+          "sampling_interval": [
+            0.15934469170218216,
+            0.6734170969395069
+          ],
+          "sampling_standard_error_approx": 0.022483364409601633,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3189217162,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 7.489406710197773e-05
+        },
+        "magnetization_z": {
+          "estimate": 0.7001615095830311,
+          "sampling_interval": [
+            0.18664404739789658,
+            1.0933489926318254
+          ],
+          "sampling_standard_error_approx": 0.018462643988931667,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1856475635,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.00025749450156231093
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.00016619428433214432,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 1263965954,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3583458395864599,
+          "sampling_interval": [
+            0.32011749606996287,
+            0.3965741831029569
+          ],
+          "sampling_standard_error_approx": 0.01205660058309435,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3916659625,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0031905619697479236
+        },
+        "magnetization_z": {
+          "estimate": 0.6867823673106819,
+          "sampling_interval": [
+            0.5991053947600342,
+            0.7744593398613294
+          ],
+          "sampling_standard_error_approx": 0.009129378558774619,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2145946952,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0008658763804398146
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.002028219175093869,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 1263965954,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3839892311497022,
+          "sampling_interval": [
+            0.14063488469069452,
+            0.6509170941014876
+          ],
+          "sampling_standard_error_approx": 0.02254795799281823,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3916659625,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0009512084936956077
+        },
+        "magnetization_z": {
+          "estimate": 0.7057111554234702,
+          "sampling_interval": [
+            0.18037770419005283,
+            1.0925792947549358
+          ],
+          "sampling_standard_error_approx": 0.018940289536527172,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2145946952,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0001101867858243481
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0005306976397599779,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 1263965954,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3839892311497022,
+          "sampling_interval": [
+            0.14063488469069452,
+            0.6509170941014876
+          ],
+          "sampling_standard_error_approx": 0.02254795799281823,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3916659625,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0009512084936956077
+        },
+        "magnetization_z": {
+          "estimate": 0.7057111554234702,
+          "sampling_interval": [
+            0.18037770419005283,
+            1.0925792947549358
+          ],
+          "sampling_standard_error_approx": 0.018940289536527172,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2145946952,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0001101867858243481
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0005306976397599779,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 1263965954,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3839892311497022,
+          "sampling_interval": [
+            0.14063488469069452,
+            0.6509170941014876
+          ],
+          "sampling_standard_error_approx": 0.02254795799281823,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3916659625,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0009512084936956077
+        },
+        "magnetization_z": {
+          "estimate": 0.7057111554234702,
+          "sampling_interval": [
+            0.18037770419005283,
+            1.0925792947549358
+          ],
+          "sampling_standard_error_approx": 0.018940289536527172,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2145946952,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0001101867858243481
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0005306976397599779,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 2780736036,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.392029348007337,
+          "sampling_interval": [
+            0.35380100449083995,
+            0.4302576915238341
+          ],
+          "sampling_standard_error_approx": 0.011880499255441209,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 781140398,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0005199107409102127
+        },
+        "magnetization_z": {
+          "estimate": 0.6914499222740395,
+          "sampling_interval": [
+            0.6037729497233919,
+            0.7791268948246871
+          ],
+          "sampling_standard_error_approx": 0.009063112738609973,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3308138725,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0006129695822991344
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0005664401616046735,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 2780736036,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3821498443763911,
+          "sampling_interval": [
+            0.13796810849413838,
+            0.6535905538995838
+          ],
+          "sampling_standard_error_approx": 0.02228089096712663,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 781140398,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0010680513502868204
+        },
+        "magnetization_z": {
+          "estimate": 0.67400465042261,
+          "sampling_interval": [
+            0.15457837748246467,
+            1.0622867023104203
+          ],
+          "sampling_standard_error_approx": 0.019191695417101567,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3308138725,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0017811349370728481
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0014245931436798341,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 2780736036,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3821498443763911,
+          "sampling_interval": [
+            0.13796810849413838,
+            0.6535905538995838
+          ],
+          "sampling_standard_error_approx": 0.02228089096712663,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 781140398,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0010680513502868204
+        },
+        "magnetization_z": {
+          "estimate": 0.67400465042261,
+          "sampling_interval": [
+            0.15457837748246467,
+            1.0622867023104203
+          ],
+          "sampling_standard_error_approx": 0.019191695417101567,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3308138725,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0017811349370728481
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0014245931436798341,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-modular-cx0.012",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 2780736036,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3821498443763911,
+          "sampling_interval": [
+            0.13796810849413838,
+            0.6535905538995838
+          ],
+          "sampling_standard_error_approx": 0.02228089096712663,
+          "confidence": 0.975,
+          "physical_shots": 5964,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 781140398,
+          "ideal_reference": 0.41483089929031364,
+          "squared_error": 0.0010680513502868204
+        },
+        "magnetization_z": {
+          "estimate": 0.67400465042261,
+          "sampling_interval": [
+            0.15457837748246467,
+            1.0622867023104203
+          ],
+          "sampling_standard_error_approx": 0.019191695417101567,
+          "confidence": 0.975,
+          "physical_shots": 6036,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3308138725,
+          "ideal_reference": 0.7162081447930155,
+          "squared_error": 0.0017811349370728481
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0014245931436798341,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    }
+  ]
+}

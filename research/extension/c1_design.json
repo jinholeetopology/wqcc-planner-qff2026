@@ -1,0 +1,21 @@
+{
+  "caps": [
+    8,
+    32,
+    256
+  ],
+  "shots": 12000,
+  "holdout_seeds": [
+    817301,
+    817302,
+    817303,
+    817304,
+    817305,
+    817306,
+    817307,
+    817308
+  ],
+  "policy": "minimize mean target upper bound on squared bias plus disjoint-product variance envelope",
+  "cases": "two four-qubit instances in each of four WQCC families per cohort, each with left and center hotspot",
+  "ablation": "polygon constraints use only signed parity-mean change; do not supply either marginal mean"
+}

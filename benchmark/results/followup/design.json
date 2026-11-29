@@ -1,0 +1,266 @@
+{
+  "files": {
+    "followup.py": "0f87a23b7271eab0d077ab9a5a23cabf3ebea57e4a67d394b6d46821da7573e7",
+    "__init__.py": "64ade621346190e0b8171f1122cb278fba3fae5419f8c3928d6bf642a5ac163f",
+    "__main__.py": "4da6cc70dfb3e3a1881ae5ee25e234688296fccac7fd1129e489277543c650f1",
+    "benchmark.py": "f4802f1eaec4aea103c731c32e9ee08164a5a2e164cab69ff48578101fb26253",
+    "bundle.py": "3865c51e8f8b40b6843ce778718ddfa2691fda615c144a37df28b272c4299b15",
+    "conditions.py": "2ebeceda1502c5415b0284309a4cd23d02bae580e4b1e6e92da3dc232bee15b7",
+    "engine.py": "71d7e519d0eaa32abe5be64ac82202fa9251157da8658834bdd18c75153cd536",
+    "instances.py": "cdd39594e78eafb9c6909d84130667aa06db1d223c1541aa5f3bdd8a11ac8fb1",
+    "participant.py": "44ffcf1a2fdbc75870a76af12eff831f75b82fbe309e4016345897de77defcc9",
+    "reference.py": "5c49a12de86fcd8ba351d4f8994ff23fd37594666bac33db4ffa82fd614936a5",
+    "scoring.py": "fcbccc2d84680bcbfe86f3e6c3a36ad78e4db23621626ad4a44fbb88d78fdf88",
+    "statistics.py": "c2a6d8b56bd332567b202e5482ad3260a43620b9933ad6e8e9577763f4696aa7",
+    "suites.py": "ed0c9715e5a98ff758219ed87d3d41d972b4c005dc585a4b277908a2339d381b",
+    "toolkit.py": "2bd535bfed06ea1d802fc9d7bc7a7b1f7be3d8371cb31fdd757b340a79e8da94",
+    "visualization.py": "c4eea2d85096a2ad251e97d3f647c72deb490eb95d1512fc6716386c7919badd"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "qiskit": "2.5.2",
+      "qiskit-aer": "0.17.2",
+      "qiskit-addon-cutting": "0.10.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "specs": [
+    {
+      "case_id": "fresh-qaoa-0",
+      "split": "validation",
+      "stratum": "qaoa",
+      "kwargs": {
+        "family": "qaoa",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679321,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-qaoa-1",
+      "split": "validation",
+      "stratum": "qaoa",
+      "kwargs": {
+        "family": "qaoa",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679322,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-spin-0",
+      "split": "validation",
+      "stratum": "spin",
+      "kwargs": {
+        "family": "spin",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679331,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-spin-1",
+      "split": "validation",
+      "stratum": "spin",
+      "kwargs": {
+        "family": "spin",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679332,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-variational-0",
+      "split": "validation",
+      "stratum": "variational",
+      "kwargs": {
+        "family": "variational",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679341,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-variational-1",
+      "split": "validation",
+      "stratum": "variational",
+      "kwargs": {
+        "family": "variational",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679342,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-modular-0",
+      "split": "validation",
+      "stratum": "modular",
+      "kwargs": {
+        "family": "modular",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679351,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    },
+    {
+      "case_id": "fresh-modular-1",
+      "split": "validation",
+      "stratum": "modular",
+      "kwargs": {
+        "family": "modular",
+        "generator_version": 2,
+        "n_qubits": 4,
+        "max_width": 4,
+        "layers": 1,
+        "graph": "modular",
+        "module_size": 2,
+        "weighted": true,
+        "relabel": false,
+        "seed": 679352,
+        "disorder": 0.4,
+        "coupling_strength": 1.0,
+        "hardware": {
+          "name": "matched-hotspot",
+          "topology": "line",
+          "one_qubit_error": 0.0005,
+          "readout_error": 0.005,
+          "two_qubit_error": 0.020666666666666667
+        }
+      }
+    }
+  ],
+  "width": 4,
+  "shots": 12000,
+  "repeats": 5,
+  "measurement_seed": 792141,
+  "methods": [
+    "starter",
+    "local_mean",
+    "local_edge",
+    "joint_width_mean",
+    "joint_width_edge",
+    "joint_envelope_mean",
+    "joint_envelope_edge"
+  ],
+  "profiles": {
+    "left": [
+      0.056,
+      0.003,
+      0.003
+    ],
+    "center": [
+      0.003,
+      0.056,
+      0.003
+    ]
+  },
+  "description": "Bidirectional rates per undirected coupler in order 01,12,23; same seed across profiles/policies; exact record reuse for identical ordered strategies within a profile. Equal weight per circuit, profile, replicate, target. Fresh circuit generator seeds fixed before measurement. Width proxy denotes maximum QPD overhead over target shots."
+}

@@ -1,0 +1,902 @@
+[
+  {
+    "width": 6,
+    "seed": 17639001,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.01378199355952546,
+        "upper": 0.5842040459250735,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.002283160494707208,
+        "upper": 0.01438527167690103,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0007960154186222724,
+        "upper": 0.0011301759280641108,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639002,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.1392084191246065,
+        "upper": 1.9501745630552376,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.07806633897645393,
+        "upper": 1.5750572000188292,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.02137812807849708,
+        "upper": 0.19849155872864246,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639003,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.02834422900314513,
+        "upper": 1.4903858740724543,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.004418022936702277,
+        "upper": 0.03549988112466507,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0004505705899371911,
+        "upper": 8.71387765844292e-06,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639004,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.04427885126831425,
+        "upper": 0.8399092883026055,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.02529156519223985,
+        "upper": 0.15857539691772854,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.010178748961453729,
+        "upper": 0.022935910430642217,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639005,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.05904722082431065,
+        "upper": 1.2693055687310213,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.024283161815326443,
+        "upper": 0.20966834962850558,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.004136782997765699,
+        "upper": 0.00204680381362936,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639006,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.07813392344162852,
+        "upper": 1.4152327060593022,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.014921310382477437,
+        "upper": 0.3087251295256368,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": 0.0005679621628559156,
+        "upper": 0.0006581927044744359,
+        "status": "direct"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639007,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.029094868437232885,
+        "upper": 0.9542442544162164,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.008105851632904502,
+        "upper": 0.012068200096178639,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.003044766421725683,
+        "upper": -0.003037610120575175,
+        "status": "cut"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639008,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.021219623097565497,
+        "upper": 0.4064587223632261,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.005486898002362926,
+        "upper": 0.04769420707567456,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": 7.874752695712943e-05,
+        "upper": 9.776855411667648e-05,
+        "status": "direct"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639009,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.06394147318566777,
+        "upper": 1.7105167789713307,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.025981574105564346,
+        "upper": 0.6935395715774632,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0035408940744787905,
+        "upper": 0.02716323018179427,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639010,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.3137318907426013,
+        "upper": 2.2976311124717426,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.17792524308069418,
+        "upper": 1.542156351959837,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.06248325583486348,
+        "upper": 0.6546628100111362,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639011,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.01346845494209855,
+        "upper": 0.9307859158542303,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.003592928324438422,
+        "upper": 0.14406125019541302,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.00010175000325356322,
+        "upper": 0.0022328674198699313,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639012,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.267909183246953,
+        "upper": 2.109165112499739,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.2697982370444389,
+        "upper": 1.7548652597230854,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.15487744899591963,
+        "upper": 1.5085085890301444,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639013,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.6513655113868775,
+        "upper": 2.6539346125721757,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.35218505420817187,
+        "upper": 1.8317719844320433,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.13776589582467225,
+        "upper": 1.3623882569886567,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639014,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.09540618221779162,
+        "upper": 1.872458968276644,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.025743539213659447,
+        "upper": 0.2780140271941492,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.00199723129344907,
+        "upper": -0.001988140572967702,
+        "status": "cut"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639015,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.08801097435477748,
+        "upper": 2.441204410213083,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.050072779216983734,
+        "upper": 0.9456038135006295,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.010045374987736283,
+        "upper": 0.046121306336504735,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639016,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.05881730212439146,
+        "upper": 1.8851453748395008,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.026589663430422614,
+        "upper": 0.341301915214031,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0053508585465788586,
+        "upper": 0.011062289946464455,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639017,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.02153758142349622,
+        "upper": 0.6900599283520471,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.00508309542783655,
+        "upper": 0.04818733230024068,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0015046090893119494,
+        "upper": 0.002983658727821706,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639018,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.12957722500296165,
+        "upper": 1.9804202926624515,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.03429487811061682,
+        "upper": 0.3438783226029707,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.001966479377924734,
+        "upper": -0.0018743389257635567,
+        "status": "cut"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639019,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.10735030879267039,
+        "upper": 1.9392744221527711,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.045714614586479116,
+        "upper": 0.9970363048994976,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0028629196704895547,
+        "upper": 0.01283704867029091,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639020,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.1769089879519809,
+        "upper": 1.7552043777937076,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.028808858366617437,
+        "upper": 0.4307083886945222,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0033540910855746607,
+        "upper": 0.021709618647202205,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639021,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.06488588012777532,
+        "upper": 2.126515501972904,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.02107290686980331,
+        "upper": 0.17030964455453815,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0031475443763814997,
+        "upper": -0.0023148991879798466,
+        "status": "cut"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639022,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.024769162911460398,
+        "upper": 0.32695724054236763,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.011364655836245555,
+        "upper": 0.10444359761141805,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.004579788194635945,
+        "upper": 0.008827344580449632,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639023,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.07148151987311412,
+        "upper": 1.3357376013178945,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.005505836808984698,
+        "upper": 0.15173856871068797,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -9.171742179745607e-05,
+        "upper": 0.0040780111067188745,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 6,
+    "seed": 17639024,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.07212842352601431,
+        "upper": 1.7718880797719088,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.024589042523129177,
+        "upper": 0.3771586042807215,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.003045684558465564,
+        "upper": 0.005734538612678218,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648001,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.19720091345188248,
+        "upper": 2.469465180608888,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.15250908810141425,
+        "upper": 1.421428627492319,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.06384708592555208,
+        "upper": 0.9971536030036839,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648002,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.555693198276323,
+        "upper": 3.0518509256004758,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.2373691254016609,
+        "upper": 1.7572638533556635,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.07397693075584487,
+        "upper": 0.558795302680496,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648003,
+    "results": [],
+    "reason": "cut expansion too large: 7776 QPD terms, overhead 1.11e+04"
+  },
+  {
+    "width": 8,
+    "seed": 17648004,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 6.56e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648005,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.09091658645093198,
+        "upper": 1.8816759359700603,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.028541230233498183,
+        "upper": 0.40672569185249213,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.001440176889723299,
+        "upper": -0.0009989089992500008,
+        "status": "cut"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648006,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.21e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648007,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.02e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648008,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.12322641609747587,
+        "upper": 5.898499201630609,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.055256828196690436,
+        "upper": 1.198786556110354,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0032069327189529345,
+        "upper": 0.0005370008228329525,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648009,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.25e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648010,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.81e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648011,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.29e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648012,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.05e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648013,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 6.56e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648014,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 6.56e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648015,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.19828216554258116,
+        "upper": 1.787591373551567,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.035870849626481294,
+        "upper": 0.5656590191868087,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0016975241998918784,
+        "upper": 0.007870309033544791,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648016,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.1263929159235322,
+        "upper": 2.4987941259952855,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.035444472901574986,
+        "upper": 0.3079760681616754,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.00542062027568197,
+        "upper": 0.0007905817219957766,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648017,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.10480301608479825,
+        "upper": 1.5248242423880494,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.038204674276724214,
+        "upper": 0.9750777925084191,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.004911013525876797,
+        "upper": 0.07594664225187113,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648018,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 6.56e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648019,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.04058973755192495,
+        "upper": 1.23119556386726,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.012193707103736863,
+        "upper": 0.07947305409870958,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.0057713719075081805,
+        "upper": 0.004764028656137974,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648020,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 1.47e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648021,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.16918527601235395,
+        "upper": 4.583456040307146,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.06438268078578432,
+        "upper": 0.552364059006029,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.011871751430800676,
+        "upper": 0.020744886402756395,
+        "status": "unresolved"
+      }
+    ]
+  },
+  {
+    "width": 8,
+    "seed": 17648022,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 6.56e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648023,
+    "results": [],
+    "reason": "cut expansion too large: 1296 QPD terms, overhead 2.03e+03"
+  },
+  {
+    "width": 8,
+    "seed": 17648024,
+    "results": [
+      {
+        "cap": 8,
+        "lower": -0.12450294774534186,
+        "upper": 2.275404616287229,
+        "status": "unresolved"
+      },
+      {
+        "cap": 32,
+        "lower": -0.11859389041445789,
+        "upper": 1.7235794149539514,
+        "status": "unresolved"
+      },
+      {
+        "cap": 128,
+        "lower": -0.03984831877859092,
+        "upper": 0.3313332332454603,
+        "status": "unresolved"
+      }
+    ]
+  }
+]

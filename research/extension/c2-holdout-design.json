@@ -1,0 +1,12 @@
+{
+  "experiment": "Fresh modular circuits with a fixed no-pilot reconstruction rule",
+  "seeds": [814301, 814302, 814303, 814304],
+  "template": "validation-modular-direct-feasible-0",
+  "unchanged": "Original v2 six-qubit generator, relabel=true, one layer, modular graph, ring noise map, width six, two observables",
+  "shots": 12000,
+  "candidate": "structured_cut for primary; direct for magnetization_z",
+  "decision": "When both targets compile, aggregate physically identical circuit-plus-parity streams, estimate monomials by complete distinct-shot averages and optimize prior-averaged variance with independent Jeffreys parity priors. Choose candidate ledgers without any noisy or ideal means.",
+  "comparator": "One-setting full-Z joint direct readout",
+  "primary": "Two-target mean MSE averaged over all four new circuits, falling back to the shared direct control when the cut exceeds the original generator caps; also list every infeasibility and paired result and conditional-on-feasible summary. This tests a fixed cut candidate, not a risk-aware selector.",
+  "frozen_before_generator_execution": true
+}

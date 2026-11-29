@@ -1,0 +1,11 @@
+\paragraph{Independent confirmation on 80 further modular circuits.}
+After the first 24 cases per width, we froze both partition policies and drew 40 additional uniform generator seeds per width from two separate pseudorandom streams. No circuit overlaps either earlier panel. The table includes every fallback at the full direct MSE. The difference is policy minus direct, and its standard error uses the 40 paired circuit-level differences.
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Qubits & Policy & Feasible & Wins/losses & Direct MSE & Policy MSE & Difference $\pm$ SE\\\midrule
+6 & Workbook & 14/40 & 11/3 & .006144 & .005610 & $-.000534\pm.000232$\\
+6 & Graph pairing & 40/40 & 29/11 & .006144 & .004025 & $-.002119\pm.000534$\\
+8 & Workbook & 0/40 & 0/0 & .008661 & .008661 & $0\pm0$\\
+8 & Graph pairing & 17/40 & 16/1 & .008661 & .007722 & $-.000939\pm.000295$\\\bottomrule
+\end{tabular}\end{center}
+Graph pairing lowered mean MSE by 34.5\% and 10.8\% at six and eight qubits. Its first-panel mean differences were $-.001073$ and $-.000950$, respectively. The direction replicated at both widths, with a larger six-qubit gain on the new draws. To quantify four-case variability under the original six-qubit workbook policy, we enumerated all 91,390 distinct four-seed subsets of these 40 cases. Cutting had higher mean MSE in 12,177 subsets (13.3\%). Another 14,950 (16.4\%) tied because every case fell back to direct. The remaining 64,263 favored the cut. These fractions describe the observed panel and help explain why the earlier four-seed comparison could miss the average gain.

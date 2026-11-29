@@ -1,0 +1,15 @@
+{
+  "n": 128,
+  "max_binomial_risk_error": 2.6020852139652106e-18,
+  "early_minus_reallocated_descriptive": {
+    "gap": -3.246500205033307e-07,
+    "se": 8.7672976212178e-06,
+    "interval": [
+      -1.784469630532851e-05,
+      1.719539626432185e-05
+    ],
+    "lower": 17,
+    "tie": 0,
+    "higher": 47
+  }
+}

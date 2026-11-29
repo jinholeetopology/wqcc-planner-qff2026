@@ -1,0 +1,583 @@
+{
+  "design": "Retrospective stress test on frozen actions. A stale message names the opposite hotspot. The robust competitor minimizes the maximum model upper risk across both hotspot maps.",
+  "by_cohort": {
+    "archive": {
+      "profiles": 16,
+      "mean_mse": {
+        "direct": 0.001719570957975222,
+        "correct": 0.001011205402072913,
+        "swapped": 0.002473842340912546,
+        "minimax": 0.001564136553285444
+      },
+      "root_risk": {
+        "direct": 0.04146770982312891,
+        "correct": 0.0317994560027827,
+        "swapped": 0.04973773558288059,
+        "minimax": 0.039549166278006975
+      },
+      "break_even_flip_probability_vs_direct": 0.48430716953195724
+    },
+    "holdout": {
+      "profiles": 16,
+      "mean_mse": {
+        "direct": 0.0016651887921447493,
+        "correct": 0.0008332268758846287,
+        "swapped": 0.002532585877677184,
+        "minimax": 0.0015493205065959157
+      },
+      "root_risk": {
+        "direct": 0.040806724839721566,
+        "correct": 0.028865669503488546,
+        "swapped": 0.050324803801676005,
+        "minimax": 0.03936140884922586
+      },
+      "break_even_flip_probability_vs_direct": 0.4895739601711776
+    }
+  },
+  "rows": [
+    {
+      "circuit": "archive-fresh-qaoa-0",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.001001923820478435,
+        "correct": 0.001001923820478435,
+        "swapped": 0.00286389667812824,
+        "minimax": 0.001001923820478435
+      }
+    },
+    {
+      "circuit": "archive-fresh-qaoa-0",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0017365613728606987,
+        "correct": 0.0006247760808714683,
+        "swapped": 0.0017365613728606987,
+        "minimax": 0.0017365613728606987
+      }
+    },
+    {
+      "circuit": "archive-fresh-qaoa-1",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0002898400071324411,
+        "correct": 0.0002898400071324411,
+        "swapped": 0.0002898400071324411,
+        "minimax": 0.0002898400071324411
+      }
+    },
+    {
+      "circuit": "archive-fresh-qaoa-1",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.00037209605980590544,
+        "correct": 0.00037209605980590544,
+        "swapped": 0.00037209605980590544,
+        "minimax": 0.00037209605980590544
+      }
+    },
+    {
+      "circuit": "archive-fresh-spin-0",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0023782845563959125,
+        "correct": 0.0023782845563959125,
+        "swapped": 0.006028246114580878,
+        "minimax": 0.0023782845563959125
+      }
+    },
+    {
+      "circuit": "archive-fresh-spin-0",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0022102376824537527,
+        "correct": 0.0003730744864385247,
+        "swapped": 0.0022102376824537527,
+        "minimax": 0.0022102376824537527
+      }
+    },
+    {
+      "circuit": "archive-fresh-spin-1",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0015101654359134448,
+        "correct": 0.0015101654359134448,
+        "swapped": 0.00399020601460193,
+        "minimax": 0.0015101654359134448
+      }
+    },
+    {
+      "circuit": "archive-fresh-spin-1",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0010782082152673497,
+        "correct": 0.0006413383102095119,
+        "swapped": 0.0010782082152673497,
+        "minimax": 0.0010782082152673497
+      }
+    },
+    {
+      "circuit": "archive-fresh-variational-0",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0007669128545548792,
+        "correct": 0.0007669128545548792,
+        "swapped": 0.0007669128545548792,
+        "minimax": 0.0007669128545548792
+      }
+    },
+    {
+      "circuit": "archive-fresh-variational-0",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0004842765049258898,
+        "correct": 0.0004842765049258898,
+        "swapped": 0.0004842765049258898,
+        "minimax": 0.0004842765049258898
+      }
+    },
+    {
+      "circuit": "archive-fresh-variational-1",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.001649199632133887,
+        "correct": 0.001649199632133887,
+        "swapped": 0.001649199632133887,
+        "minimax": 0.001649199632133887
+      }
+    },
+    {
+      "circuit": "archive-fresh-variational-1",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0014680709402551005,
+        "correct": 0.0014680709402551005,
+        "swapped": 0.0014680709402551005,
+        "minimax": 0.0014680709402551005
+      }
+    },
+    {
+      "circuit": "archive-fresh-modular-0",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|structured_cut",
+        "minimax": "structured_cut|direct"
+      },
+      "mse": {
+        "direct": 0.002744806025161655,
+        "correct": 0.002744806025161655,
+        "swapped": 0.005897478176090153,
+        "minimax": 0.004993788740101663
+      }
+    },
+    {
+      "circuit": "archive-fresh-modular-0",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|structured_cut",
+        "swapped": "direct|direct",
+        "minimax": "structured_cut|direct"
+      },
+      "mse": {
+        "direct": 0.006201047148041364,
+        "correct": 0.0005614137202145243,
+        "swapped": 0.006201047148041364,
+        "minimax": 0.0018897767430382387
+      }
+    },
+    {
+      "circuit": "archive-fresh-modular-1",
+      "cohort": "archive",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|structured_cut",
+        "minimax": "structured_cut|direct"
+      },
+      "mse": {
+        "direct": 0.0009891535099618093,
+        "correct": 0.0009891535099618093,
+        "swapped": 0.0019128484915072385,
+        "minimax": 0.0014662815069507462
+      }
+    },
+    {
+      "circuit": "archive-fresh-modular-1",
+      "cohort": "archive",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|structured_cut",
+        "swapped": "direct|direct",
+        "minimax": "structured_cut|direct"
+      },
+      "mse": {
+        "direct": 0.0026323515622610266,
+        "correct": 0.00032395448871321757,
+        "swapped": 0.0026323515622610266,
+        "minimax": 0.001730560780298758
+      }
+    },
+    {
+      "circuit": "holdout-fresh-qaoa-0",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0007162077304695035,
+        "correct": 0.0007162077304695035,
+        "swapped": 0.0016729543458344873,
+        "minimax": 0.0007162077304695035
+      }
+    },
+    {
+      "circuit": "holdout-fresh-qaoa-0",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0010983077871344093,
+        "correct": 0.00040960112464236804,
+        "swapped": 0.0010983077871344093,
+        "minimax": 0.0010983077871344093
+      }
+    },
+    {
+      "circuit": "holdout-fresh-qaoa-1",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0004146955633148791,
+        "correct": 0.0004146955633148791,
+        "swapped": 0.0011185004252693223,
+        "minimax": 0.0004146955633148791
+      }
+    },
+    {
+      "circuit": "holdout-fresh-qaoa-1",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0006348931116148167,
+        "correct": 0.00044063209213489226,
+        "swapped": 0.0006348931116148167,
+        "minimax": 0.0006348931116148167
+      }
+    },
+    {
+      "circuit": "holdout-fresh-spin-0",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0021944326576464066,
+        "correct": 0.0021944326576464066,
+        "swapped": 0.005874909163626529,
+        "minimax": 0.0021944326576464066
+      }
+    },
+    {
+      "circuit": "holdout-fresh-spin-0",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0019907672268126356,
+        "correct": 0.0004746820767232354,
+        "swapped": 0.0019907672268126356,
+        "minimax": 0.0019907672268126356
+      }
+    },
+    {
+      "circuit": "holdout-fresh-spin-1",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.002328663235307532,
+        "correct": 0.002328663235307532,
+        "swapped": 0.006369607800884455,
+        "minimax": 0.002328663235307532
+      }
+    },
+    {
+      "circuit": "holdout-fresh-spin-1",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0023290560300596665,
+        "correct": 0.0003697718514874244,
+        "swapped": 0.0023290560300596665,
+        "minimax": 0.0023290560300596665
+      }
+    },
+    {
+      "circuit": "holdout-fresh-variational-0",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0004658948953840319,
+        "correct": 0.0004658948953840319,
+        "swapped": 0.0004658948953840319,
+        "minimax": 0.0004658948953840319
+      }
+    },
+    {
+      "circuit": "holdout-fresh-variational-0",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0002634953768427487,
+        "correct": 0.0002634953768427487,
+        "swapped": 0.0002634953768427487,
+        "minimax": 0.0002634953768427487
+      }
+    },
+    {
+      "circuit": "holdout-fresh-variational-1",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.0003572496572439651,
+        "correct": 0.0003572496572439651,
+        "swapped": 0.0003572496572439651,
+        "minimax": 0.0003572496572439651
+      }
+    },
+    {
+      "circuit": "holdout-fresh-variational-1",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "direct|direct",
+        "minimax": "direct|direct"
+      },
+      "mse": {
+        "direct": 0.000274213576017272,
+        "correct": 0.000274213576017272,
+        "swapped": 0.000274213576017272,
+        "minimax": 0.000274213576017272
+      }
+    },
+    {
+      "circuit": "holdout-fresh-modular-0",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|structured_cut",
+        "minimax": "direct|structured_cut"
+      },
+      "mse": {
+        "direct": 0.0020492262042800646,
+        "correct": 0.0020492262042800646,
+        "swapped": 0.004787145347243722,
+        "minimax": 0.0030248154687282655
+      }
+    },
+    {
+      "circuit": "holdout-fresh-modular-0",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|structured_cut",
+        "swapped": "direct|direct",
+        "minimax": "direct|structured_cut"
+      },
+      "mse": {
+        "direct": 0.005463052734873176,
+        "correct": 0.0005945687797243257,
+        "swapped": 0.005463052734873176,
+        "minimax": 0.0041499572881233595
+      }
+    },
+    {
+      "circuit": "holdout-fresh-modular-1",
+      "cohort": "holdout",
+      "actual_map": "left",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "direct|direct",
+        "swapped": "structured_cut|structured_cut",
+        "minimax": "direct|structured_cut"
+      },
+      "mse": {
+        "direct": 0.001511444812470703,
+        "correct": 0.001511444812470703,
+        "swapped": 0.003269906489149524,
+        "minimax": 0.002259486380728452
+      }
+    },
+    {
+      "circuit": "holdout-fresh-modular-1",
+      "cohort": "holdout",
+      "actual_map": "center",
+      "chosen": {
+        "direct": "direct|direct",
+        "correct": "structured_cut|structured_cut",
+        "swapped": "direct|direct",
+        "minimax": "direct|structured_cut"
+      },
+      "mse": {
+        "direct": 0.004551420074844178,
+        "correct": 0.00046685038046470633,
+        "swapped": 0.004551420074844178,
+        "minimax": 0.0022869921201067057
+      }
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+
+{\sffamily\small Wider WQCC circuits\enspace /\enspace Reading note}\par
+\vspace{5mm}{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Bounded differences for pilot decisions\par}
+\vspace{3mm}Colin McDiarmid\quad 1989 and 1998\par
+\textit{On the method of bounded differences} (1989). \textit{Concentration} (1998).\par
+\topic{Contribution}
+McDiarmid's method controls the fluctuation of a function of independent random inputs in terms of the largest change that each input can cause. The same method applies when the function combines many overlapping products of those inputs.
+\topic{Method}
+Suppose replacing input $i$ changes $f$ by at most $c_i$. Revealing the independent inputs successively gives a martingale for the conditional expectation of $f$. The bounded increments yield
+\[
+ \Pr\{f-\mathbb Ef\ge t\}\le
+ \exp\!\left(-2t^2/\textstyle\sum_i c_i^2\right).
+\]
+The lower tail follows by applying the same result to $-f$. The archived May 1998 manuscript gives this statement in Section 3.1, Theorem 3.1 and equations (13)--(15).
+\topic{Application to WQCC}
+A pilot estimates a fixed future risk difference through distinct-index products. Each pilot record in class $g$ occurs in a known fraction of the tuples. Bounding the change from one replacement gives $c_i=2L_g/m_g$ for $m_g$ independent records, where $L_g$ is the sum of the absolute polynomial coefficients weighted by their class degree. A union bound permits screening a frozen list of proposed switches. The example in the WQCC manuscript measures how loose this certificate can be with eight pilot records per stream.
+\topic{Edition}
+The 1989 Cambridge chapter is on pages 148--188 of \emph{Surveys in Combinatorics, 1989}. The locally available, first-author 1998 text is a later exposition, published in \emph{Probabilistic Methods for Algorithmic Discrete Mathematics}, pages 195--248.
+\vspace{2mm}\small\href{https://doi.org/10.1017/CBO9781107359949.008}{1989 chapter}\quad\textbar\quad\href{https://doi.org/10.1007/978-3-662-12788-9_6}{1998 chapter}\quad\textbar\quad\href{https://www.math.cmu.edu/~ctsourak/T797003/Readings/concentration/mcdiamird-conc-survey.pdf}{Manuscript}
+\end{document}

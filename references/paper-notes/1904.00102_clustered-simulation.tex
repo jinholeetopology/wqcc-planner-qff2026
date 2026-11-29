@@ -1,0 +1,57 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - Simulating Large Quantum Circuits on a Small Quantum Computer},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2019\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright Simulating Large Quantum Circuits on a Small Quantum Computer\par}
+\vspace{7pt}
+{\small\raggedright Tianyi Peng, Aram Harrow, Maris Ozols, Xiaodi Wu\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright How much quantum memory does a partitioned circuit need?\par}
+
+\notesection{Contribution}
+A circuit on many qubits can be evaluated on a smaller device when relatively little
+quantum information crosses between clusters. Peng and colleagues separate the width
+required inside a cluster, $d$, from the number of qubits communicated across cluster
+boundaries, $K$. For an $n$-qubit, $m$-gate circuit, their first bound gives total
+running time $O(2^{4K}(n+m)/\epsilon^2)$ on a $d$-qubit device with classical
+processing, at additive accuracy $\epsilon$. For a decomposable output function, a
+second bound exploits the contraction complexity of the graph connecting clusters.
+
+\notesection{Method}
+The authors represent the circuit and the classical function of its output as a tensor
+network. At a boundary they expand a quantum connection into local preparations and
+measurements. The device runs cluster experiments and a classical calculation combines
+their signed contributions to estimate the original output. When the output function
+factors across clusters, its factors can be absorbed into the local tensors. The
+contraction order then affects the classical work. A tree and a densely interconnected
+collection of clusters can have similar fragment widths but very different contraction
+costs.
+
+\notesection{Relevance to the WQCC experiment}
+For a width-constrained WQCC case, record the largest fragment width, boundary structure
+and total sampling cost separately. The width reduction alone says little about the
+accuracy attainable with 12,000 shots. The theorem concerns a simulation at prescribed
+accuracy under its model. A noisy-device RMSE requires a measurement comparison.
+
+\notesection{Source}
+{\small\raggedright Theorems 1 and 2, Figs. 1--3, PDF pp. 2--4.\par
+\href{https://arxiv.org/abs/1904.00102v2}{arXiv:1904.00102v2}\enspace$\cdot$\enspace\href{https://doi.org/10.1103/PhysRevLett.125.150504}{Published article}\par}
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C1\enspace /\enspace Observable-dependent bias}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Computing noise-canceling observables via Pauli propagation\par}
+\vspace{3mm}{\small Andrew Eddins, Caleb Johnson, Alberto Baiardi, Francesco Tacchino, Ewout van den Berg, Roy Elkabetz, Vinay Tripathi, Swarnadeep Majumder, Max Rossmannek, Liran Shirizly and Abhinav Kandala\par}
+\vspace{5mm}{\itshape Can part of error mitigation be moved into the observable being measured?\par}
+\topic{Contribution}The authors use classical Pauli propagation to construct a modified observable whose expectation on a noisy processor reproduces a target ideal expectation under a calibrated channel model. They give two constructions, propagated noise absorption and Clifford-Dyson error mitigation, and evaluate them in numerical simulations and on quantum hardware.
+\topic{Method}The derivation moves inverse noise maps through circuit layers to convert a correction to the experiment into a correction to the observable. In practice, Pauli components must be truncated or approximated to control classical growth. The output is a weighted mixture of measurements, so the coefficient magnitudes affect the number of required shots. The authors compare approximation and sampling effects in concrete examples.
+\topic{Application to WQCC}WQCC can use backward-propagated operators to decide whether to keep or replace a circuit. This is a different output from an observable designed to cancel noise. If the mitigated observable itself is offered as a candidate, its additional measurement settings and their coefficient weights belong in the same shot ledger as all fragment and target measurements.
+\topic{Where to look}Sec. I, Fig. 1 and the numerical and hardware evaluations in Secs. II--III.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2606.20441v1}{arXiv:2606.20441v1}}
+\end{document}

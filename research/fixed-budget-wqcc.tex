@@ -1,0 +1,282 @@
+% Self-contained; compile twice with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,tabularx,xcolor}
+\usepackage[margin=24mm,top=24mm,bottom=23mm,headsep=7mm]{geometry}
+\usepackage{fancyhdr,enumitem,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{203642}
+\definecolor{accent}{HTML}{176967}
+\definecolor{russet}{HTML}{9B4A29}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={When does circuit cutting pay under a shared shot budget?},pdfauthor={WQCC Planner research notes}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily WQCC Planner}\fancyhead[R]{\small\sffamily Fixed-budget circuit cutting}
+\fancyfoot[R]{\small\sffamily\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.3pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=2pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{accent}#1\par}\smallskip}
+\newcommand{\lead}[1]{\textbf{#1}\enspace}
+\newcommand{\E}{\mathbb E}\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\risk}{\mathcal R}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\begin{document}
+\color{ink}
+{\LARGE\sffamily\bfseries When does circuit cutting pay under a shared shot budget?\par}
+\smallskip
+{\large\sffamily Allocation, observable-dependent noise, and an exact diagnosis of a six-qubit failure\par}
+\smallskip
+{\small WQCC Planner research notes \hfill 29 November 2026}
+\medskip
+
+A circuit cut can reduce hardware bias yet increase error at a fixed number of shots.
+On the archived six-qubit modular instance, cutting three gates moves the expected endpoint correlation closer to its ideal value. Under the original 12,000-shot allocation its variance increases by a factor of 133. We identify both effects using population moments of the compiled noisy circuits. With the same two candidate circuits fixed and the official allocator rerun, the cut first wins at 57,199 shots in the integer-budget scan reported here.
+
+\heading{Questions answered}
+\begin{tabularx}{\linewidth}{@{}p{.34\linewidth}X@{}}
+\toprule
+Question & Result and scope\\
+\midrule
+How should independent fragment measurements share shots? &
+A sharp distribution-free variance objective and an integer solver apply to disjoint parity products. With known means a different exact marginal-allocation rule minimizes physical sampling variance. Secs.~\ref{sec:variance}--\ref{sec:allocation}.\\[4pt]
+Can the two observables share the same shots? &
+For jointly measurable direct targets on a common noisy preparation, full-record reuse weakly lowers each target's variance. A one-setting Aer run realizes this construction. Sec.~\ref{sec:shared}.\\[4pt]
+When does an edge lookup improve a layout? &
+A score-margin identity predicts strict ranking changes. A backward Pauli calculation gives an exact layout ordering under Clifford evolution and local depolarization. A four-qubit counterexample reverses the all-gate proxy. Sec.~\ref{sec:edges}.\\[4pt]
+Does scoring the final bundle fix the planner? &
+It selects both direct circuits on the archived case and beats the earlier edge rule on the fresh aggregate. Direct-first still wins on that aggregate. Sec.~\ref{sec:fresh}.\\
+\bottomrule
+\end{tabularx}
+
+\heading{What the numbers measure}
+Each shot is one execution of one physical circuit. A budget is shared by all fragments, recipes and requested observables. For target $t$ with ideal expectation $y_t$, the population risk is $\E[(\widehat y_t-y_t)^2]$. Case root risk is the square root of the average target risk. Five-repeat RMSE replaces the expectation with a sample average. The hardware noise in these experiments comes from the declared synthetic model. All ideal references and population risks used for evaluation are kept outside the tested selection rules.
+
+\newpage
+\section{The sharp variance envelope for a cut plan}\label{sec:variance}
+For one target the workbook computes
+\[
+ \widehat y=c_0+\sum_r c_r\prod_{i\in I_r}\bar X_i,\qquad
+ \bar X_i=n_i^{-1}\sum_{s=1}^{n_i}X_{is}.
+\]
+A shot $X_{is}$ is a sign in $\{-1,1\}$. Its parity mask includes both measured observable bits and relevant cut bits from that shot. For this section the $I_r$ are disjoint, the settings have independent samples, shots are independent within a setting, and the allocation is fixed before measurement. Define $\mu_i=\E X_{is}$ and $x_i=\mu_i^2$. The noise can change every $\mu_i$.
+
+\lead{Proposition 1.} The exact variance of a single product, and its maximum over freely varying parity means, are
+\begin{equation}
+ V_r=\prod_{i\in I_r}\left(x_i+\frac{1-x_i}{n_i}\right)-\prod_{i\in I_r}x_i,
+ \qquad \sup_{\boldsymbol\mu} V_r=\frac{1}{\min_{i\in I_r}n_i}. \label{eq:product}
+\end{equation}
+\emph{Proof.} Independence factors the first and second moments of the product. Each factor's sample mean has variance $(1-x_i)/n_i$. The resulting expression is affine in each $x_i$ when the others are fixed, so a maximum on the unit cube occurs at a vertex. At the all-ones vertex it is zero. At a vertex with zero set $J\ne\varnothing$ it is $\prod_{i\in J}1/n_i$. Choosing a single zero at the least-sampled setting attains the maximum. This also supplies the extremizing distribution. \hfill$\square$
+
+Lean also checks a slightly stronger inequality. With $P=\prod_i x_i$ and $u=\max_i(1/n_i)$, induction gives $V_r\le u(1-P)$. The scalar induction and the equality witness are formalized for finite lists of rational inputs. Independence is what identifies the scalar difference with a variance.
+
+With target weights $\lambda_t$ summing to one, put $A_r=\lambda_{t(r)}c_r^2$. Disjointness within each target makes variances additive. If all means can vary independently across products, the exact worst-case weighted variance is
+\begin{equation}
+ U(\mathbf n)=\sum_r A_r/\min_{i\in I_r} n_i .\label{eq:envelope}
+\end{equation}
+A setting whose parity mask is empty has known sign $+1$. Remove it from its product before evaluating the envelope and charge its mandatory shot floor if it is executed. A product of known constants has zero variance. Physical circuits can constrain their means jointly, making this envelope conservative on a particular device. It controls finite sampling alone. Hardware bias enters the exact risk through
+\[
+ \risk_t=\left(c_0+\sum_{r\in t} c_r\prod_{i\in I_r}\mu_i-y_t\right)^2
+           +\sum_{r\in t} c_r^2 V_r .
+\]
+
+\heading{Why the usual squared coefficient norm can mislead}
+The factor $\gamma^2=(\sum |c|)^2$ describes the cost of a specified signed sampling protocol. The workbook enumerates recipes and separately samples fragments for each product. Dividing a target's maximum QPD overhead by its total shot count omits the denominators of the constituent fragment products. In the archived cut correlation, $\gamma^2/11{,}700=0.012595$, the actual variance is $0.017468$, and the product envelope is $0.038950$. Treating the first number as a bound for this ledger would underestimate its variance. Exchanging the estimator or sharing records calls for a new covariance calculation.
+
+\newpage
+\section{Solving the allocation problem}\label{sec:allocation}
+\lead{Unknown means.} Write $k_r=|I_r|$ and $h_r=\min_{i\in I_r}n_i$. Buying one more effective sample for a product costs $k_r$ shots. In the continuous relaxation with no binding lower floor and $A_r>0$, Cauchy--Schwarz gives
+\[
+ U\ge \frac{\big(\sum_r\sqrt{k_r A_r}\big)^2}{B},\qquad
+ h_r=\frac{B\sqrt{A_r/k_r}}{\sum_s\sqrt{k_s A_s}} .
+\]
+With a common floor $m$ and a feasible budget, the optimum is $h_r=\max(m,\sqrt{A_r/(\eta k_r)})$, with $\eta$ chosen to exhaust the available budget after paying inactive settings.
+
+\lead{Exact integer construction.} Start all settings at $m$. Raising a group from $h$ to $h+1$ saves $A_r/[h(h+1)]$. Within one arity class every package costs the same. Its marginal decreases, so a heap merging these sequences gives the best gain $G_k(j)$ from $j$ packages. For mixed arities use the capacity recurrence
+\[
+ F_{\rm new}(b)=\max_{0\le j\le\lfloor b/k\rfloor}
+           \{F_{\rm old}(b-kj)+G_k(j)\},\qquad F_0(b)=0.
+\]
+Every allocation defines a group minimum and hence a feasible package schedule. Conversely every package schedule can be expanded to a physical ledger. Any leftover shots can be placed without increasing the objective. These two directions establish the integer optimum. The observed cut bundle has 216 triples and six singles. An independent rational certificate checked all 3,565 possible counts of triple packages. Exhaustive tests on 40 small instances checked 2,448 feasible ledgers.
+
+\lead{Known means.} There is also an integer optimum for the physical variance in Eq.~\eqref{eq:product}. Inside a product, let $f_i(n)=x_i+(1-x_i)/n$. Minimizing $\prod f_i$ at a fixed group budget minimizes $\sum_i\log f_i$. The marginal drop of $\log f_i$ decreases with $n$, as follows from
+\[
+ -\frac{d}{dn}\log f_i(n)=\frac{1-x_i}{n(x_i n+1-x_i)} .
+\]
+Select the largest remaining log drop within that product. Its absolute weighted variance decrease is $A_r\prod_i f_i(n_i)(1-e^{-d})$ for log drop $d$. Both positive factors decrease along the optimal within-product sequence. Across disjoint products, merging the largest available absolute decreases therefore solves the full integer problem, one shot at a time. Deterministic factors and zero-weight groups need only their floors unless every remaining gain vanishes. The fixed plan's bias is unchanged by a predetermined allocation.
+
+\lead{Use of the two solutions.} The first solver needs only the reconstruction coefficients. The second is an oracle benchmark when true fragment means are supplied by an evaluator. Substituting pilot estimates makes an adaptive planner and changes the statistical experiment. Section~\ref{sec:open} gives a design that charges the pilots. The known-means solver was independently checked against 1,414 integer ledgers on 21 small instances. Its modular-case results are in Sec.~\ref{sec:diagnosis}.
+
+\newpage
+\section{Exact diagnosis of the six-qubit modular case}\label{sec:diagnosis}
+The two requested quantities are the endpoint $Z$ correlation and the mean single-site $Z$ magnetization. The direct plan uses seven settings. The competing plan cuts three interactions for the correlation and measures magnetization directly, giving 654 settings. The table uses the original coefficient allocation and the actual physical layout of every compiled experiment. Entries are model-population values at $B=12{,}000$.
+
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Plan & Target & Shots & Signed bias & Variance & MSE\\\midrule
+Direct & Correlation & 5,995 & $-0.073189$ & 0.0001313 & 0.0054880\\
+Cut & Correlation & 11,700 & $-0.040232$ & 0.0174679 & 0.0190866\\
+Direct & Magnetization & 6,005 & $-0.064881$ & 0.0000916 & 0.0043011\\
+Cut bundle & Magnetization & 300 & $-0.064881$ & 0.0018340 & 0.0060435\\
+\bottomrule\end{tabular}
+\end{center}
+In the earlier ten-case six-qubit validation, the starter and edge policies had macro RMSE 0.046173 and 0.058088. This modular case was the only case where they selected different plans. The ideal correlation is 0.534373. Cutting moves its noisy mean from 0.461184 to 0.494140. That saves 0.003738 in squared bias but costs 0.017337 in variance. The magnetization's noisy mean remains 0.660230. Its new error comes entirely from losing shots. Counting the reduction in two-qubit gates alone misses the variance of the reconstructed correlation.
+
+\heading{How the moments were obtained}
+Propagate a density operator on the active physical qubits of each experiment. For a measured qubit with projectors $P_0,P_1$, replace the operator by $P_0\rho P_0+P_1\rho P_1$ for an ignored result. For a retained parity bit with symmetric readout flip probability $e$, replace it by $(1-2e)(P_0\rho P_0-P_1\rho P_1)$. This expression follows by summing over the two reported signs for each true result. Subsequent channels act linearly, including resets. The final trace is the expectation of the product of all retained signs, including intermediate measurements. The implementation checks single-write bits and uses the workbook's native-gate depolarizing channels. The calculation uses floating-point linear algebra and no measurement samples. In the zero-noise check, both reconstructions recover their ideal targets to $10^{-9}$.
+
+\heading{What reallocation can change}
+Under the coefficient ledger the two root risks are 0.069961 (direct) and 0.112094 (cut bundle). The distribution-free allocation changes the cut split to 11,466 and 534, reduces $U$ from 0.021142 to 0.020403, and yields root risk 0.110153. Its five-seed cut RMSE changes much more, from 0.128516 to 0.094454. Reporting population risk distinguishes the effect of allocation from variation in the five sample records. Even the best allocation using the true noisy means gives the cut root risk 0.089439 (11,256 and 744 shots), above the original direct risk of 0.069961. The optimal disjoint direct risk is 0.069946. Allocation alone therefore cannot rescue this cut under the fixed estimator and model at 12,000 shots.
+
+\newpage
+\section{A budget crossover and a shared measurement}\label{sec:shared}
+\lead{When cutting starts to pay.} Multiply every entry of each original ledger by the same positive integer $k$. Both use $12{,}000k$ shots. Expansion of Eq.~\eqref{eq:product} gives the difference in mean target MSE (cut minus direct),
+\[
+ -0.0018690184+\frac{0.0091771301}{k}
+        +\frac{0.0003483621}{k^2}+\frac{0.0000139841}{k^3}.
+\]
+All three sampling coefficients are positive. The difference decreases strictly to the negative squared-bias difference. Its unique positive root is $k=4.948108$, making 60,000 shots the first winning integer multiple. There is a second practical question. Rerunning the official minimum-two, largest-remainder allocator at \emph{every integer budget} from 1,308 (the cutoff for 654 settings) through 72,000 gives exactly one change of winner, at 57,199. Here the circuits and noise are fixed while the allocator reassigns shots. With the known-means optimal integer ledgers for both plans, the corresponding crossover is 28,996 shots. Against the one-setting direct readout below, the optimally allocated cut first wins at 29,407. Each integer scan had one switch in the stated range. These are model-conditional crossover budgets for fixed compilations.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=0.83\linewidth,height=4cm,xlabel={Shared physical shots (thousands), replicated ledgers},ylabel={Mean MSE $\times 10^3$},xmin=11,xmax=85,ymin=4,ymax=13,xtick={12,24,36,48,60,72,84},grid=major,grid style={gray!20},legend style={draw=none,font=\footnotesize},tick label style={font=\footnotesize},label style={font=\footnotesize}]
+\addplot[accent,very thick,mark=*,samples at={12,24,36,48,60,72,84}] {1000*(0.0047831037995+0.000111477098*12/x)};
+\addlegendentry{Direct}
+\addplot[russet,very thick,mark=square*,samples at={12,24,36,48,60,72,84}] {1000*(0.00291408541+0.00928860724*12/x+0.000348362106*(12/x)^2+0.0000139841262*(12/x)^3)};
+\addlegendentry{Cut bundle}
+\end{axis}\end{tikzpicture}
+\end{center}
+
+\lead{A stronger direct control.} For compatible terms on the same preparation and measurement basis, draw $B$ fresh bitstrings and evaluate every term on each bitstring. Write $Y_i$ for a term's value on one record and $\sigma_i$ for its standard deviation. For a target $\sum_i a_iY_i$,
+\[
+ \frac{\Var(\sum_i a_iY_i)}{B}
+ \le \frac{(\sum_i |a_i|\sigma_i)^2}{B}
+ \le \sum_i\frac{a_i^2\sigma_i^2}{n_i},\qquad \sum_i n_i\le B .
+\]
+The inequalities follow from the triangle inequality in centered $L^2$ and Cauchy--Schwarz. The right side is the variance for independent split records. Matched marginal distributions preserve bias. On this case a single all-$Z$ setting gives the same two noisy means as the seven direct settings. It reduces the target variances to 0.0000656 and 0.0000143, and the root risk to 0.069448. The two estimates have covariance $0.232368/B$. Five Aer runs each used exactly 12,000 physical shots. Compatibility of measurements and equality of their noisy preparation channels are essential.
+
+\newpage
+\section{When edge information can change a decision}\label{sec:edges}
+For candidate $c$ let $w_{ce}\ge0$ be the native CX count on edge $e$ averaged across settings by their shot weights. Let $\bar p$ be the device-wide mean CX error parameter, $K_c=\sum_e w_{ce}$, $u_c=\bar p K_c$ and $d_c=\sum_e w_{ce}(p_e-\bar p)$. For sampling cost $s_c$ the old and new scores are $s_c+u_c^2$ and $s_c+(u_c+d_c)^2$. The correction is $\Delta_c=2u_cd_c+d_c^2$. If the mean score favors $A$ by $M=S_0(B)-S_0(A)>0$, candidate $B$ strictly wins under edge scoring if and only if $\Delta_A-\Delta_B>M$. Equality invokes the implementation's tie rule. This identity concerns score changes. Predicting MSE requires information about the measured observable.
+
+\lead{A screening certificate.} For $m$ edges set $D_c=(p_{\max}-p_{\min})\sum_e|w_{ce}-K_c/m|/2$. Centering the rates at their midrange and using $\sum_e(w_{ce}-K_c/m)=0$ shows $|d_c|\le D_c$. Consequently $|\Delta_c|\le 2u_cD_c+D_c^2=:L_c$. A winner is unchanged if its margin over each rival exceeds their two $L$ values combined. Uniform edge occupancy gives $D_c=0$ even when the device has a hot edge.
+
+\lead{An observable-aware result for direct Clifford circuits.} Suppose a single Pauli $P$ is measured, all gates are Clifford, each independent local depolarizing channel follows its gate, and $0\le p_g\le1$. Assume ideal measurement for this result. Propagate $P$ backwards. On a gate's support the adjoint depolarizing channel preserves an identity factor and multiplies any nonidentity Pauli by $1-p_g$. Clifford conjugation maps the result to one signed Pauli. Iterating gives
+\[
+ \mu_{\rm noisy}=\eta\mu_0,\qquad
+ \eta=\prod_{g:\,\text{backward Pauli nontrivial on }g}(1-p_g).
+\]
+For $N$ independent parity shots let $q=1-\eta$, $s=\mu_0^2$, $t=1/N$. Then $R(q)=sq^2+t[1-s(1-q)^2]$. For $0\le l<h\le1$,
+\[
+ R(h)-R(l)=s(h-l)\big[(1-t)(h+l)+2t\big].
+\]
+For the same logical computation, minimizing $q$ exactly minimizes the single-observable MSE when $s>0$. When $s=0$ all such layouts have risk $1/N$. The ordering needs no ideal-reference lookup.
+
+\lead{A counterexample with the same logical circuit.} Prepare four zero qubits and measure $Z$ on the target of one signal CNOT. A disjoint spectator pair has two CNOTs separated by a phase gate in a fixed schedule. Assign error $h=0.060$ to the signal and $l=0.044$ to each spectator CNOT under layout $A$, then swap the pairs for $B$. The proxy favors $A$ because $h+2l<l+2h$. Only the signal CNOT affects the target. At 12,000 shots, $A$ has RMSE 0.060081 and $B$ has 0.044081. Across the two layouts all 512 Pauli means agreed with an independent Aer density-matrix calculation to $8.9\times10^{-16}$. Lean checks the rational score and risk algebra, including this numerical reversal. The channel argument above is a mathematical proof, with the simulation as a separate check.
+
+\newpage
+\section{A fresh fixed-mean hotspot test}\label{sec:fresh}
+Eight new four-qubit circuits were generated before measurement, two each for QAOA, spin dynamics, variational energy and the modular family. Each circuit is run on a line with CX error parameters $(.056,.003,.003)$ and $(.003,.056,.003)$ on edges $(01,12,23)$. The average stays 0.020667 and the circuit, target definitions and candidate pool are matched. Each method receives 12,000 total shots in each of five paired repetitions per condition. Identical ordered selections reuse their seeded measurement record. The independent units for circuit generalization are the eight circuits. All direct plans fit.
+
+\lead{Rules evaluated.} Local scoring uses each target's provisional budget. Joint scoring enumerates feasible candidate combinations, applies the official integer allocator to the complete bundle, and only then scores it. \emph{Joint QPD} uses maximum target QPD overhead divided by that target's final shots. \emph{Joint envelope} uses Eq.~\eqref{eq:envelope}. Each score adds squared shot-weighted CX exposure for each target and averages over targets. \emph{Mean} assigns the same average rate to every edge. \emph{Edge} uses the executed channel table. All seven selectors use only information available before measurement, including the calibration provided to that rule. The known-means allocator from Sec.~\ref{sec:allocation} was excluded from these comparisons.
+
+\begin{center}
+\small\begin{tabular}{@{}lrrr@{}}\toprule
+Selection rule & Five-repeat RMSE & Population root risk & Optimal choices$^*$\\\midrule
+Direct-first starter & 0.041607 & 0.041468 & 10/16\\
+Local, mean & 0.048070 & 0.049316 & 2/16\\
+Local, edge & 0.048070 & 0.049316 & 2/16\\
+Joint QPD, mean & 0.048070 & 0.049316 & 2/16\\
+Joint QPD, edge & 0.045378 & 0.045860 & 4/16\\
+Joint envelope, mean & 0.047425 & 0.046380 & 3/16\\
+Joint envelope, edge & 0.045378 & 0.045860 & 4/16\\
+Best feasible pair in hindsight & --- & 0.031512 & 16/16\\
+\bottomrule\end{tabular}
+\end{center}
+{\small $^*$Minimum population MSE within each condition's candidate pool, allowing equivalent strategy labels. The evaluator examined nine pairs in each condition (144 in total), using the same coefficient allocator and both ideal and noisy moments.}
+
+The joint edge envelope beat direct-first in four conditions, tied in two and lost in ten by population MSE. Against the joint mean envelope it won two, tied twelve and lost two. Both fresh joint edge variants picked the same plans. On the archived six-qubit case the joint QPD rule still prefers cut/direct, while the envelope selects direct/direct (scores 0.023119 vs.\ 0.032678 for cut/direct). The original failure has a concrete fix, and these fresh data still favor direct-first in aggregate. The deployable joint selector returns a validated workbook \texttt{BundlePlan}. Its three regression tests include mixed and constant targets, width constraints, budget infeasibility and fresh hotspot decisions.
+
+\newpage
+\section{Can pilot measurements pay for themselves?}\label{sec:pilot}
+The known-means allocation uses information about 654 parity means. We tested two ways to obtain that information before the main measurement. First, pilot each setting independently. Second, pilot once for each identical compiled circuit and parity mask. The circuit key includes the ordered native operations, gate parameters, physical qubits and classical measurement destinations. The 654 rows on the archived cut bundle reduce to 161 such classes. All within-class means agreed in the fixed noise model. Each pilot design was fixed before generating its pilot outcomes.
+
+\lead{Protocol.} Spend $p=4$ or $8$ shots per setting or per class. For $K$ positive signs, use the Jeffreys-prior posterior mean $(2K-p)/(p+1)$ of the parity. For grouped pilots, pass the class estimate to every member. Use the known-means greedy rule with these estimates to allocate the remaining shots, keeping a two-shot main-stage floor. Reconstruct solely from fresh main shots with disjoint records. Conditioning on the pilot leaves a fixed-allocation reconstruction; sharing pilots induces no reuse of the final fragment means.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Allocation & Pilot cost & Main shots & Mean MSE & MCSE$^*$\\\midrule
+Fixed minimax & 0 & 12,000 & 0.012134 & ---\\
+4 per setting & 2,616 & 9,384 & 0.015288 & 0.000122\\
+8 per setting & 5,232 & 6,768 & 0.016741 & 0.000076\\
+4 per equivalent class & 644 & 11,356 & 0.013269 & 0.000265\\
+8 per equivalent class & 1,288 & 10,712 & \textbf{0.011124} & 0.000125\\
+\bottomrule\end{tabular}
+\end{center}
+{\small $^*$Monte Carlo standard error of mean MSE across 128 independent pilot draws per variant. Conditional on a draw, the evaluator integrated the main-stage MSE analytically. Only pilot counts entered the allocation decision. The two pilot sizes use paired randomness within each design.}
+
+\lead{The cost of information.} At the same 6,768 main shots, eight pilots per setting improved MSE by 0.003427 over a fixed minimax ledger. Once the full cost was charged, MSE increased by 0.004608 relative to full-budget minimax. Pooling pilots by identical settings changed the result. With eight pilots per class, mean MSE decreased by 0.001010, or 8.3\%, and 105 of 128 draws beat fixed minimax. Four per class lost on average despite winning on 69 draws. Counting wins would obscure the cost of large losses.
+
+This is an implementable improvement to the allocation of a fixed cut under stationary noise. The best tested pilot rule still has more than twice the MSE of the original direct plan (0.004895). Conditional evaluation used generated parity signs and model-population moments; its standard errors quantify uncertainty across pilot draws on this circuit. Whether the grouped rule improves allocation across fresh circuits and time-varying calibrations remains open.
+
+\newpage
+\section{Conjectures and experiments that can resolve them}\label{sec:open}
+\heading{C1. Predicting observable bias beyond Clifford circuits}
+\lead{Conjecture.} On unseen non-Clifford rotation circuits with permuted edge rates at fixed mean, scoring the final ledger with observable-dependent bias estimates will lower paired population MSE relative to the joint all-CX envelope rule. An improvement over direct-first is a separate, stronger test.
+
+\lead{What can be proved.} In backward propagation, an omitted observable term of norm at most $\epsilon$ changes any state's expectation by at most $\epsilon$. Adjoints of trace-preserving quantum channels are contractions on Hermitian operators in operator norm. Thus a backward propagation that discards Pauli coefficients with total absolute magnitude $\tau_j$ at step $j$ has terminal error at most $\sum_j\tau_j$. This follows by the triangle inequality and $\|P\|_\infty=1$ for a Pauli. It remains valid when a non-Clifford rotation maps an observable to a sum of Paulis.
+
+\lead{Implementation and falsifier.} Propagate each target term backward over its compiled circuit. At an anticommuting Pauli rotation keep both sine and cosine branches, merge equal labels, and discard the smallest coefficients until a predeclared memory cap is met. Weight a local noise perturbation by the mass of branches that act nontrivially on its support. Propagate discarded mass into an interval on the bias bound. Use this estimate in the joint selector without evaluating the benchmark's exact ideal expectation. For cut products telescope the fragment factors as well, using $|\mu_i|\le1$ and the absolute reconstruction coefficients. Record bound width, sign cancellation, and compute time. Freeze the cap and tie rule before generating new circuits. Large intervals, excessive cost, or nonnegative paired MSE differences on a fresh suite count against the claim. Compare with a gate-count baseline and the exact Clifford limit.
+
+\heading{C2. Buying information about fragment variance}
+\lead{Conjecture.} A pilot that pools information across settings with matched fragment circuits, parity masks and calibration can recover enough of the known-means gain to reduce expected MSE on fresh cut workloads. Section~\ref{sec:pilot} established a gain for eight pilots per identical-setting class in one archived case. The extension to fresh circuits and drifting devices remains a conjecture. The fixed-plan oracle bounds the available gain.
+
+\lead{Test.} Group pilot settings only when their signed parity has the same distribution under the execution model. Reserve $m_0$ pilot shots per certified group; require that enough shots remain to pay every main-stage floor. Test approximate equivalence on held-out settings. Use simultaneous Hoeffding intervals for parity means and optimize a pessimistic variance estimate from them. For small arities enumerate interval vertices in Eq.~\eqref{eq:product} to bound the variance. Freeze the allocation for the second stage conditional on the pilot, retaining the minimum shots per setting. Independent main-stage records give conditional unbiasedness for the chosen noisy estimand and allow conditional fixed-allocation intervals. Score the loss of pilot shots against the fixed minimax allocator, including cases where the pilots are uninformative. Combining pilot outcomes with a sample size chosen from those same outcomes needs a separately justified estimator.
+
+\newpage
+\section{Generalization and extensions}
+\heading{C3. Learning a decision to cut when direct execution fits}
+\lead{Conjecture.} On direct-feasible circuits, a rule that switches from direct only when the predicted reduction in squared bias exceeds the additional joint variance will improve mean risk over both direct-first and the current joint edge rule. With accurate estimates the switching condition is $\widehat b_D^2-\widehat b_C^2>\widehat V_C-\widehat V_D$. The unresolved part is the out-of-sample calibration of the bias difference.
+
+\lead{Identifiable comparison.} Randomly permute a fixed multiset of edge rates across the same chip graph and include homogeneous rates as a negative control. Cross this intervention with independently drawn circuits and width constraints. Fit a reliability interval for the estimated risk difference using development circuits, holding out entire circuit seeds, sizes and noise maps. Prefer direct when the interval includes zero. Report forced cuts when direct is infeasible. If $|\widehat R_p-R_p|\le\epsilon$ simultaneously for every candidate, the chosen plan's regret is at most $2\epsilon$ by applying the bound at the predicted and true minimizers. A predicted winning gap greater than $2\epsilon$ certifies the true strict winner. The experiments here do not establish such uniform errors.
+
+\lead{Decision criteria.} Compare all rules on the same compiled pools at fixed shots. Keep failures in coverage. Report paired circuit-level differences with uncertainty resampled over circuit seeds, preserving hotspot pairs and all their shot replicates. Count switches, errors on switched cases, and width-constrained coverage separately from aggregate RMSE. For a concrete holdout, generate 20 new seeds per family at widths 4, 6 and 8, cross each circuit with both width regimes and three permutations of the same rates, and freeze these choices before execution. On real hardware, interleave compared plans in time blocks and record calibration timestamps. Gate-dependent coherent errors, idle errors, crosstalk and asymmetric readout can invalidate the present depolarization model.
+
+\heading{Which extra candidates could change attainable risk?}
+For jointly measurable direct targets, include a common-layout grouped readout before searching for cuts. For mixed Pauli terms, construct supported common measurement bases, charge their basis-change gates and allocate across bases. Within a group carry the full covariance matrix. Shared cut-fragment records can also correlate different signed products. Applying Eq.~\eqref{eq:product} separately and summing over overlapping products would give an incorrect variance.
+
+For width-constrained jobs, test joint gate decompositions or wire cuts by generating their actual fragments. Check ancilla use, circuit width, feedforward capability, the number of settings and minimum shots before scoring. Compare separate and joint decompositions of the same operation under the same calibrated noise model. A theoretical improvement in the coefficient norm can disappear after compilation or finite-shot allocation. If all implementable candidates have large measured loss, admit new cut locations or layouts and repeat the common-pool experiment. The hindsight value on page~\pageref{sec:fresh} quantifies room for better selection within the tested pool only.
+
+\newpage
+\section{Reproduction and source notes}
+Run from \file{wqcc-planner} with the archived manifest and QPY circuits. Versions used were Python 3.12.14, Qiskit 2.5.2, Aer 0.17.2 and Qiskit Addon Cutting 0.10.0. The new replay directory keeps fresh measurements separate from the archive.
+{\footnotesize
+\begin{verbatim}
+source .venv/bin/activate
+python benchmark/allocation_analysis.py
+python benchmark/modular_moments.py
+python benchmark/allocation_analysis.py \
+  --oracle benchmark/results/modular-moments.json
+python benchmark/pilot_allocation.py
+python benchmark/grouped_pilot.py
+python benchmark/followup.py --output benchmark/replay-hotspots
+python benchmark/followup_oracle.py --input benchmark/replay-hotspots
+python benchmark/test_joint_selector.py
+python benchmark/lean/check_pauli_risk.py
+lean +leanprover/lean4:v4.36.0 benchmark/lean/EdgeRanking.lean
+lean +leanprover/lean4:v4.36.0 benchmark/lean/ProductVariance.lean
+\end{verbatim}
+}
+All data files are under \file{benchmark/results/}. The file \file{modular-moments.json} holds per-setting means and budget transitions. The directory \file{allocation-analysis/} holds ledgers and oracle checks. The directory \file{followup/} holds the frozen design, paired measurements and population evaluation. Apply the same CX map in selection and execution when using a custom backend.
+
+\heading{Relation to the collected papers}
+The signed-product estimator builds on \paper{1909.07534v2}{Mitarai and Fujii's local gate decomposition} and the original workbook protocol. \paper{2412.17704v3}{Chen et al.\ (ShotQC)} use pilot measurements to optimize reconstruction variance. Our known-means solver fixes the decomposition and considers its exact independent-product variance. \paper{2604.24422v1}{Pal et al.} use hardware noise to choose fragment-width constraints during cut search. Our fixed-mean experiment holds the candidate pool constant and changes the location of the noisy edge.
+
+\paper{2201.01471v3}{Yen et al.} analyze covariance and shared measurements of compatible Pauli terms. Section~\ref{sec:shared} gives a direct two-target control in this setting. \paper{2602.03482v1}{Meulen et al.} compare wire-cut QAOA under finite shots and a backend-derived noise model. Their full-distribution and optimization outcomes differ from the observable MSE studied here. \paper{2312.11638v4}{Schmitt et al.} derive costs for joint gate cuts. Generating those decompositions as executable candidates would extend the present candidate pool.
+
+\lead{Verification boundary.} Lean 4.36.0 with its standard library checks the rational score expansion, ordering and tie conditions, bounded-correction implication, single-Pauli risk algebra, and the finite-product variance envelope with its equality witness. The probabilistic moment identities and allocation proofs are given in the text; independent enumerations check small integer cases and rational certificates check the modular minimax ledger. Model-based risk uses floating-point channel means. Circuit data and simulation results here come from the local synthetic benchmark. The study and manuscript were prepared with Codex assistance.
+\end{document}

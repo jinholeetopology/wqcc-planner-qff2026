@@ -1,0 +1,1076 @@
+{
+  "case_id": "diagnostic-spin-cx0.024",
+  "planning_failures": {},
+  "plans": {
+    "starter": {
+      "choices": {
+        "primary": "direct",
+        "magnetization_z": "direct"
+      },
+      "target_shots": {
+        "primary": 6000,
+        "magnetization_z": 6000
+      },
+      "experiments": 8,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 0,
+          "decision": "direct_or_factorized",
+          "maximum_qpd_overhead": 1.0,
+          "shot_weighted_two_qubit_gates": 36000
+        },
+        "magnetization_z": {
+          "gate_cuts": 0,
+          "decision": "direct_or_factorized",
+          "maximum_qpd_overhead": 1.0,
+          "shot_weighted_two_qubit_gates": 36000
+        }
+      }
+    },
+    "workbook_average": {
+      "choices": {
+        "primary": "structured_cut",
+        "magnetization_z": "structured_cut"
+      },
+      "target_shots": {
+        "primary": 6000,
+        "magnetization_z": 6000
+      },
+      "experiments": 96,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 3.4327924071710942,
+          "shot_weighted_two_qubit_gates": 12000
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 3.4327924071710942,
+          "shot_weighted_two_qubit_gates": 12000
+        }
+      }
+    },
+    "calibrated_mean": {
+      "choices": {
+        "primary": "structured_cut",
+        "magnetization_z": "structured_cut"
+      },
+      "target_shots": {
+        "primary": 6000,
+        "magnetization_z": 6000
+      },
+      "experiments": 96,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 3.4327924071710942,
+          "shot_weighted_two_qubit_gates": 12000
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 3.4327924071710942,
+          "shot_weighted_two_qubit_gates": 12000
+        }
+      }
+    },
+    "edge": {
+      "choices": {
+        "primary": "structured_cut",
+        "magnetization_z": "structured_cut"
+      },
+      "target_shots": {
+        "primary": 6000,
+        "magnetization_z": 6000
+      },
+      "experiments": 96,
+      "physical_shots": 12000,
+      "maximum_experiment_width": 4,
+      "targets": {
+        "primary": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 3.4327924071710942,
+          "shot_weighted_two_qubit_gates": 12000
+        },
+        "magnetization_z": {
+          "gate_cuts": 1,
+          "decision": "cut",
+          "maximum_qpd_overhead": 3.4327924071710942,
+          "shot_weighted_two_qubit_gates": 12000
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1433360024,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6863333333333334,
+          "sampling_interval": [
+            0.5986344470173809,
+            0.7740322196492858
+          ],
+          "sampling_standard_error_approx": 0.009320709242553715,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2476802501,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.009328564011499028
+        },
+        "magnetization_z": {
+          "estimate": 0.016,
+          "sampling_interval": [
+            -0.0716988863159525,
+            0.1036988863159525
+          ],
+          "sampling_standard_error_approx": 0.012905562917646511,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1514621946,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 1.7442065760320952e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.004673003038629674,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1433360024,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.715617683897247,
+          "sampling_interval": [
+            0.030706184976476494,
+            1.2571207260175539
+          ],
+          "sampling_standard_error_approx": 0.024817503235428764,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2476802501,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.00452930897920472
+        },
+        "magnetization_z": {
+          "estimate": 0.009023731366177502,
+          "sampling_interval": [
+            -0.5143454377982518,
+            0.5175381258743543
+          ],
+          "sampling_standard_error_approx": 0.02800524735627693,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1514621946,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 7.839432773044583e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0022685742059888824,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1433360024,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.715617683897247,
+          "sampling_interval": [
+            0.030706184976476494,
+            1.2571207260175539
+          ],
+          "sampling_standard_error_approx": 0.024817503235428764,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2476802501,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.00452930897920472
+        },
+        "magnetization_z": {
+          "estimate": 0.009023731366177502,
+          "sampling_interval": [
+            -0.5143454377982518,
+            0.5175381258743543
+          ],
+          "sampling_standard_error_approx": 0.02800524735627693,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1514621946,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 7.839432773044583e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0022685742059888824,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1433360024,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.715617683897247,
+          "sampling_interval": [
+            0.030706184976476494,
+            1.2571207260175539
+          ],
+          "sampling_standard_error_approx": 0.024817503235428764,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2476802501,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.00452930897920472
+        },
+        "magnetization_z": {
+          "estimate": 0.009023731366177502,
+          "sampling_interval": [
+            -0.5143454377982518,
+            0.5175381258743543
+          ],
+          "sampling_standard_error_approx": 0.02800524735627693,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1514621946,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 7.839432773044583e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0022685742059888824,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1530463379,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7130000000000001,
+          "sampling_interval": [
+            0.6253011136840475,
+            0.8006988863159524
+          ],
+          "sampling_standard_error_approx": 0.009003186745872627,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3336821121,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.004888502238969668
+        },
+        "magnetization_z": {
+          "estimate": 0.007000000000000001,
+          "sampling_interval": [
+            -0.08069888631595251,
+            0.0946988863159525
+          ],
+          "sampling_standard_error_approx": 0.012906892476389485,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 565584709,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 2.3267407089037385e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0024558848230293528,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1530463379,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6972136387127561,
+          "sampling_interval": [
+            0.029391686447724025,
+            1.2441943237079094
+          ],
+          "sampling_standard_error_approx": 0.024746141439156003,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3336821121,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.007345207530290651
+        },
+        "magnetization_z": {
+          "estimate": 0.03246843335419946,
+          "sampling_interval": [
+            -0.4923884145124212,
+            0.5509207583719752
+          ],
+          "sampling_standard_error_approx": 0.02796532852316575,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 565584709,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.00042620790248566645
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.003885707716388159,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1530463379,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6972136387127561,
+          "sampling_interval": [
+            0.029391686447724025,
+            1.2441943237079094
+          ],
+          "sampling_standard_error_approx": 0.024746141439156003,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3336821121,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.007345207530290651
+        },
+        "magnetization_z": {
+          "estimate": 0.03246843335419946,
+          "sampling_interval": [
+            -0.4923884145124212,
+            0.5509207583719752
+          ],
+          "sampling_standard_error_approx": 0.02796532852316575,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 565584709,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.00042620790248566645
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.003885707716388159,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1530463379,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6972136387127561,
+          "sampling_interval": [
+            0.029391686447724025,
+            1.2441943237079094
+          ],
+          "sampling_standard_error_approx": 0.024746141439156003,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 3336821121,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.007345207530290651
+        },
+        "magnetization_z": {
+          "estimate": 0.03246843335419946,
+          "sampling_interval": [
+            -0.4923884145124212,
+            0.5509207583719752
+          ],
+          "sampling_standard_error_approx": 0.02796532852316575,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 565584709,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.00042620790248566645
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.003885707716388159,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 967728594,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7013333333333334,
+          "sampling_interval": [
+            0.6136344470173808,
+            0.7890322196492857
+          ],
+          "sampling_standard_error_approx": 0.009149034936203912,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1311103961,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.0066560292644512655
+        },
+        "magnetization_z": {
+          "estimate": 0.010333333333333333,
+          "sampling_interval": [
+            -0.07736555298261917,
+            0.09803221964928584
+          ],
+          "sampling_standard_error_approx": 0.012912106011586037,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1840502294,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 2.2209843746979715e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0033291251244129817,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 967728594,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6914938283818628,
+          "sampling_interval": [
+            0.024918135076886755,
+            1.2182724915187222
+          ],
+          "sampling_standard_error_approx": 0.024710491887578474,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1311103961,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.008358347139639458
+        },
+        "magnetization_z": {
+          "estimate": 0.0478135508004704,
+          "sampling_interval": [
+            -0.48020102870611614,
+            0.5793952188358559
+          ],
+          "sampling_standard_error_approx": 0.028052318721931944,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1840502294,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.0012952743939107544
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.004826810766775106,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 967728594,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6914938283818628,
+          "sampling_interval": [
+            0.024918135076886755,
+            1.2182724915187222
+          ],
+          "sampling_standard_error_approx": 0.024710491887578474,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1311103961,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.008358347139639458
+        },
+        "magnetization_z": {
+          "estimate": 0.0478135508004704,
+          "sampling_interval": [
+            -0.48020102870611614,
+            0.5793952188358559
+          ],
+          "sampling_standard_error_approx": 0.028052318721931944,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1840502294,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.0012952743939107544
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.004826810766775106,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 2,
+      "sampling_seed": 967728594,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6914938283818628,
+          "sampling_interval": [
+            0.024918135076886755,
+            1.2182724915187222
+          ],
+          "sampling_standard_error_approx": 0.024710491887578474,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1311103961,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.008358347139639458
+        },
+        "magnetization_z": {
+          "estimate": 0.0478135508004704,
+          "sampling_interval": [
+            -0.48020102870611614,
+            0.5793952188358559
+          ],
+          "sampling_standard_error_approx": 0.028052318721931944,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1840502294,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.0012952743939107544
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.004826810766775106,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 2990316487,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6993333333333333,
+          "sampling_interval": [
+            0.6116344470173809,
+            0.7870322196492858
+          ],
+          "sampling_standard_error_approx": 0.009147689941470681,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2769613579,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.006986367230724319
+        },
+        "magnetization_z": {
+          "estimate": 0.006333333333333334,
+          "sampling_interval": [
+            -0.08136555298261916,
+            0.09403221964928583
+          ],
+          "sampling_standard_error_approx": 0.01291033203824676,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1329862882,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 3.014335829857194e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0035082552945114457,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 2990316487,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.72202154893398,
+          "sampling_interval": [
+            0.0545313686335563,
+            1.253533685646624
+          ],
+          "sampling_standard_error_approx": 0.02458473047073921,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2769613579,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.0037083564267235644
+        },
+        "magnetization_z": {
+          "estimate": -0.005155923886750021,
+          "sampling_interval": [
+            -0.5408978853309466,
+            0.5048816658973686
+          ],
+          "sampling_standard_error_approx": 0.02813074780314608,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1329862882,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.000288305252699827
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0019983308397116956,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 2990316487,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.72202154893398,
+          "sampling_interval": [
+            0.0545313686335563,
+            1.253533685646624
+          ],
+          "sampling_standard_error_approx": 0.02458473047073921,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2769613579,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.0037083564267235644
+        },
+        "magnetization_z": {
+          "estimate": -0.005155923886750021,
+          "sampling_interval": [
+            -0.5408978853309466,
+            0.5048816658973686
+          ],
+          "sampling_standard_error_approx": 0.02813074780314608,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1329862882,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.000288305252699827
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0019983308397116956,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 3,
+      "sampling_seed": 2990316487,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.72202154893398,
+          "sampling_interval": [
+            0.0545313686335563,
+            1.253533685646624
+          ],
+          "sampling_standard_error_approx": 0.02458473047073921,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 2769613579,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.0037083564267235644
+        },
+        "magnetization_z": {
+          "estimate": -0.005155923886750021,
+          "sampling_interval": [
+            -0.5408978853309466,
+            0.5048816658973686
+          ],
+          "sampling_standard_error_approx": 0.02813074780314608,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1329862882,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 0.000288305252699827
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0019983308397116956,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "starter",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 699593214,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.704,
+          "sampling_interval": [
+            0.6163011136840475,
+            0.7916988863159524
+          ],
+          "sampling_standard_error_approx": 0.009103014494012912,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 346948201,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.006228023087198342
+        },
+        "magnetization_z": {
+          "estimate": 0.01666666666666667,
+          "sampling_interval": [
+            -0.07103221964928583,
+            0.10436555298261917
+          ],
+          "sampling_standard_error_approx": 0.012911483139328495,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1761528255,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 2.3455003439675318e-05
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0031257390453190087,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "starter"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "workbook_average",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 699593214,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7150130415384887,
+          "sampling_interval": [
+            0.040412565019342775,
+            1.2363685802587077
+          ],
+          "sampling_standard_error_approx": 0.023823072407724296,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 346948201,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.004611059603589997
+        },
+        "magnetization_z": {
+          "estimate": 0.014936313243479653,
+          "sampling_interval": [
+            -0.5024931472950147,
+            0.5431087565947292
+          ],
+          "sampling_standard_error_approx": 0.02803717141624948,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1761528255,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 9.688796514697526e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0023103742000523475,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "calibrated_mean",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 699593214,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7150130415384887,
+          "sampling_interval": [
+            0.040412565019342775,
+            1.2363685802587077
+          ],
+          "sampling_standard_error_approx": 0.023823072407724296,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 346948201,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.004611059603589997
+        },
+        "magnetization_z": {
+          "estimate": 0.014936313243479653,
+          "sampling_interval": [
+            -0.5024931472950147,
+            0.5431087565947292
+          ],
+          "sampling_standard_error_approx": 0.02803717141624948,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1761528255,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 9.688796514697526e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0023103742000523475,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    },
+    {
+      "case_id": "diagnostic-spin-cx0.024",
+      "mode": "edge",
+      "allocation": "coefficient",
+      "replicate": 4,
+      "sampling_seed": 699593214,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7150130415384887,
+          "sampling_interval": [
+            0.040412565019342775,
+            1.2363685802587077
+          ],
+          "sampling_standard_error_approx": 0.023823072407724296,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 346948201,
+          "ideal_reference": 0.782917824901592,
+          "squared_error": 0.004611059603589997
+        },
+        "magnetization_z": {
+          "estimate": 0.014936313243479653,
+          "sampling_interval": [
+            -0.5024931472950147,
+            0.5431087565947292
+          ],
+          "sampling_standard_error_approx": 0.02803717141624948,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "seed": 1761528255,
+          "ideal_reference": 0.01182363007381758,
+          "squared_error": 9.688796514697526e-06
+        }
+      },
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "mse": 0.0023103742000523475,
+      "plan": {
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4
+      },
+      "replay_source": "workbook_average"
+    }
+  ]
+}

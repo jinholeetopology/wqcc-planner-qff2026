@@ -1,0 +1,946 @@
+{
+  "cases": [
+    {
+      "width": 6,
+      "circuit_seed": 395108635,
+      "sample_seed": 20261129,
+      "crossing_gates": 3,
+      "compiled_direct_cx": 9,
+      "pilot_shots": 0,
+      "policy": "combined",
+      "endpoint_fragment_estimate": 0.48349715693827666,
+      "endpoint_from_full_z": 0.40152339499455936,
+      "direct_parity_weight": 0.08,
+      "endpoint_mask": 9,
+      "action": "joint_cut",
+      "endpoint_fragment_shots": 11081,
+      "full_z_shots": 919,
+      "full_z_counts": {
+        "46": 1,
+        "61": 1,
+        "47": 3,
+        "15": 4,
+        "39": 2,
+        "18": 2,
+        "53": 10,
+        "37": 3,
+        "32": 13,
+        "38": 2,
+        "13": 2,
+        "57": 6,
+        "63": 3,
+        "51": 7,
+        "20": 2,
+        "7": 3,
+        "49": 42,
+        "33": 35,
+        "16": 5,
+        "24": 2,
+        "36": 4,
+        "9": 4,
+        "48": 6,
+        "58": 1,
+        "35": 8,
+        "40": 1,
+        "10": 7,
+        "5": 14,
+        "34": 6,
+        "43": 1,
+        "17": 3,
+        "8": 22,
+        "19": 1,
+        "55": 7,
+        "14": 30,
+        "41": 1,
+        "3": 7,
+        "1": 54,
+        "12": 13,
+        "4": 67,
+        "29": 1,
+        "6": 28,
+        "56": 2,
+        "2": 74,
+        "0": 409
+      },
+      "endpoint_streams": [
+        {
+          "stream": 0,
+          "shots": 163,
+          "positive": 71
+        },
+        {
+          "stream": 1,
+          "shots": 163,
+          "positive": 92
+        },
+        {
+          "stream": 2,
+          "shots": 163,
+          "positive": 152
+        },
+        {
+          "stream": 3,
+          "shots": 163,
+          "positive": 16
+        },
+        {
+          "stream": 4,
+          "shots": 229,
+          "positive": 124
+        },
+        {
+          "stream": 5,
+          "shots": 163,
+          "positive": 71
+        },
+        {
+          "stream": 6,
+          "shots": 163,
+          "positive": 94
+        },
+        {
+          "stream": 7,
+          "shots": 163,
+          "positive": 149
+        },
+        {
+          "stream": 8,
+          "shots": 163,
+          "positive": 11
+        },
+        {
+          "stream": 9,
+          "shots": 229,
+          "positive": 116
+        },
+        {
+          "stream": 10,
+          "shots": 163,
+          "positive": 76
+        },
+        {
+          "stream": 11,
+          "shots": 163,
+          "positive": 87
+        },
+        {
+          "stream": 12,
+          "shots": 162,
+          "positive": 145
+        },
+        {
+          "stream": 13,
+          "shots": 162,
+          "positive": 17
+        },
+        {
+          "stream": 14,
+          "shots": 229,
+          "positive": 124
+        },
+        {
+          "stream": 15,
+          "shots": 162,
+          "positive": 81
+        },
+        {
+          "stream": 16,
+          "shots": 162,
+          "positive": 76
+        },
+        {
+          "stream": 17,
+          "shots": 162,
+          "positive": 143
+        },
+        {
+          "stream": 18,
+          "shots": 162,
+          "positive": 17
+        },
+        {
+          "stream": 19,
+          "shots": 229,
+          "positive": 115
+        },
+        {
+          "stream": 20,
+          "shots": 232,
+          "positive": 119
+        },
+        {
+          "stream": 21,
+          "shots": 232,
+          "positive": 113
+        },
+        {
+          "stream": 22,
+          "shots": 232,
+          "positive": 171
+        },
+        {
+          "stream": 23,
+          "shots": 232,
+          "positive": 58
+        },
+        {
+          "stream": 24,
+          "shots": 329,
+          "positive": 182
+        },
+        {
+          "stream": 25,
+          "shots": 383,
+          "positive": 325
+        },
+        {
+          "stream": 26,
+          "shots": 398,
+          "positive": 368
+        },
+        {
+          "stream": 27,
+          "shots": 534,
+          "positive": 509
+        },
+        {
+          "stream": 28,
+          "shots": 377,
+          "positive": 356
+        },
+        {
+          "stream": 29,
+          "shots": 383,
+          "positive": 332
+        },
+        {
+          "stream": 30,
+          "shots": 89,
+          "positive": 82
+        },
+        {
+          "stream": 31,
+          "shots": 64,
+          "positive": 53
+        },
+        {
+          "stream": 32,
+          "shots": 91,
+          "positive": 88
+        },
+        {
+          "stream": 33,
+          "shots": 91,
+          "positive": 86
+        },
+        {
+          "stream": 34,
+          "shots": 89,
+          "positive": 82
+        },
+        {
+          "stream": 35,
+          "shots": 89,
+          "positive": 84
+        },
+        {
+          "stream": 36,
+          "shots": 128,
+          "positive": 119
+        },
+        {
+          "stream": 37,
+          "shots": 91,
+          "positive": 89
+        },
+        {
+          "stream": 38,
+          "shots": 65,
+          "positive": 55
+        },
+        {
+          "stream": 39,
+          "shots": 91,
+          "positive": 90
+        },
+        {
+          "stream": 40,
+          "shots": 15,
+          "positive": 14
+        },
+        {
+          "stream": 41,
+          "shots": 11,
+          "positive": 9
+        },
+        {
+          "stream": 42,
+          "shots": 377,
+          "positive": 377
+        },
+        {
+          "stream": 43,
+          "shots": 377,
+          "positive": 377
+        },
+        {
+          "stream": 44,
+          "shots": 534,
+          "positive": 451
+        },
+        {
+          "stream": 45,
+          "shots": 377,
+          "positive": 377
+        },
+        {
+          "stream": 46,
+          "shots": 377,
+          "positive": 377
+        },
+        {
+          "stream": 47,
+          "shots": 97,
+          "positive": 88
+        },
+        {
+          "stream": 48,
+          "shots": 97,
+          "positive": 91
+        },
+        {
+          "stream": 49,
+          "shots": 138,
+          "positive": 125
+        },
+        {
+          "stream": 50,
+          "shots": 97,
+          "positive": 89
+        },
+        {
+          "stream": 51,
+          "shots": 97,
+          "positive": 92
+        },
+        {
+          "stream": 52,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 53,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 54,
+          "shots": 89,
+          "positive": 74
+        },
+        {
+          "stream": 55,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 56,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 57,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 58,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 59,
+          "shots": 89,
+          "positive": 73
+        },
+        {
+          "stream": 60,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 61,
+          "shots": 64,
+          "positive": 64
+        },
+        {
+          "stream": 62,
+          "shots": 11,
+          "positive": 11
+        },
+        {
+          "stream": 63,
+          "shots": 11,
+          "positive": 11
+        },
+        {
+          "stream": 64,
+          "shots": 15,
+          "positive": 14
+        },
+        {
+          "stream": 65,
+          "shots": 11,
+          "positive": 11
+        },
+        {
+          "stream": 66,
+          "shots": 11,
+          "positive": 11
+        }
+      ],
+      "physical_shots": 12000,
+      "endpoint": 0.4769392559827793,
+      "magnetization": 0.6409140369967355
+    },
+    {
+      "width": 8,
+      "circuit_seed": 1925621343,
+      "sample_seed": 20261129,
+      "crossing_gates": 3,
+      "compiled_direct_cx": 14,
+      "pilot_shots": 0,
+      "policy": "combined",
+      "endpoint_fragment_estimate": 0.32352318077662684,
+      "endpoint_from_full_z": 0.2751020408163265,
+      "direct_parity_weight": 0.0,
+      "endpoint_mask": 192,
+      "action": "joint_cut",
+      "endpoint_fragment_shots": 10775,
+      "full_z_shots": 1225,
+      "full_z_counts": {
+        "205": 1,
+        "254": 1,
+        "98": 1,
+        "220": 3,
+        "201": 1,
+        "198": 1,
+        "222": 3,
+        "209": 1,
+        "19": 1,
+        "72": 4,
+        "10": 3,
+        "208": 1,
+        "50": 1,
+        "48": 14,
+        "147": 2,
+        "6": 2,
+        "20": 2,
+        "141": 2,
+        "34": 2,
+        "130": 3,
+        "96": 1,
+        "114": 1,
+        "200": 2,
+        "81": 1,
+        "108": 1,
+        "206": 4,
+        "148": 2,
+        "68": 3,
+        "140": 121,
+        "192": 2,
+        "49": 1,
+        "0": 486,
+        "29": 3,
+        "180": 1,
+        "156": 19,
+        "14": 3,
+        "214": 2,
+        "17": 3,
+        "144": 7,
+        "84": 1,
+        "90": 1,
+        "18": 6,
+        "146": 3,
+        "153": 1,
+        "163": 1,
+        "24": 3,
+        "133": 1,
+        "92": 3,
+        "66": 8,
+        "8": 33,
+        "145": 5,
+        "80": 13,
+        "158": 6,
+        "132": 19,
+        "194": 6,
+        "77": 2,
+        "164": 2,
+        "179": 1,
+        "136": 11,
+        "13": 11,
+        "196": 1,
+        "193": 1,
+        "129": 33,
+        "56": 1,
+        "2": 31,
+        "172": 9,
+        "161": 1,
+        "32": 23,
+        "82": 14,
+        "188": 5,
+        "1": 17,
+        "26": 2,
+        "210": 1,
+        "76": 2,
+        "160": 3,
+        "131": 6,
+        "40": 2,
+        "204": 10,
+        "12": 10,
+        "4": 10,
+        "137": 3,
+        "142": 9,
+        "152": 5,
+        "211": 2,
+        "16": 68,
+        "74": 1,
+        "65": 2,
+        "128": 65,
+        "64": 39
+      },
+      "endpoint_streams": [
+        {
+          "stream": 0,
+          "shots": 455,
+          "positive": 185
+        },
+        {
+          "stream": 1,
+          "shots": 455,
+          "positive": 258
+        },
+        {
+          "stream": 2,
+          "shots": 455,
+          "positive": 400
+        },
+        {
+          "stream": 3,
+          "shots": 455,
+          "positive": 45
+        },
+        {
+          "stream": 4,
+          "shots": 643,
+          "positive": 333
+        },
+        {
+          "stream": 5,
+          "shots": 54,
+          "positive": 33
+        },
+        {
+          "stream": 6,
+          "shots": 54,
+          "positive": 24
+        },
+        {
+          "stream": 7,
+          "shots": 54,
+          "positive": 51
+        },
+        {
+          "stream": 8,
+          "shots": 54,
+          "positive": 3
+        },
+        {
+          "stream": 9,
+          "shots": 75,
+          "positive": 36
+        },
+        {
+          "stream": 10,
+          "shots": 28,
+          "positive": 12
+        },
+        {
+          "stream": 11,
+          "shots": 28,
+          "positive": 23
+        },
+        {
+          "stream": 12,
+          "shots": 28,
+          "positive": 26
+        },
+        {
+          "stream": 13,
+          "shots": 28,
+          "positive": 5
+        },
+        {
+          "stream": 14,
+          "shots": 40,
+          "positive": 21
+        },
+        {
+          "stream": 15,
+          "shots": 28,
+          "positive": 23
+        },
+        {
+          "stream": 16,
+          "shots": 28,
+          "positive": 8
+        },
+        {
+          "stream": 17,
+          "shots": 28,
+          "positive": 23
+        },
+        {
+          "stream": 18,
+          "shots": 28,
+          "positive": 6
+        },
+        {
+          "stream": 19,
+          "shots": 40,
+          "positive": 20
+        },
+        {
+          "stream": 20,
+          "shots": 3,
+          "positive": 3
+        },
+        {
+          "stream": 21,
+          "shots": 3,
+          "positive": 2
+        },
+        {
+          "stream": 22,
+          "shots": 3,
+          "positive": 2
+        },
+        {
+          "stream": 23,
+          "shots": 3,
+          "positive": 0
+        },
+        {
+          "stream": 24,
+          "shots": 4,
+          "positive": 1
+        },
+        {
+          "stream": 25,
+          "shots": 456,
+          "positive": 410
+        },
+        {
+          "stream": 26,
+          "shots": 461,
+          "positive": 432
+        },
+        {
+          "stream": 27,
+          "shots": 647,
+          "positive": 595
+        },
+        {
+          "stream": 28,
+          "shots": 457,
+          "positive": 421
+        },
+        {
+          "stream": 29,
+          "shots": 456,
+          "positive": 425
+        },
+        {
+          "stream": 30,
+          "shots": 36,
+          "positive": 30
+        },
+        {
+          "stream": 31,
+          "shots": 49,
+          "positive": 47
+        },
+        {
+          "stream": 32,
+          "shots": 49,
+          "positive": 46
+        },
+        {
+          "stream": 33,
+          "shots": 71,
+          "positive": 64
+        },
+        {
+          "stream": 34,
+          "shots": 36,
+          "positive": 35
+        },
+        {
+          "stream": 35,
+          "shots": 4,
+          "positive": 4
+        },
+        {
+          "stream": 36,
+          "shots": 461,
+          "positive": 461
+        },
+        {
+          "stream": 37,
+          "shots": 461,
+          "positive": 461
+        },
+        {
+          "stream": 38,
+          "shots": 650,
+          "positive": 506
+        },
+        {
+          "stream": 39,
+          "shots": 459,
+          "positive": 459
+        },
+        {
+          "stream": 40,
+          "shots": 459,
+          "positive": 459
+        },
+        {
+          "stream": 41,
+          "shots": 460,
+          "positive": 460
+        },
+        {
+          "stream": 42,
+          "shots": 460,
+          "positive": 460
+        },
+        {
+          "stream": 43,
+          "shots": 460,
+          "positive": 460
+        },
+        {
+          "stream": 44,
+          "shots": 460,
+          "positive": 460
+        },
+        {
+          "stream": 45,
+          "shots": 649,
+          "positive": 545
+        }
+      ],
+      "physical_shots": 12000,
+      "endpoint": 0.32352318077662684,
+      "magnetization": 0.6695918367346938
+    },
+    {
+      "width": 8,
+      "circuit_seed": 709047799,
+      "sample_seed": 20261129,
+      "crossing_gates": 4,
+      "compiled_direct_cx": 12,
+      "pilot_shots": 0,
+      "policy": "combined",
+      "action": "shared_direct",
+      "endpoint_fragment_shots": 0,
+      "full_z_shots": 12000,
+      "full_z_counts": {
+        "86": 1,
+        "59": 1,
+        "201": 1,
+        "135": 1,
+        "126": 1,
+        "202": 2,
+        "227": 1,
+        "54": 1,
+        "31": 1,
+        "221": 3,
+        "7": 2,
+        "127": 2,
+        "228": 1,
+        "220": 2,
+        "105": 2,
+        "58": 8,
+        "244": 2,
+        "177": 2,
+        "90": 3,
+        "98": 4,
+        "165": 1,
+        "178": 8,
+        "120": 2,
+        "204": 3,
+        "149": 7,
+        "134": 2,
+        "113": 1,
+        "60": 2,
+        "40": 14,
+        "243": 2,
+        "182": 1,
+        "140": 6,
+        "43": 3,
+        "100": 1,
+        "76": 1,
+        "82": 10,
+        "255": 3,
+        "19": 20,
+        "115": 1,
+        "25": 3,
+        "251": 3,
+        "95": 2,
+        "5": 8,
+        "212": 35,
+        "70": 5,
+        "226": 1,
+        "155": 1,
+        "203": 12,
+        "223": 16,
+        "179": 3,
+        "216": 4,
+        "143": 1,
+        "138": 7,
+        "188": 1,
+        "210": 15,
+        "163": 1,
+        "92": 1,
+        "172": 2,
+        "107": 7,
+        "147": 20,
+        "198": 2,
+        "214": 3,
+        "44": 1,
+        "159": 4,
+        "81": 6,
+        "50": 49,
+        "33": 6,
+        "200": 2,
+        "64": 581,
+        "14": 3,
+        "12": 4,
+        "26": 36,
+        "89": 10,
+        "156": 10,
+        "195": 3,
+        "207": 1,
+        "96": 13,
+        "36": 9,
+        "224": 7,
+        "93": 1,
+        "34": 25,
+        "176": 43,
+        "133": 1,
+        "28": 5,
+        "42": 6,
+        "75": 173,
+        "131": 4,
+        "130": 36,
+        "154": 25,
+        "186": 2,
+        "71": 2,
+        "72": 35,
+        "174": 1,
+        "74": 15,
+        "6": 36,
+        "112": 40,
+        "15": 1,
+        "129": 11,
+        "162": 4,
+        "99": 2,
+        "52": 9,
+        "49": 8,
+        "17": 31,
+        "73": 40,
+        "38": 2,
+        "123": 14,
+        "160": 58,
+        "146": 121,
+        "151": 1,
+        "211": 4,
+        "209": 5,
+        "27": 8,
+        "152": 36,
+        "8": 259,
+        "148": 198,
+        "213": 3,
+        "88": 13,
+        "65": 30,
+        "145": 33,
+        "235": 4,
+        "80": 101,
+        "83": 15,
+        "9": 16,
+        "11": 26,
+        "51": 5,
+        "0": 4775,
+        "1": 154,
+        "91": 57,
+        "67": 66,
+        "121": 2,
+        "136": 29,
+        "4": 256,
+        "217": 12,
+        "10": 80,
+        "168": 6,
+        "22": 7,
+        "24": 90,
+        "37": 1,
+        "3": 61,
+        "139": 3,
+        "84": 8,
+        "153": 3,
+        "30": 2,
+        "79": 5,
+        "180": 6,
+        "248": 1,
+        "18": 103,
+        "192": 39,
+        "66": 91,
+        "104": 1,
+        "218": 1,
+        "215": 1,
+        "208": 112,
+        "161": 2,
+        "185": 1,
+        "32": 177,
+        "16": 796,
+        "196": 6,
+        "150": 31,
+        "194": 4,
+        "35": 4,
+        "164": 17,
+        "13": 2,
+        "68": 33,
+        "2": 720,
+        "219": 35,
+        "57": 2,
+        "21": 1,
+        "240": 6,
+        "128": 242,
+        "114": 3,
+        "144": 902,
+        "184": 5,
+        "56": 27,
+        "158": 3,
+        "132": 24,
+        "48": 400,
+        "142": 1,
+        "20": 49
+      },
+      "physical_shots": 12000,
+      "endpoint": 0.33366666666666656,
+      "magnetization": 0.7086666666666667
+    }
+  ],
+  "default_regression": "Identical to three frozen examples"
+}

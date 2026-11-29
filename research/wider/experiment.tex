@@ -1,0 +1,46 @@
+\section{One removable link in a controlled six- and eight-qubit circuit}
+\label{sec:wide-bridge}
+The original generator changes the number and placement of cut gates together with the circuit. To separate feasibility from physical advantage, we constructed a second family with a known two-module partition and exactly one central CX. Both the logical workload and the competing estimators differ from the original modular panel. This experiment tests a mechanism and supplies a setting in which failures of that mechanism can also be observed.
+
+\paragraph{Design and information available before execution.}
+At each width $w\in\{6,8\}$, six new seeds (621901--621906) specify the qubit rotations of a line circuit. Split the line into two equal modules. Apply independent $R_y$ preparations, a forward CX ladder in the left module, a reverse ladder in the right, the left-to-right central CX, and a forward ladder in the right. End with $R_y$ analysis rotations in $[-0.12,0.12]$. The two preparation regimes use the same latent uniform draws, mapped to $[0.15,0.50]$ radians (polarized) and $[0.90,1.35]$ (tilted). Each seed therefore supplies two related non-Clifford circuits. The direct circuit measures endpoint $Z_0Z_{w-1}$ and mean $Z$ in one 12,000-shot all-$Z$ record stream.
+
+For the cut arm, decompose the central CX into the six exact Qiskit quasiprobability recipes for both targets. Pin all native operations to their original physical sites on the line, including those inside fragments. At six qubits the 84 recipe rows reduce to 40 distinct compiled-circuit and parity-mask classes. At eight qubits the corresponding counts are 108 and 50. The no-pilot Jeffreys design allocates exactly 12,000 integer shots across those classes before any exact means are computed. Every candidate was feasible. The five synthetic maps consist of a low uniform CX depolarizing strength $0.003$ and a single hotspot of strength 0.056 or 0.120 at the central or leftmost internal edge. Moving a hotspot preserves the multiset of edge strengths. The strength 0.120 is a stress condition. Single-qubit and readout error parameters on site $q$ are $0.0005(1+0.1q)$ and $0.005(1+0.1q)$, with no idle error.
+
+\paragraph{Which condition changed the winner?}
+We integrated squared bias and exact fixed-ledger sampling variance under each simulated channel. The table reports MSE averaged equally over the two targets and six circuit seeds. Entries use units of $10^{-3}$ to show the low-signal cases. Corresponding two-map comparisons use the same circuit, ledger, device-wide mean CX rate and finite-shot estimators.
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Preparation & CX map & 6q direct & 6q cut & 8q direct & 8q cut\\\midrule
+Polarized & Uniform low & 1.091 & 2.234 & 1.721 & 3.031\\
+ & Bridge 0.056 & 4.257 & 2.234 & 5.445 & 3.031\\
+ & Internal 0.056 & 5.126 & 6.619 & 6.560 & 8.274\\
+ & Bridge 0.120 & 10.889 & 2.234 & 12.747 & 3.031\\
+ & Internal 0.120 & 14.176 & 16.038 & 16.797 & 18.934\\[2pt]
+Tilted & Uniform low & 0.059 & 0.464 & 0.059 & 0.521\\
+ & Bridge 0.056 & 0.065 & 0.464 & 0.064 & 0.521\\
+ & Internal 0.056 & 0.089 & 0.491 & 0.103 & 0.557\\
+ & Bridge 0.120 & 0.078 & 0.464 & 0.074 & 0.521\\
+ & Internal 0.120 & 0.168 & 0.565 & 0.215 & 0.660\\
+\bottomrule\end{tabular}
+\end{center}
+The bridge cut won on all 12 polarized hot-bridge profiles at each width (six seeds, two strengths). It lost on the other 48 profiles at each width. For a polarized six-qubit circuit with a central strength of 0.056, the mean squared-bias reduction was 0.002801 and the added variance was 0.000778. Eight qubits gave 0.003204 versus 0.000791. In the tilted preparation the bias reductions at the same strength fell to 0.000006 and 0.000005, whereas extra variance stayed at 0.000405 and 0.000461. The same noisy gate can therefore justify different choices for circuits with different sensitivity to that gate.
+
+A rule frozen in the experimental design cuts only when the bridge is hot and the preparation is polarized. It switches in 24/120 profiles and lowers panel MSE from 0.003989 to 0.002849. A map-only rule switches in 48 profiles and yields 0.002933. Always cutting yields 0.003544 and increases MSE in 96 profiles. These comparisons weight the designed profiles equally. The 120 profiles come from paired maps and rotations on six seeds at each width. They do not supply 120 independent draws of a device or workload.
+
+\paragraph{A model-exact threshold for a single removed channel.}
+Let $p$ vary only on the central edge, with all other CX strengths held at 0.003. The compiled direct circuit uses the central channel exactly once and neither cut fragment uses it. The terminal direct distribution is affine in $p$, because the depolarizing channel is affine and all other maps are fixed and linear. For target $t$, let $m_t(p)$ and $s_t(p)$ denote the direct single-record first and second moments, both affine even for mean $Z$ read from a common bitstring. Given ideal value $y_t$, its $B$-shot MSE is
+\[
+ (m_t(p)-y_t)^2+[s_t(p)-m_t(p)^2]/B .
+\]
+The cut risk is constant in $p$. Hence direct minus cut risk is a convex quadratic with leading coefficient $(1-1/B)\,\mathrm{mean}_t\{m_t'(p)^2\}$. If direct is better at zero and a derivative is nonzero, that quadratic has one positive root. The cut wins above the root inside the admissible interval. An always-inferior cut is possible if the crossing exceeds the largest admissible $p$.
+
+In a secondary analysis we recovered the two direct moment slopes using $p=0.003$ and $0.056$ and checked their predictions at $0.120$ to within $4.9\times10^{-15}$. All 24 circuits had strict direct superiority at $p=0$. Across the polarized seeds the critical strengths were 0.02232--0.02906 at six qubits and 0.02288--0.02852 at eight. No tilted circuit crossed on $[0,0.120]$. The root-mean-square direct mean slopes over targets and seeds were 0.613 and 0.612 for polarized six- and eight-qubit circuits, versus 0.026 and 0.020 for tilted circuits. These are diagnostic thresholds for the declared stationary channel and candidate pair. Their calculation uses simulated population moments. The frozen switching rule uses the circuit preparation range and the supplied noise map only.
+
+For every test circuit the ideal cut reconstruction agreed with a full statevector to $1.34\times10^{-15}$ or better. A direct signed-density check on the two predeclared central-hotspot cases reproduced the independent Aer endpoint mean to $1.8\times10^{-15}$. Population risk accounts for all possible measurement records at each arm's finite physical budget.
+
+\paragraph{Actual finite-shot replay.}
+After the population analysis, we ran five independent Aer repetitions of both arms in all 120 profiles. Each arm received 12,000 physical shots per repetition, for 600 paired runs and 14.4 million shots in total. Mean empirical squared loss was $0.003980$ for direct, $0.003548$ for always cutting, $0.002966$ for the map-only rule and $0.002883$ for the frozen hot-and-polarized rule. Monte Carlo standard errors over the five full-panel repetitions were $0.000031$, $0.000080$, $0.000039$ and $0.000044$, respectively. A rule uses the direct or cut observations already obtained for its case. All policy comparisons share those observations. Repetition error quantifies shot randomness on fixed circuits. The deposited file contains the direct bitstring counts and per-class cut sign counts for each run.
+
+\paragraph{When devices can hold only a half circuit.}
+The modules also permit a feasible cut-versus-cut comparison. Relabel each fragment to a separate three- or four-qubit line device with the same site-specific gate and readout channels as its sites in the full line. The relabeling preserves every parity law. Both targets now fit the two small devices, and a full direct execution exceeds the individual width ceiling. At 12,000 shots the prior allocation beat equal allocation across the same parity classes in 34/60 six-qubit profiles and 48/60 eight-qubit profiles. Mean MSE fell from 0.003460 to 0.003181 and from 0.004370 to 0.003908 respectively. Both estimates have the same noisy bias. We also ran each allocation once at each width on the compact devices, including all 12,000 physical shots per allocation. This secondary comparison evaluates the variance contribution available to a planner that must cut.

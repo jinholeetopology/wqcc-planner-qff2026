@@ -1,0 +1,42 @@
+\subsection{What came from cutting and what came from reusing a bitstring?}\label{sec:review-control}
+We re-scored the 1,280 native circuits of Sec.~\ref{sec:joint-replication}. The hackathon policy uses the graph-matched cut with joint magnetization and zero pilot shots whenever feasible. An infeasible cut falls back to shared direct execution. The first row below changes only the magnetization readout. The second changes the entire policy. Each action uses 12,000 shots for both targets.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}\toprule
+Mean two-target MSE & Six qubits (1,024 seeds) & Eight qubits (256 seeds)\\\midrule
+Separate cut $S$ to joint cut $J$ & .0041533 to .0039884 ($-3.97\%$) & .0067172 to .0066539 ($-0.94\%$)\\
+Shared direct $D$ to policy $J$ & .0058588 to .0039884 ($-31.92\%$) & .0082657 to .0066539 ($-19.50\%$)\\
+$J$ versus $D$, wins / losses / ties & 833 / 191 / 0 & 115 / 3 / 138\\
+\bottomrule\end{tabular}
+\end{center}
+The eight-qubit ties are direct fallbacks. On its 118 executable cuts the separate-to-joint improvement was 3.53\%. The new direct comparison and the following controls are descriptive analyses of the existing confirmation panel.
+
+\paragraph{A control using the very same measured bitstrings.}
+Suppose that $N=\sum_i n_i$ full-width records were assigned to magnetization under $J$. Fix the intended class sizes $n_i$ in the original logical-wire order. Independently of all measured values, randomly assign the $N$ record indices to disjoint groups $I_i$ of sizes $n_i$. For record $j$, let $Z_{ji}$ be its sign on logical wire $i$. The thinned estimate $T$ and the original joint estimate $J_m$ are
+\[
+ T_m=\frac{1}{w}\sum_i\frac{1}{n_i}\sum_{j\in I_i}Z_{ji},
+ \qquad J_m=\frac{1}{wN}\sum_i\sum_j Z_{ji}.
+\]
+Here $T$ and $J$ use the same endpoint reconstruction. Both magnetization estimates have the same physical readout, compiled circuit and expectation. Comparing $T$ with the separate-setting arm $S$ preserves the numbers of observations per logical wire and exposes the effect of changing measurement conditions and compilation together.
+
+For any fixed set of bitstrings, uniform assignment gives $\E[T_m\mid Z]=J_m$. Let $H_{iu}$ be the empirical covariance of columns $i,u$, with denominator $N-1$. Sampling without replacement gives group-mean variances $(1/n_i-1/N)H_{ii}$ and between-group covariances $-H_{iu}/N$, since distinct groups cannot select the same record. For every fixed reference $y$,
+\[
+ \E[(T_m-y)^2\mid Z]-(J_m-y)^2
+ =\Var(T_m\mid Z)
+ =\frac{1}{w^2}\left(\sum_i\frac{H_{ii}}{n_i}
+             -\frac{\mathbf1^\top H\mathbf1}{N}\right)\ge0.
+\]
+This conditional benefit of using all columns survives arbitrary correlations within bitstrings and across acquisition times if the random assignment is independent of the recorded data. The measurement schedule and record-retention rule must also be independent of the randomized labels. This proof does not require an ideal reference to calculate the saving. Under independent, stationary shots its expectation replaces $H$ with the population covariance. We recomputed that covariance using all logical single-wire and two-wire parity moments on each feasible compiled circuit. They reproduce the reported direct magnetization mean and joint variance.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Change in mean two-target MSE ($10^{-6}$) & Six qubits & Eight qubits\\\midrule
+Same readout, use every bit ($J-T$) & $-147.87$ & $-52.80$\\
+Change the setting at matched per-wire counts ($T-S$) & $-16.99$ & $-10.52$\\
+Full observed change ($J-S$) & $-164.86$ & $-63.32$\\
+\bottomrule\end{tabular}
+\end{center}
+Record reuse accounts for 89.7\% and 83.4\% of the respective aggregate savings. Every executable cut in this panel had a strictly positive reuse benefit. For seed 487008151 the reuse step saved $202.57\times10^{-6}$ in magnetization variance. Changing the measurement setting had already increased its squared bias by $1643.35\times10^{-6}$ and its matched-count variance by $7.45\times10^{-6}$. The resulting net magnetization variance saving was $195.11\times10^{-6}$. The fixed-record audit used 14,681 already sampled all-$Z$ records on the nine feasible circuits in the archived Aer replay. A seeded shuffle conditional on each histogram supplies the random assignment, preserving every outcome count. No additional service shots were required. On a QPU the paired $T-S$ contrast can include simultaneous-readout crosstalk as well as changes induced by transpilation. Our synthetic readout errors are independent conditional on the measured state. For experimental evidence on correlated readout in other devices, see \href{https://arxiv.org/abs/2311.10661}{Tuziemski et al.}
+
+\paragraph{How the target weights change the decision.}
+Let $G$ be the full-budget endpoint MSE of $D$ minus that of $J$, and let $C=v_m(1/N-1/12000)$, where $v_m$ is the variance of the one-shot magnetization under shared readout. The magnetization means cancel exactly. With endpoint weight $\alpha$ and magnetization weight $1-\alpha$, the direct-to-cut benefit is $\alpha G-(1-\alpha)C$. Here each feasible case had $C>0$. Thus a circuit with $G>0$ benefits precisely for $\alpha>C/(G+C)$, while a circuit with $G\le0$ can never attain a strict improvement. An infeasible case contributes zero at every weight. Keeping all original ledgers fixed, the average benefit crosses zero at $\bar C/(\bar G+\bar C)$, which was .03011 at six qubits and .00897 at eight. These thresholds describe the sampled circuit distribution. On individual feasible circuits with $G>0$, the median thresholds were .03387 and .01104. At $\alpha=.10,.25,.50,.75,1$, the six-qubit strict win counts were $655,791,833,846,851$ and the eight-qubit counts were $111,115,115,116,116$. The original reported benchmark retains $\alpha=.50$.

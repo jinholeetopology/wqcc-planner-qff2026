@@ -1,0 +1,15 @@
+\paragraph{Do the two refinements add?}
+On the same 64 circuits per width used to test reallocation, we crossed frozen shot scaling with the frozen parity weight without refitting. This secondary analysis was specified after the stand-alone results. Each feasible six-qubit case uses the exact endpoint variance on its new integer ledger and $(1-d^2)/N_A$ for the parity variance on the reduced full-width stream. Let $v_A,v_J$ be fragment endpoint variances after and before reallocation, $N_A,N_J$ the associated joint counts, and $R_{A,\lambda}$ the combined risk. Subtracting the two single-change gains from the combined gain in signed risk units gives the interaction
+\[
+  R_{A,\lambda}-R_{J,\lambda}-R_{A,0}+R_{J,0}
+   =\tfrac12\big((1-\lambda)^2-1\big)(v_A-v_J)
+     +\tfrac12\lambda^2(1-d^2)(N_A^{-1}-N_J^{-1})\ge0 .
+\]
+The allocation increases endpoint class counts and reduces the number of joint records. Conditional on the enlarged endpoint samples, randomly thinning each class back to its old size averages to the complete symmetric estimator on the enlarged samples. Total variance therefore gives $v_A\le v_J$. Both terms are nonnegative for $0\le\lambda\le1$. The table reports combined-minus-comparator gaps in $10^{-6}$ two-target MSE with descriptive, unadjusted paired 95\% $t$ intervals. All direct fallbacks remain in the averages.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Qubits & Versus original joint & Versus blend only & Versus reallocation only\\\midrule
+6 & -29.8 $[-52.4,-7.3]$ & -3.1 $[-6.7,+0.5]$ & -21.3 $[-43.5,+0.9]$\\
+8 & -8.2 $[-11.7,-4.8]$ & -8.2 $[-11.7,-4.8]$ & +0.0 $[+0.0,+0.0]$\\
+\bottomrule\end{tabular}\end{center}
+The combined MSE was 0.0036696 at six qubits and 0.0065971 at eight. The six-qubit interaction cost 5.44 in the same gap units. At eight qubits the combined rule is exactly reallocation because its parity weight is zero. At six qubits this panel leaves the benefit of blending after reallocation unresolved. The local serving adapter exposes this paired refinement with \texttt{--policy combined}. Its default remains the no-pilot joint rule.

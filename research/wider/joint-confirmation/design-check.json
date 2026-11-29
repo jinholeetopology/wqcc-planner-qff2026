@@ -1,0 +1,9 @@
+{
+  "design_sha256": "7bcf5a13ffd6c6f68cb0bcb90ef053c34adacb05688cc969b29a1ac8dd52a109",
+  "previous_native_seed_pairs": 645,
+  "distinct_old_gate_lists": 645,
+  "distinct_new_gate_lists": 1280,
+  "old_new_intersection": 0,
+  "new_gate_list_collection_sha256": "5abb0db9d330c3775a834c162c20121fdacdedc8163e9bf0eb7503d54627b9be",
+  "independent_training_grid_discrepancy": 2.710505431213761e-20
+}

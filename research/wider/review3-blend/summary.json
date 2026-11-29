@@ -1,0 +1,66 @@
+{
+  "design_sha256": "fe2ef1dc1a50f08ef6145847ccf535a34b3a7c01a972c8bec8ff1bcceaf70b0a",
+  "results": {
+    "6": {
+      "n": 512,
+      "feasible": 512,
+      "joint": 0.003961503802447589,
+      "blend": 0.003946237077631535,
+      "paired_difference": -1.5266724816052842e-05,
+      "se": 6.354339801608877e-06,
+      "ci95": [
+        -2.77505702268332e-05,
+        -2.7828794052724844e-06
+      ],
+      "percent": -0.38537700775701383,
+      "wins": 324,
+      "ties": 0,
+      "losses": 188,
+      "mean_h": 0.00040387248852405037,
+      "mean_a": 0.0053259607080847465,
+      "shared_direct": 0.0058762899026936054,
+      "unblended_beats_direct": 404,
+      "blended_beats_direct": 424,
+      "bootstrap95": [
+        -2.7794911508449667e-05,
+        -2.885649037312268e-06
+      ],
+      "fixed_marginal_covariance_tolerance": 0.0002074283263050658,
+      "fixed_marginal_corr_tolerance": 0.18026032034272788,
+      "ideal_radius_tolerance": 0.0045039142751063434,
+      "mean_bias_change": 0.00014989886770404453,
+      "mean_variance_change": -0.00016516559252009738,
+      "empirical_weight_positive_root": 0.15166183554864632,
+      "archive_gap": -1.9914994665467934e-05,
+      "max_expanded_risk_residual": 9.276704838329097e-18,
+      "original_unconstrained_weight": 0.07956807892316412
+    },
+    "8": {
+      "n": 32,
+      "feasible": 16,
+      "joint": 0.00673692892456495,
+      "blend": 0.00673692892456495,
+      "paired_difference": 0.0,
+      "se": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "percent": 0.0,
+      "wins": 0,
+      "ties": 32,
+      "losses": 0,
+      "mean_h": -0.000284673613521566,
+      "mean_a": 0.0021732582108784197,
+      "shared_direct": 0.007999888783650365,
+      "unblended_beats_direct": 15,
+      "blended_beats_direct": 15,
+      "archive_gap": 0.0,
+      "max_expanded_risk_residual": 8.673617379884035e-19,
+      "original_unconstrained_weight": -0.20680735493347968
+    }
+  },
+  "raw_cases": 8,
+  "raw_shots": 96000,
+  "archived_replays": 9
+}

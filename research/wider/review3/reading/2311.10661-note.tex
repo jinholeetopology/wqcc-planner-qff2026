@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,microtype}
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.46em}
+\pagestyle{empty}
+\begin{document}
+\textsc{WQCC Planner \(\,\vert\,\) Research reading note}
+
+{\LARGE\bfseries Measuring correlations in readout noise\par}
+\vspace{0.35em}
+Jan Tuziemski, Filip B. Maciejewski, Joanna Majsak, Oskar S{\l}owik,
+Marcin Kotowski, Katarzyna Kowalczyk-Murynka, Piotr Podziemski, and
+Micha{\l} Oszmaniec.
+\emph{Efficient reconstruction, benchmarking and validation of cross-talk models in readout noise in near-term quantum devices} (2023).
+\href{https://arxiv.org/abs/2311.10661}{arXiv:2311.10661}.
+
+\section*{Contribution}
+The authors characterize local features of a many-qubit detector, including correlations between recorded bits and the dependence of one qubit's readout on its neighbours. Their overlapping tomography protocol estimates many reduced detectors with a common data set. Hardware experiments on 79-qubit Rigetti and 127-qubit IBM devices show that readout correlations can span qubits that are far apart in the coupling graph. The reported measurements provide evidence about those devices and settings.
+
+\section*{Methodology}
+Each shot starts with random single-qubit preparations drawn from the Pauli eigenstates, followed by a full readout. For a subset \(A\) of qubits, average over the complement's random preparations and discard its output bits. The resulting probabilities for outcome \(x_A\) are linear functionals of a reduced detector operator on \(A\). The varied input states enable detection of coherent as well as stochastic measurement effects. Restricting inputs to computational-basis states estimates the diagonal response. At fixed accuracy and confidence, the number of random settings in the single-shot construction scales as \(O(6^k\log N)\) for locality \(k\) on \(N\) qubits. Preparation errors are neglected in that reconstruction.
+
+The authors fit classical readout models with correlated clusters and neighbourhood-dependent responses. They test how well the fitted models predict noisy energies of diagonal local Hamiltonians and how close corrected estimates come to known ideal energies. These benchmarks link detector reconstruction to observable errors.
+
+\section*{Application to WQCC magnetization}
+For \(q\) observed spins \(Z_i\in\{-1,1\}\), the sample mean from \(m\) independent joint shots has variance \(\mathbf 1^\top\Sigma\mathbf 1/(q^2m)\), where \(\Sigma\) is the within-shot covariance matrix. Prespecifying disjoint shot sets of sizes \(n_i\), then reading only the assigned bit in each set, preserves the full-readout marginal means and gives variance \(q^{-2}\sum_i\Sigma_{ii}/n_i\).
+
+These two estimators isolate the effect of retaining more bits from the same records. A physically separate single-qubit readout can also change the mean through readout conditions or compilation. To assess that change, measure a separate physical arm in the same layout and calibration block. The workload records alone cannot identify a detector model because fluctuations also reflect correlations in the prepared state.
+\end{document}

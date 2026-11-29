@@ -1,0 +1,53 @@
+{
+  "distribution": [
+    "1/10",
+    "3/10",
+    "1/5",
+    "2/5"
+  ],
+  "verified_counts": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "gram_matrices": {
+    "1": [
+      [
+        "1444/15625",
+        "209/18750"
+      ],
+      [
+        "209/18750",
+        "1381/90000"
+      ]
+    ],
+    "2": [
+      [
+        "37521/250000",
+        "-701/25000"
+      ],
+      [
+        "-701/25000",
+        "11143/45000"
+      ]
+    ],
+    "3": [
+      [
+        "2016/15625",
+        "0"
+      ],
+      [
+        "0",
+        "0"
+      ]
+    ]
+  },
+  "check": "Exact rational comparison with the mixed-mask injection matching formula, including off-diagonal covariance."
+}

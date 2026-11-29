@@ -1,0 +1,10 @@
+{
+ "purpose":"Secondary raw-shot validation designed after the population comparisons. It cannot serve as a fresh circuit holdout.",
+ "seeds":"All six fixed seeds at both widths and both preparation regimes.",
+ "profiles":"All five fixed profiles per circuit, matched to bridge-design.json.",
+ "replicates":5,
+ "master_aer_seed":98311151,
+ "budget_per_arm_per_replicate":12000,
+ "estimators":"Same no-pilot ledgers as the population comparison. Within an arm each shot record is counted only once physically.",
+ "report":"Mean empirical squared error across both targets and repetitions, by width, preparation and hotspot location, and across all 120 profiles for each predeclared rule. Report stochastic variability across five complete panel repetitions, not as circuit-population uncertainty."
+}

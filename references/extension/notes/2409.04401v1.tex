@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C1\enspace /\enspace Observable-dependent bias}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Lightcone shading for classically accelerated quantum error mitigation\par}
+\vspace{3mm}{\small Andrew Eddins, Minh C. Tran and Patrick Rall\par}
+\vspace{5mm}{\itshape How much bias can one noise channel contribute to a particular observable?\par}
+\topic{Contribution}Eddins, Tran and Rall refine the causal lightcone into a graded measure of the importance of each error channel. This allows a mitigation scheme to spend sampling resources on channels most capable of changing the target expectation. The paper studies the bias and sampling overhead of partial probabilistic error cancellation.
+\topic{Method}The authors express sensitivity to a local error through commutators involving the propagated error, state or observable. Norm bounds and classical propagation at accessible depths give upper bounds even when the exact influence is expensive to compute. They account for interactions among errors when combining bounds. Examples include transverse-field Ising dynamics, where the influence of a channel can depend strongly on its location and Pauli type.
+\topic{Application to WQCC}A WQCC candidate can have many two-qubit gates on spectator wires. Counting their error rates equally can misrank it. Lightcone shading motivates observable-dependent scores. Constructing a finite-shot certificate for signed fragment products additionally requires the signs of possible changes or rigorous intervals, correlations in the estimator, and the allocation paid by each target.
+\topic{Where to look}Secs. III--VII, especially Eq. (3) and Figs. 3--4.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2409.04401v1}{arXiv:2409.04401v1}}
+\end{document}

@@ -1,0 +1,11 @@
+case_id,family,stratum,auto_cut,direct,proxy_policy,starter,proxy_minus_starter
+public-modular-direct-feasible-0,modular,modular/direct-feasible,0.024365785762972478,0.024365785762972478,0.024365785762972478,0.024365785762972478,0.0
+public-modular-width-constrained-0,modular,modular/width-constrained,0.00837107213647189,,0.00837107213647189,0.00837107213647189,0.0
+public-product-alternating,product,product/no-cut-control,0.0,0.0,0.0,0.0,0.0
+public-product-zero,product,product/no-cut-control,0.0,0.0,0.0,0.0,0.0
+public-qaoa-direct-feasible-0,qaoa,qaoa/direct-feasible,0.010515177407670636,0.010515177407670636,,0.010515177407670636,
+public-qaoa-width-constrained-0,qaoa,qaoa/width-constrained,0.046278113155116644,,0.046278113155116644,0.046278113155116644,0.0
+public-spin-direct-feasible-0,spin,spin/direct-feasible,0.028217619113350127,0.028217619113350127,0.03297746290746042,0.028217619113350127,0.004759843794110291
+public-spin-width-constrained-0,spin,spin/width-constrained,0.04250242372236033,,0.04250242372236033,0.04250242372236033,0.0
+public-variational-direct-feasible-0,variational,variational/direct-feasible,0.028519641984875884,0.028519641984875884,0.028519641984875884,0.028519641984875884,0.0
+public-variational-width-constrained-0,variational,variational/width-constrained,0.02335254705542654,,0.02335254705542654,0.02335254705542654,0.0

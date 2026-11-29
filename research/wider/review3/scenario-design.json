@@ -1,0 +1,108 @@
+{
+  "measured_hardware": false,
+  "budget": 12000,
+  "blocks": {
+    "reference": [
+      1.0,
+      0.0
+    ],
+    "context_only": [
+      1.0,
+      0.04
+    ],
+    "lower_noise": [
+      0.65,
+      0.015
+    ],
+    "higher_noise": [
+      1.45,
+      0.06
+    ]
+  },
+  "modular": {
+    "6": [
+      395108635,
+      854502858,
+      801820219,
+      241348843,
+      534553903,
+      436868698,
+      1037614924,
+      1543211911,
+      2043595759,
+      160334345,
+      1862736438,
+      1689221799
+    ],
+    "8": [
+      1925621343,
+      709047799,
+      4737544,
+      1490049349,
+      2109343366,
+      185946393,
+      1917994275,
+      415937129,
+      2104754772,
+      261445302,
+      359930469,
+      771386941
+    ]
+  },
+  "spin": {
+    "6": [
+      30281700,
+      30281701,
+      30281702,
+      30281703,
+      30281704,
+      30281705,
+      30281706,
+      30281707,
+      30281708,
+      30281709,
+      30281710,
+      30281711,
+      30281712,
+      30281713,
+      30281714,
+      30281715,
+      30281716,
+      30281717,
+      30281718,
+      30281719,
+      30281720,
+      30281721,
+      30281722,
+      30281723
+    ],
+    "8": [
+      30281900,
+      30281901,
+      30281902,
+      30281903,
+      30281904,
+      30281905,
+      30281906,
+      30281907,
+      30281908,
+      30281909,
+      30281910,
+      30281911,
+      30281912,
+      30281913,
+      30281914,
+      30281915,
+      30281916,
+      30281917,
+      30281918,
+      30281919,
+      30281920,
+      30281921,
+      30281922,
+      30281923
+    ]
+  },
+  "estimators": "Original full shared direct D, original separate S, inherited no-pilot graph J, endpoint blend .08 at six and zero at eight, 256/162 fixed pilot at six. Spin sets the two targets to the relabeled path endpoint ZZ and mean Z on the official one-step spin generator. Equal target weights.",
+  "context": "For the full simultaneous all-Z circuit only, after independent readout apply x_i <- x_i XOR x_(i+1) on all physical ring sites with the stated event probability, using original bits simultaneously. All physical error probabilities are multiplied by the gate/readout scale. Freeze gates, layouts and ledgers across scenarios."
+}

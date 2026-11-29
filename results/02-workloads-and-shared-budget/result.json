@@ -1,0 +1,934 @@
+{
+  "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369",
+  "seed": 20261001,
+  "targets": {
+    "endpoint_ZZ": {
+      "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:endpoint_ZZ",
+      "seed": 4253659759,
+      "estimate": 0.445494424658227,
+      "sampling_standard_error_approx": 0.014260306803452975,
+      "sampling_interval": [
+        0.30940984879533895,
+        0.5955374618775496
+      ],
+      "confidence": 0.975,
+      "interval_method": "union-Hoeffding with interval products; fixed allocation; noisy estimand",
+      "uncertainty_warning": "Sampling uncertainty excludes hardware bias. Plug-in SE is approximate; interval may be wide.",
+      "physical_shots": 5962,
+      "shot_budget": 5962,
+      "plan": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:endpoint_ZZ",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 12,
+        "physical_shots": 5962,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 5962,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 1.2874029999948107,
+        "shot_allocation_min": 4,
+        "shot_allocation_max": 2669,
+        "bundle_target": "endpoint_ZZ",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 5962
+      },
+      "experiments": [
+        {
+          "experiment": 0,
+          "shots": 2669,
+          "width": 2,
+          "mean": 0.6890221056575496,
+          "mean_variance": 0.0001968697668347963,
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "0"
+        },
+        {
+          "experiment": 1,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.8441558441558441,
+          "mean_variance": 0.0037815909312833456,
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "0"
+        },
+        {
+          "experiment": 2,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.7142857142857143,
+          "mean_variance": 0.00644468313641246,
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "0"
+        },
+        {
+          "experiment": 3,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.37662337662337664,
+          "mean_variance": 0.01129151094974745,
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "0"
+        },
+        {
+          "experiment": 4,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.45454545454545453,
+          "mean_variance": 0.010439321444106133,
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "0"
+        },
+        {
+          "experiment": 5,
+          "shots": 4,
+          "width": 2,
+          "mean": 0.5,
+          "mean_variance": 0.25,
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "0"
+        },
+        {
+          "experiment": 6,
+          "shots": 2669,
+          "width": 2,
+          "mean": 0.6500562008242787,
+          "mean_variance": 0.0002164268874699794,
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "1"
+        },
+        {
+          "experiment": 7,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.8441558441558441,
+          "mean_variance": 0.0037815909312833456,
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "1"
+        },
+        {
+          "experiment": 8,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.922077922077922,
+          "mean_variance": 0.001970688231795546,
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "1"
+        },
+        {
+          "experiment": 9,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.6363636363636364,
+          "mean_variance": 0.0078294910830796,
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "1"
+        },
+        {
+          "experiment": 10,
+          "shots": 77,
+          "width": 2,
+          "mean": 0.45454545454545453,
+          "mean_variance": 0.010439321444106133,
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "1"
+        },
+        {
+          "experiment": 11,
+          "shots": 4,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "1"
+        }
+      ],
+      "execution_seconds": 0.0649469579802826,
+      "qiskit_reconstruction_agrees": true,
+      "target_name": "endpoint_ZZ",
+      "observable": [
+        [
+          "ZIIZ",
+          1.0
+        ]
+      ],
+      "shared_physical_shot_budget": 12000
+    },
+    "mean_Z": {
+      "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:mean_Z",
+      "seed": 731556727,
+      "estimate": 0.6575027839171812,
+      "sampling_standard_error_approx": 0.014666940179457572,
+      "sampling_interval": [
+        0.34487373570162183,
+        0.8794921048260455
+      ],
+      "confidence": 0.975,
+      "interval_method": "union-Hoeffding with interval products; fixed allocation; noisy estimand",
+      "uncertainty_warning": "Sampling uncertainty excludes hardware bias. Plug-in SE is approximate; interval may be wide.",
+      "physical_shots": 6038,
+      "shot_budget": 6038,
+      "plan": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:mean_Z",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 48,
+        "physical_shots": 6038,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 6038,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 0.43769970900029875,
+        "shot_allocation_min": 2,
+        "shot_allocation_max": 669,
+        "bundle_target": "mean_Z",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 6038
+      },
+      "experiments": [
+        {
+          "experiment": 0,
+          "shots": 669,
+          "width": 2,
+          "mean": 0.6920777279521674,
+          "mean_variance": 0.0007799826623840804,
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "0"
+        },
+        {
+          "experiment": 1,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.6190476190476191,
+          "mean_variance": 0.030839002267573697,
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "0"
+        },
+        {
+          "experiment": 2,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.9047619047619048,
+          "mean_variance": 0.009070294784580496,
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "0"
+        },
+        {
+          "experiment": 3,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "0"
+        },
+        {
+          "experiment": 4,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.6190476190476191,
+          "mean_variance": 0.030839002267573697,
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "0"
+        },
+        {
+          "experiment": 5,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "0"
+        },
+        {
+          "experiment": 6,
+          "shots": 669,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "1"
+        },
+        {
+          "experiment": 7,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.14285714285714285,
+          "mean_variance": 0.04897959183673469,
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "1"
+        },
+        {
+          "experiment": 8,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.5238095238095238,
+          "mean_variance": 0.036281179138321996,
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "1"
+        },
+        {
+          "experiment": 9,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "1"
+        },
+        {
+          "experiment": 10,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "1"
+        },
+        {
+          "experiment": 11,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "1"
+        },
+        {
+          "experiment": 12,
+          "shots": 669,
+          "width": 2,
+          "mean": 0.3931240657698057,
+          "mean_variance": 0.0012656489055578107,
+          "term": 1,
+          "qpd_term": 0,
+          "partition": "0"
+        },
+        {
+          "experiment": 13,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.6190476190476191,
+          "mean_variance": 0.030839002267573697,
+          "term": 1,
+          "qpd_term": 1,
+          "partition": "0"
+        },
+        {
+          "experiment": 14,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.047619047619047616,
+          "mean_variance": 0.04988662131519274,
+          "term": 1,
+          "qpd_term": 2,
+          "partition": "0"
+        },
+        {
+          "experiment": 15,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 1,
+          "qpd_term": 3,
+          "partition": "0"
+        },
+        {
+          "experiment": 16,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 1,
+          "qpd_term": 4,
+          "partition": "0"
+        },
+        {
+          "experiment": 17,
+          "shots": 2,
+          "width": 2,
+          "mean": 0.0,
+          "mean_variance": 1.0,
+          "term": 1,
+          "qpd_term": 5,
+          "partition": "0"
+        },
+        {
+          "experiment": 18,
+          "shots": 669,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 1,
+          "qpd_term": 0,
+          "partition": "1"
+        },
+        {
+          "experiment": 19,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.42857142857142855,
+          "mean_variance": 0.04081632653061225,
+          "term": 1,
+          "qpd_term": 1,
+          "partition": "1"
+        },
+        {
+          "experiment": 20,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.14285714285714285,
+          "mean_variance": 0.04897959183673469,
+          "term": 1,
+          "qpd_term": 2,
+          "partition": "1"
+        },
+        {
+          "experiment": 21,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 1,
+          "qpd_term": 3,
+          "partition": "1"
+        },
+        {
+          "experiment": 22,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 1,
+          "qpd_term": 4,
+          "partition": "1"
+        },
+        {
+          "experiment": 23,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 1,
+          "qpd_term": 5,
+          "partition": "1"
+        },
+        {
+          "experiment": 24,
+          "shots": 669,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 2,
+          "qpd_term": 0,
+          "partition": "0"
+        },
+        {
+          "experiment": 25,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 2,
+          "qpd_term": 1,
+          "partition": "0"
+        },
+        {
+          "experiment": 26,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 2,
+          "qpd_term": 2,
+          "partition": "0"
+        },
+        {
+          "experiment": 27,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.5238095238095238,
+          "mean_variance": 0.036281179138321996,
+          "term": 2,
+          "qpd_term": 3,
+          "partition": "0"
+        },
+        {
+          "experiment": 28,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.42857142857142855,
+          "mean_variance": 0.04081632653061225,
+          "term": 2,
+          "qpd_term": 4,
+          "partition": "0"
+        },
+        {
+          "experiment": 29,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 2,
+          "qpd_term": 5,
+          "partition": "0"
+        },
+        {
+          "experiment": 30,
+          "shots": 669,
+          "width": 2,
+          "mean": 0.898355754857997,
+          "mean_variance": 0.0002888576911879018,
+          "term": 2,
+          "qpd_term": 0,
+          "partition": "1"
+        },
+        {
+          "experiment": 31,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.3333333333333333,
+          "mean_variance": 0.04444444444444444,
+          "term": 2,
+          "qpd_term": 1,
+          "partition": "1"
+        },
+        {
+          "experiment": 32,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.14285714285714285,
+          "mean_variance": 0.04897959183673469,
+          "term": 2,
+          "qpd_term": 2,
+          "partition": "1"
+        },
+        {
+          "experiment": 33,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.9047619047619048,
+          "mean_variance": 0.009070294784580496,
+          "term": 2,
+          "qpd_term": 3,
+          "partition": "1"
+        },
+        {
+          "experiment": 34,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.9047619047619048,
+          "mean_variance": 0.009070294784580496,
+          "term": 2,
+          "qpd_term": 4,
+          "partition": "1"
+        },
+        {
+          "experiment": 35,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 2,
+          "qpd_term": 5,
+          "partition": "1"
+        },
+        {
+          "experiment": 36,
+          "shots": 669,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 3,
+          "qpd_term": 0,
+          "partition": "0"
+        },
+        {
+          "experiment": 37,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 3,
+          "qpd_term": 1,
+          "partition": "0"
+        },
+        {
+          "experiment": 38,
+          "shots": 21,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 3,
+          "qpd_term": 2,
+          "partition": "0"
+        },
+        {
+          "experiment": 39,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.5238095238095238,
+          "mean_variance": 0.036281179138321996,
+          "term": 3,
+          "qpd_term": 3,
+          "partition": "0"
+        },
+        {
+          "experiment": 40,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.42857142857142855,
+          "mean_variance": 0.04081632653061225,
+          "term": 3,
+          "qpd_term": 4,
+          "partition": "0"
+        },
+        {
+          "experiment": 41,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 3,
+          "qpd_term": 5,
+          "partition": "0"
+        },
+        {
+          "experiment": 42,
+          "shots": 669,
+          "width": 2,
+          "mean": 0.6621823617339312,
+          "mean_variance": 0.0008405905985156783,
+          "term": 3,
+          "qpd_term": 0,
+          "partition": "1"
+        },
+        {
+          "experiment": 43,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.8095238095238095,
+          "mean_variance": 0.017233560090702947,
+          "term": 3,
+          "qpd_term": 1,
+          "partition": "1"
+        },
+        {
+          "experiment": 44,
+          "shots": 21,
+          "width": 2,
+          "mean": 0.8095238095238095,
+          "mean_variance": 0.017233560090702947,
+          "term": 3,
+          "qpd_term": 2,
+          "partition": "1"
+        },
+        {
+          "experiment": 45,
+          "shots": 20,
+          "width": 2,
+          "mean": 0.4,
+          "mean_variance": 0.04421052631578947,
+          "term": 3,
+          "qpd_term": 3,
+          "partition": "1"
+        },
+        {
+          "experiment": 46,
+          "shots": 20,
+          "width": 2,
+          "mean": 0.4,
+          "mean_variance": 0.04421052631578947,
+          "term": 3,
+          "qpd_term": 4,
+          "partition": "1"
+        },
+        {
+          "experiment": 47,
+          "shots": 2,
+          "width": 2,
+          "mean": 1.0,
+          "mean_variance": 0.0,
+          "term": 3,
+          "qpd_term": 5,
+          "partition": "1"
+        }
+      ],
+      "execution_seconds": 0.18413470798986964,
+      "qiskit_reconstruction_agrees": true,
+      "target_name": "mean_Z",
+      "observable": [
+        [
+          "IIIZ",
+          0.25
+        ],
+        [
+          "IIZI",
+          0.25
+        ],
+        [
+          "IZII",
+          0.25
+        ],
+        [
+          "ZIII",
+          0.25
+        ]
+      ],
+      "shared_physical_shot_budget": 12000
+    }
+  },
+  "physical_shots": 12000,
+  "shot_budget": 12000,
+  "unused_physical_shots": 0,
+  "confidence": 0.95,
+  "target_confidence": 0.975,
+  "simultaneous_interval_method": "Bonferroni across targets; union-Hoeffding within each target; fixed allocation; noisy estimands",
+  "uncertainty_warning": "Simultaneous sampling intervals exclude hardware bias; plug-in standard errors are approximate.",
+  "qiskit_reconstruction_agrees": true,
+  "plan": {
+    "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369",
+    "strategy": "structured_cut",
+    "allocation": "coefficient",
+    "target_count": 2,
+    "experiments": 60,
+    "physical_shots": 12000,
+    "maximum_experiment_width": 2,
+    "shot_weighted_two_qubit_gates": 12000,
+    "targets": {
+      "endpoint_ZZ": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:endpoint_ZZ",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 12,
+        "physical_shots": 5962,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 5962,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 1.2874029999948107,
+        "shot_allocation_min": 4,
+        "shot_allocation_max": 2669,
+        "bundle_target": "endpoint_ZZ",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 5962
+      },
+      "mean_Z": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:mean_Z",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 48,
+        "physical_shots": 6038,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 6038,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 0.43769970900029875,
+        "shot_allocation_min": 2,
+        "shot_allocation_max": 669,
+        "bundle_target": "mean_Z",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 6038
+      }
+    },
+    "planning_seconds": 1.7281705409986898,
+    "shared_physical_shot_budget": 12000,
+    "max_experiments": 2048,
+    "measurement_reuse_across_targets": false,
+    "allocation_scope": "all targets jointly"
+  },
+  "execution_seconds": 0.2595947090012487
+}

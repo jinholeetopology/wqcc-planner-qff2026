@@ -1,0 +1,185 @@
+{
+  "by_cohort": {
+    "bridge": {
+      "6-8": {
+        "counts": {
+          "unresolved": 60
+        },
+        "included": 60,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.0031807957526961412,
+        "direct": 0.003599849393072385,
+        "policy": 0.003599849393072385,
+        "oracle": 0.002532052283861635,
+        "median_interval_width": 0.3655320702313838
+      },
+      "6-32": {
+        "counts": {
+          "direct": 30,
+          "unresolved": 24,
+          "cut": 6
+        },
+        "included": 60,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.0031807957526961412,
+        "direct": 0.003599849393072385,
+        "policy": 0.0028102903121399966,
+        "oracle": 0.002532052283861635,
+        "median_interval_width": 0.007106257696552547
+      },
+      "6-128": {
+        "counts": {
+          "direct": 48,
+          "cut": 12
+        },
+        "included": 60,
+        "worst_interval_violation": 1.3704315460216776e-16,
+        "mean_cut_with_fallback": 0.0031807957526961412,
+        "direct": 0.003599849393072385,
+        "policy": 0.002532052283861635,
+        "oracle": 0.002532052283861635,
+        "median_interval_width": 1.0570971181733668e-18
+      },
+      "8-8": {
+        "counts": {
+          "unresolved": 60
+        },
+        "included": 60,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.003908193252538205,
+        "direct": 0.004378464084354317,
+        "policy": 0.004378464084354317,
+        "oracle": 0.0031655993604340436,
+        "median_interval_width": 1.2166364783134007
+      },
+      "8-32": {
+        "counts": {
+          "unresolved": 60
+        },
+        "included": 60,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.003908193252538205,
+        "direct": 0.004378464084354317,
+        "policy": 0.004378464084354317,
+        "oracle": 0.0031655993604340436,
+        "median_interval_width": 0.09979501276154554
+      },
+      "8-128": {
+        "counts": {
+          "direct": 27,
+          "cut": 11,
+          "unresolved": 22
+        },
+        "included": 60,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.003908193252538205,
+        "direct": 0.004378464084354317,
+        "policy": 0.003195064535046141,
+        "oracle": 0.0031655993604340436,
+        "median_interval_width": 0.006035136131379194
+      }
+    },
+    "native": {
+      "6-8": {
+        "counts": {
+          "unresolved": 24
+        },
+        "included": 24,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.0038573183492990686,
+        "direct": 0.00492991122615625,
+        "policy": 0.00492991122615625,
+        "oracle": 0.0037663291101826014,
+        "median_interval_width": 1.8092373777274608
+      },
+      "6-32": {
+        "counts": {
+          "unresolved": 24
+        },
+        "included": 24,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.0038573183492990686,
+        "direct": 0.00492991122615625,
+        "policy": 0.00492991122615625,
+        "oracle": 0.0037663291101826014,
+        "median_interval_width": 0.3137020031579615
+      },
+      "6-128": {
+        "counts": {
+          "unresolved": 18,
+          "direct": 2,
+          "cut": 4
+        },
+        "included": 24,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.0038573183492990686,
+        "direct": 0.00492991122615625,
+        "policy": 0.004525258725277443,
+        "oracle": 0.0037663291101826014,
+        "median_interval_width": 0.00748190499126942
+      },
+      "8-8": {
+        "counts": {
+          "unresolved": 10,
+          "infeasible": 14
+        },
+        "included": 24,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.005982452532477892,
+        "direct": 0.006932154685744537,
+        "policy": 0.006932154685744537,
+        "oracle": 0.0059811992490069925,
+        "median_interval_width": 2.512547302975694
+      },
+      "8-32": {
+        "counts": {
+          "unresolved": 10,
+          "infeasible": 14
+        },
+        "included": 24,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.005982452532477892,
+        "direct": 0.006932154685744537,
+        "policy": 0.006932154685744537,
+        "oracle": 0.0059811992490069925,
+        "median_interval_width": 0.8150146032884783
+      },
+      "8-128": {
+        "counts": {
+          "unresolved": 9,
+          "infeasible": 14,
+          "cut": 1
+        },
+        "included": 24,
+        "worst_interval_violation": 0.0,
+        "mean_cut_with_fallback": 0.005982452532477892,
+        "direct": 0.006932154685744537,
+        "policy": 0.006881204597230455,
+        "oracle": 0.0059811992490069925,
+        "median_interval_width": 0.021576019198601616
+      }
+    }
+  },
+  "native_leave_one_out": {
+    "6": {
+      "min_leave_one_out": -0.0011503909794726111,
+      "max_leave_one_out": -0.0009700852858333772
+    },
+    "8": {
+      "min_leave_one_out": -0.0009923013252913504,
+      "max_leave_one_out": -0.000719504164305062
+    }
+  },
+  "confirmation_wrong_map": {
+    "6": {
+      "stale": 0.0043229932261523,
+      "mean_cost_break_even": 0.7757543656736,
+      "worst_case_flip_probability_for_harm_limit": 0.013052595588074782
+    },
+    "8": {
+      "stale": 0.004189595768450134,
+      "mean_cost_break_even": 0.7358811811185775,
+      "worst_case_flip_probability_for_harm_limit": 0.013052595588074782
+    }
+  }
+}

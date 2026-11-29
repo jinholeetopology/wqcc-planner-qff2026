@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C3 / Cut or direct execution}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial\par}
+\vspace{3mm}{\small C. J. Clopper and E. S. Pearson\par\vspace{1mm}Biometrika 26(4), 404--413, 1934\par}
+\vspace{4mm}{\itshape How large can a failure probability be after observing few failures?\par}
+\topic{Contribution}Clopper and Pearson construct confidence belts for a population proportion from a binomial count. They give charts for central 95\% and 99\% intervals and explain confidence by repeated sampling. The discreteness of the count can push actual coverage above its nominal level.
+\topic{Method}Invert a binomial tail. For $x<n$ failures in $n$ independent trials with common failure probability, the one-sided upper endpoint $u$ solves $\Pr_{u}\{X\le x\}=\delta$, where $X$ has the binomial distribution with parameters $n$ and $u$. The resulting upper bound covers the true probability with confidence at least $1-\delta$. Set $u=1$ if $x=n$. With zero observed failures and $n>0$, inversion gives $u=1-\delta^{1/n}$.
+\topic{Application to WQCC}Count each independent switched circuit once. A circuit fails if cutting increases mean squared error beyond a fixed tolerance on any map where the planner switches. For one fixed rule with zero failures among 20 switched circuits, the 95\% upper bound is 13.9\%. Testing multiple rules and then choosing one requires a selection procedure with its own error control.
+\topic{Where to look}Pages 404--409 and Figure 1 develop the confidence-belt argument. The one-sided expression above adapts that argument to the planner.\par
+\vspace{2mm}{\small \href{https://doi.org/10.1093/biomet/26.4.404}{Publisher record}\enspace$\cdot$\enspace\href{https://dornsife.usc.edu/sergey-lototsky/wp-content/uploads/sites/211/2025/06/Clopper-Pearson-Original.pdf}{Original article (USC copy)}}
+\end{document}

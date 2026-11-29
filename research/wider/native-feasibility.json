@@ -1,0 +1,50 @@
+{
+  "6": {
+    "pairings": 15,
+    "workbook": {
+      "total": 540,
+      "feasible": 160,
+      "probability": "8/27",
+      "crossing_gate_counts": {
+        "2": 16,
+        "3": 144,
+        "4": 204,
+        "5": 176
+      }
+    },
+    "matched": {
+      "total": 36,
+      "feasible": 36,
+      "probability": "1",
+      "crossing_gate_counts": {
+        "2": 16,
+        "3": 20
+      }
+    }
+  },
+  "8": {
+    "pairings": 105,
+    "workbook": {
+      "total": 60480,
+      "feasible": 256,
+      "probability": "4/945",
+      "crossing_gate_counts": {
+        "3": 256,
+        "4": 2576,
+        "5": 13776,
+        "6": 24176,
+        "7": 19696
+      }
+    },
+    "matched": {
+      "total": 576,
+      "feasible": 256,
+      "probability": "4/9",
+      "crossing_gate_counts": {
+        "3": 256,
+        "4": 292,
+        "5": 28
+      }
+    }
+  }
+}

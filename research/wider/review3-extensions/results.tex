@@ -1,0 +1,28 @@
+\paragraph{Reallocate the existing budget after grouping.}
+We tested the reviewer's proposed transfer of shots between the joint magnetization setting and the endpoint fragments. This experiment uses the original fragment endpoint without mixing in a full-width parity. Let $N$ be the inherited joint count. On 256 earlier circuits per width, we estimated the one-shot magnetization variance $v$ from the model and formed $A=(B-N)V_E$, where $V_E$ is the endpoint variance on its inherited ledger. The surrogate $A/(B-N')+v/N'$ has positive second derivative and stationary minimum $N'=B\sqrt v/(\sqrt A+\sqrt v)$ for $A,v>0$. We fitted a width-specific multiplier on $N$, pooling the surrogate losses over the development circuits and testing nine multipliers spanning 0.375 to 1.5. The minimum selected $N'=\operatorname{round}(0.75N)$ at six qubits and $N'=\operatorname{round}(0.625N)$ at eight. These two simple serving decisions need only $N$ and circuit width. Distribute the restored shots proportionately to inherited endpoint class counts, use largest remainders with deterministic ties, and retain each stream's degree floor.
+
+The two noisy means are unchanged under stationary independent measurements. At the actual integer ledger the new-minus-old two-target risk is exactly
+\[
+ \tfrac12\{V_E(\boldsymbol n')-V_E(\boldsymbol n)+v(1/N'-1/N)\}.
+\]
+Thus a transfer out of magnetization pays precisely when the endpoint variance saving covers the magnetization variance surcharge. We evaluated $V_E$ by the exact finite-shot shared-class polynomial covariance, including higher-order products. The surrogate selected the multiplier before the test.
+
+We froze 64 further circuit seeds per width, disjoint from the preceding native panels and the endpoint-blend test. Equal target weights, full-budget direct fallback on infeasibility and the original graph partition apply throughout. The three formal paired contrasts in this extension use two-sided Bonferroni-adjusted $t$ intervals (98.33\% per contrast, approximately 95\% jointly). The table reports integrated finite-shot risks and gaps in units of $10^{-6}$ MSE in the last two columns.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Fresh comparison & Baseline MSE & Alternative MSE & Mean gap & Interval\\\midrule
+6q, reallocated vs. inherited & 0.0036994 & 0.0036909 & -8.54 & $[-13.37, -3.71]$\\
+8q, reallocated vs. inherited & 0.0066053 & 0.0065971 & -8.25 & $[-12.50, -4.00]$\\
+6q, early vs. fixed pilot & 0.0036978 & 0.0036905 & -7.25 & $[-12.06, -2.44]$\\
+\bottomrule\end{tabular}\end{center}
+At width 6, 64/64 cuts were feasible. The new ledger lowered risk on 42 seeds and raised it on 22. At width 8, 33/64 cuts were feasible. The new ledger lowered risk on 28 seeds and raised it on 5. The full grid of exact test risks is archived as a sensitivity check. Serving uses the multiplier chosen on development data.
+
+\paragraph{Spend the last 192 pilot shots only when the first 64 are ambiguous.}
+Keep the six-qubit feasibility and at-most-seven-CX gate from Sec.~\ref{sec:joint-replication}. On the same older development data we enumerated all ordered pairs of lower and upper count cutoffs, including always continuing. The minimizing rule returns to direct when at most 26 of the first 64 endpoint parities are positive, stays with the joint cut when at least 43 are positive, and otherwise buys 192 more records and returns to direct if the combined count is at most 162. An early exit leaves 11,936 main shots. For an early cut, subtract all 64 from the joint magnetization setting, preserving the inherited endpoint counts. Continuation leaves 11,744 main shots and uses the original 256-shot trim. No pilot enters the reported estimates. This policy and the reallocated no-pilot policy above are separate alternatives.
+
+For a given circuit let $p$ be its pilot positive probability, $u_x=\Pr(\mathrm{Bin}(64,p)=x)$ and $h_x=\Pr(\mathrm{Bin}(192,p)\le 162-x)$. The continuation contribution conditional on $x$ is $L_x=h_xD_{11744}+(1-h_x)J_{11744}$. The exact change from the fixed 256-shot policy on a queried circuit is
+\[
+ \sum_{x\le26}u_x(D_{11936}-L_x)+
+ \sum_{x\ge43}u_x(J_{11936}-L_x).
+\]
+This follows by conditioning on the first count and using independent main records at every leaf. It quantifies the trade between a longer main ledger and an early routing error. On the fresh six-qubit panel, 45/64 circuits entered the pilot. Mean pilot use conditional on entry was 121.93 shots. The early-minus-inherited-no-pilot gap was -8.86 and the early-minus-reallocated-no-pilot gap was -0.32, with descriptive 95\% intervals $[-25.20,+7.48]$ and $[-17.84,+17.20]$, respectively, in units of $10^{-6}$ MSE. Thus the change shortened the paid procedure and improved on the fixed 256-shot pilot, while comparisons with the no-pilot alternatives remain inconclusive. An additional retrospective application on the 1,024 six-qubit circuits of Sec.~\ref{sec:joint-replication} gave 121.20 pilot shots per query and a -6.17 early-minus-fixed gap on the same scale. The first-look cutoffs were fitted on the earlier 256-circuit panel, independently of these labels. Transfer across real IQM calibration blocks requires repeated physical runs.

@@ -1,0 +1,24 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill C2\enspace /\enspace Finite-shot reconstruction}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}Product-form estimators: exploiting independence to scale up Monte Carlo\par}
+\vspace{3mm}{\small Juan Kuntz, Francesca R. Crucinio and Adam M. Johansen\par}
+\vspace{5mm}{\itshape What can independent streams buy beyond matched sample tuples?\par}
+\topic{Contribution}Kuntz, Crucinio and Johansen construct estimators that exploit a product distribution by recombining all possible cross-coordinate tuples. They establish unbiasedness, variance properties and asymptotic normality, and prove minimum variance within a specified class of unbiased estimators. They also discuss when computational cost makes this attractive.
+\topic{Method}Replace each marginal distribution by its empirical measure, take their product, and integrate the desired function against that product. Conditioning or symmetrization over the available coordinate samples explains the variance reduction compared with pairing only equal-index tuples. The computations can be expensive for a general integrand. Factorization or other structure can make them tractable. The authors also combine the construction with importance sampling and related Monte Carlo methods.
+\topic{Application to WQCC}Independent WQCC parity streams allow product-form reconstruction. If the same physical stream supplies two occurrences inside one product, reusing the same observation for both introduces self-products with a different expectation. Distinct-index symmetrization solves that problem. Distinguishing identical streams from independent streams is necessary before optimizing how many shots a circuit receives.
+\topic{Where to look}Sec. 2, Theorems 1--2 and the computational-efficiency discussion.\par
+\vspace{2mm}{\small \href{https://arxiv.org/abs/2102.11575v3}{arXiv:2102.11575v3}\quad\textbar\quad \href{https://doi.org/10.1007/s11222-021-10069-9}{Journal article}}
+\end{document}

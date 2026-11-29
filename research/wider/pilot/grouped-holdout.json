@@ -1,0 +1,4184 @@
+{
+  "summary": {
+    "6": {
+      "group_graph": 0.003852392094816756,
+      "group_paid": 0.0039143657227200465,
+      "regrouped_graph_minus_original": -0.00015652706734966724,
+      "regrouped_paid_minus_regrouped_graph": 6.197362790328985e-05,
+      "exploratory_paired_t975": [
+        1.96460928966957e-05,
+        0.000104301162909884
+      ],
+      "feasible": 256,
+      "regrouping_lowers_full_cut": 254,
+      "rescued_graph_losses": 20
+    },
+    "8": {
+      "group_graph": 0.007439647410164535,
+      "group_paid": 0.007441676497041869,
+      "regrouped_graph_minus_original": -6.562068695384831e-05,
+      "regrouped_paid_minus_regrouped_graph": 2.0290868773334916e-06,
+      "exploratory_paired_t975": [
+        4.995187051443861e-07,
+        3.558655049522597e-06
+      ],
+      "feasible": 104,
+      "regrouping_lowers_full_cut": 89,
+      "rescued_graph_losses": 2
+    }
+  },
+  "cases": [
+    {
+      "seed": 539216889,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0030686426633173606,
+      "group_paid": 0.003216965402642913,
+      "group_cut_main": 0.0030838740494490294
+    },
+    {
+      "seed": 660843302,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0027060678250373986,
+      "group_paid": 0.0027159101777235136,
+      "group_cut_main": 0.0027145175388667443
+    },
+    {
+      "seed": 1187080054,
+      "width": 6,
+      "mag_full": 1398,
+      "mag_main": 1398,
+      "group_graph": 0.003566866274419339,
+      "group_paid": 0.003566866274419339,
+      "group_cut_main": 0.003566866274419339
+    },
+    {
+      "seed": 1448188236,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0036973607056820725,
+      "group_paid": 0.003965538315432912,
+      "group_cut_main": 0.0037166037783729817
+    },
+    {
+      "seed": 2128555387,
+      "width": 6,
+      "mag_full": 1458,
+      "mag_main": 1458,
+      "group_graph": 0.006391911102469339,
+      "group_paid": 0.006391911102469339,
+      "group_cut_main": 0.006391911102469339
+    },
+    {
+      "seed": 1709749445,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004484576869181391,
+      "group_paid": 0.004536464016662141,
+      "group_cut_main": 0.00451762896104115
+    },
+    {
+      "seed": 625483248,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00308212998840833,
+      "group_paid": 0.003228191078672201,
+      "group_cut_main": 0.0031002233408374633
+    },
+    {
+      "seed": 2054047617,
+      "width": 6,
+      "mag_full": 1236,
+      "mag_main": 1206,
+      "group_graph": 0.00447776120299713,
+      "group_paid": 0.004507601997576511,
+      "group_cut_main": 0.004507587648097106
+    },
+    {
+      "seed": 489949620,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0028719678872514455,
+      "group_paid": 0.002732896839669643,
+      "group_cut_main": 0.00289610529642728
+    },
+    {
+      "seed": 1327302943,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0022851855635818994,
+      "group_paid": 0.002203619375953129,
+      "group_cut_main": 0.0022998241411909294
+    },
+    {
+      "seed": 1748077752,
+      "width": 6,
+      "mag_full": 1296,
+      "mag_main": 1296,
+      "group_graph": 0.002723506729461631,
+      "group_paid": 0.002723506729461631,
+      "group_cut_main": 0.002723506729461631
+    },
+    {
+      "seed": 1400804745,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003403281904754518,
+      "group_paid": 0.0036505087154380554,
+      "group_cut_main": 0.0034237170344830277
+    },
+    {
+      "seed": 295253621,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 684,
+      "group_graph": 0.006331279853570091,
+      "group_paid": 0.006331279853570091,
+      "group_cut_main": 0.006331279853570091
+    },
+    {
+      "seed": 2064378505,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0036257988315773425,
+      "group_paid": 0.0037757337332063254,
+      "group_cut_main": 0.0036529432306208406
+    },
+    {
+      "seed": 478892146,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004191786243317589,
+      "group_paid": 0.00423039277229855,
+      "group_cut_main": 0.00421876470943472
+    },
+    {
+      "seed": 1979556550,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0018263972112782527,
+      "group_paid": 0.00199769992424933,
+      "group_cut_main": 0.0018386603574427744
+    },
+    {
+      "seed": 1998386507,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0035832115922380626,
+      "group_paid": 0.003731128834644716,
+      "group_cut_main": 0.0036074640783285545
+    },
+    {
+      "seed": 524391004,
+      "width": 6,
+      "mag_full": 1308,
+      "mag_main": 1308,
+      "group_graph": 0.002626853508820259,
+      "group_paid": 0.002626853508820259,
+      "group_cut_main": 0.002626853508820259
+    },
+    {
+      "seed": 2099507466,
+      "width": 6,
+      "mag_full": 1416,
+      "mag_main": 1416,
+      "group_graph": 0.0028406434668508387,
+      "group_paid": 0.0028406434668508387,
+      "group_cut_main": 0.0028406434668508387
+    },
+    {
+      "seed": 1882811637,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0022992083895947433,
+      "group_paid": 0.0022329958403249617,
+      "group_cut_main": 0.0023169014083101926
+    },
+    {
+      "seed": 1199207132,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.007840675140323303,
+      "group_paid": 0.007840675140323303,
+      "group_cut_main": 0.007840675140323303
+    },
+    {
+      "seed": 841027199,
+      "width": 6,
+      "mag_full": 1362,
+      "mag_main": 1362,
+      "group_graph": 0.004778843937214757,
+      "group_paid": 0.004778843937214757,
+      "group_cut_main": 0.004778843937214757
+    },
+    {
+      "seed": 2039572314,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004966448961461488,
+      "group_paid": 0.004984639208090382,
+      "group_cut_main": 0.004984477892928981
+    },
+    {
+      "seed": 1098107558,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0042641158636271305,
+      "group_paid": 0.004341847713760763,
+      "group_cut_main": 0.004287818891105416
+    },
+    {
+      "seed": 1456773785,
+      "width": 6,
+      "mag_full": 774,
+      "mag_main": 774,
+      "group_graph": 0.003946667464760329,
+      "group_paid": 0.003946667464760329,
+      "group_cut_main": 0.003946667464760329
+    },
+    {
+      "seed": 1108160599,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.004648504065896938,
+      "group_paid": 0.004648504065896938,
+      "group_cut_main": 0.004648504065896938
+    },
+    {
+      "seed": 1344713568,
+      "width": 6,
+      "mag_full": 1320,
+      "mag_main": 1320,
+      "group_graph": 0.0042010944280422525,
+      "group_paid": 0.0042010944280422525,
+      "group_cut_main": 0.0042010944280422525
+    },
+    {
+      "seed": 43901130,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 684,
+      "group_graph": 0.006086742317054563,
+      "group_paid": 0.006086742317054563,
+      "group_cut_main": 0.006086742317054563
+    },
+    {
+      "seed": 1950559019,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00367943184676362,
+      "group_paid": 0.003731174976845857,
+      "group_cut_main": 0.0037026876538749404
+    },
+    {
+      "seed": 1536003007,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0041157437139293365,
+      "group_paid": 0.004168276388222287,
+      "group_cut_main": 0.004132655586247229
+    },
+    {
+      "seed": 128865208,
+      "width": 6,
+      "mag_full": 1272,
+      "mag_main": 1272,
+      "group_graph": 0.005406792636327047,
+      "group_paid": 0.005406792636327047,
+      "group_cut_main": 0.005406792636327047
+    },
+    {
+      "seed": 1255036266,
+      "width": 6,
+      "mag_full": 1278,
+      "mag_main": 1248,
+      "group_graph": 0.005577417450779021,
+      "group_paid": 0.005643429356348482,
+      "group_cut_main": 0.005614947901101678
+    },
+    {
+      "seed": 2030567035,
+      "width": 6,
+      "mag_full": 1416,
+      "mag_main": 1416,
+      "group_graph": 0.006720610626978319,
+      "group_paid": 0.006720610626978319,
+      "group_cut_main": 0.006720610626978319
+    },
+    {
+      "seed": 1599492638,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002547339815375966,
+      "group_paid": 0.0023707031298652007,
+      "group_cut_main": 0.0025646026620885806
+    },
+    {
+      "seed": 960879368,
+      "width": 6,
+      "mag_full": 1326,
+      "mag_main": 1296,
+      "group_graph": 0.003980897672373581,
+      "group_paid": 0.003999930246387138,
+      "group_cut_main": 0.00399912565544115
+    },
+    {
+      "seed": 1294678853,
+      "width": 6,
+      "mag_full": 1409,
+      "mag_main": 1409,
+      "group_graph": 0.004687621169942583,
+      "group_paid": 0.004687621169942583,
+      "group_cut_main": 0.004687621169942583
+    },
+    {
+      "seed": 864475440,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003053622378567169,
+      "group_paid": 0.0032834588401221424,
+      "group_cut_main": 0.00306729171067436
+    },
+    {
+      "seed": 314120616,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0033606636686211565,
+      "group_paid": 0.003534994834337339,
+      "group_cut_main": 0.0033860661987056666
+    },
+    {
+      "seed": 836063171,
+      "width": 6,
+      "mag_full": 1380,
+      "mag_main": 1380,
+      "group_graph": 0.0065163646050968955,
+      "group_paid": 0.0065163646050968955,
+      "group_cut_main": 0.0065163646050968955
+    },
+    {
+      "seed": 459763750,
+      "width": 6,
+      "mag_full": 1332,
+      "mag_main": 1332,
+      "group_graph": 0.003418637333577648,
+      "group_paid": 0.003418637333577648,
+      "group_cut_main": 0.003418637333577648
+    },
+    {
+      "seed": 1537338030,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 750,
+      "group_graph": 0.0036046636133318048,
+      "group_paid": 0.002316759642222422,
+      "group_cut_main": 0.00364922052860654
+    },
+    {
+      "seed": 714942003,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004391020238767324,
+      "group_paid": 0.004428368940243481,
+      "group_cut_main": 0.004416299699844943
+    },
+    {
+      "seed": 691120554,
+      "width": 6,
+      "mag_full": 1332,
+      "mag_main": 1302,
+      "group_graph": 0.0027191626368273363,
+      "group_paid": 0.0027957978915356726,
+      "group_cut_main": 0.002742800276170329
+    },
+    {
+      "seed": 170218895,
+      "width": 6,
+      "mag_full": 1416,
+      "mag_main": 1416,
+      "group_graph": 0.0034497005916710485,
+      "group_paid": 0.0034497005916710485,
+      "group_cut_main": 0.0034497005916710485
+    },
+    {
+      "seed": 916919353,
+      "width": 6,
+      "mag_full": 1386,
+      "mag_main": 1356,
+      "group_graph": 0.004110400602294241,
+      "group_paid": 0.004410226094768235,
+      "group_cut_main": 0.004145221321774107
+    },
+    {
+      "seed": 1975459278,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0017677604667481978,
+      "group_paid": 0.002116441875962554,
+      "group_cut_main": 0.0017778159346813626
+    },
+    {
+      "seed": 47246693,
+      "width": 6,
+      "mag_full": 1384,
+      "mag_main": 1384,
+      "group_graph": 0.004377820719169925,
+      "group_paid": 0.004377820719169925,
+      "group_cut_main": 0.004377820719169925
+    },
+    {
+      "seed": 1208790545,
+      "width": 6,
+      "mag_full": 1398,
+      "mag_main": 1398,
+      "group_graph": 0.0053675354387578405,
+      "group_paid": 0.0053675354387578405,
+      "group_cut_main": 0.0053675354387578405
+    },
+    {
+      "seed": 1276607156,
+      "width": 6,
+      "mag_full": 1392,
+      "mag_main": 1392,
+      "group_graph": 0.0027771302285711096,
+      "group_paid": 0.0027771302285711096,
+      "group_cut_main": 0.0027771302285711096
+    },
+    {
+      "seed": 1440213047,
+      "width": 6,
+      "mag_full": 1344,
+      "mag_main": 1344,
+      "group_graph": 0.004808267864482702,
+      "group_paid": 0.004808267864482702,
+      "group_cut_main": 0.004808267864482702
+    },
+    {
+      "seed": 1890544704,
+      "width": 6,
+      "mag_full": 1428,
+      "mag_main": 1398,
+      "group_graph": 0.0029210492008368443,
+      "group_paid": 0.004079863875282536,
+      "group_cut_main": 0.002936225477602841
+    },
+    {
+      "seed": 930770159,
+      "width": 6,
+      "mag_full": 1320,
+      "mag_main": 1320,
+      "group_graph": 0.002955014062528226,
+      "group_paid": 0.002955014062528226,
+      "group_cut_main": 0.002955014062528226
+    },
+    {
+      "seed": 1513658697,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004364950522689643,
+      "group_paid": 0.003954605410172007,
+      "group_cut_main": 0.004407544890536529
+    },
+    {
+      "seed": 1479245023,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003495886593967447,
+      "group_paid": 0.003609168968814039,
+      "group_cut_main": 0.003514281452533259
+    },
+    {
+      "seed": 1838069576,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003283909804707238,
+      "group_paid": 0.003645008319569377,
+      "group_cut_main": 0.0032997616489409513
+    },
+    {
+      "seed": 1227502199,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005100423414697348,
+      "group_paid": 0.00514333397399366,
+      "group_cut_main": 0.005134690687317251
+    },
+    {
+      "seed": 1338892691,
+      "width": 6,
+      "mag_full": 1404,
+      "mag_main": 1404,
+      "group_graph": 0.004328467599150794,
+      "group_paid": 0.004328467599150794,
+      "group_cut_main": 0.004328467599150794
+    },
+    {
+      "seed": 413755023,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0034038423831958048,
+      "group_paid": 0.003324343304123796,
+      "group_cut_main": 0.00343231247093892
+    },
+    {
+      "seed": 1354576905,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002391803626117132,
+      "group_paid": 0.0024018322641761037,
+      "group_cut_main": 0.0024016881058869415
+    },
+    {
+      "seed": 174923420,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003468037830112793,
+      "group_paid": 0.0036441074534164022,
+      "group_cut_main": 0.0034933237040081404
+    },
+    {
+      "seed": 246116834,
+      "width": 6,
+      "mag_full": 1170,
+      "mag_main": 1170,
+      "group_graph": 0.003802190297877514,
+      "group_paid": 0.003802190297877514,
+      "group_cut_main": 0.003802190297877514
+    },
+    {
+      "seed": 13625069,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005354401608110541,
+      "group_paid": 0.005379708794035482,
+      "group_cut_main": 0.005378604466555573
+    },
+    {
+      "seed": 1306764344,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0013995852452094758,
+      "group_paid": 0.0015132618466641545,
+      "group_cut_main": 0.0014077350836662027
+    },
+    {
+      "seed": 1711564004,
+      "width": 6,
+      "mag_full": 1302,
+      "mag_main": 1302,
+      "group_graph": 0.0038931355636317617,
+      "group_paid": 0.0038931355636317617,
+      "group_cut_main": 0.0038931355636317617
+    },
+    {
+      "seed": 939768872,
+      "width": 6,
+      "mag_full": 1302,
+      "mag_main": 1302,
+      "group_graph": 0.004620163757796369,
+      "group_paid": 0.004620163757796369,
+      "group_cut_main": 0.004620163757796369
+    },
+    {
+      "seed": 457640388,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005150435658534111,
+      "group_paid": 0.005192796050975445,
+      "group_cut_main": 0.005181548668234142
+    },
+    {
+      "seed": 1590178934,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0022101397654260032,
+      "group_paid": 0.0013650596704384446,
+      "group_cut_main": 0.0022358994538028815
+    },
+    {
+      "seed": 403045227,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004889037038816888,
+      "group_paid": 0.00492547759031741,
+      "group_cut_main": 0.004920853803706713
+    },
+    {
+      "seed": 1769362186,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002626668385538599,
+      "group_paid": 0.0027380293701013596,
+      "group_cut_main": 0.0026406629857171297
+    },
+    {
+      "seed": 1764126021,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004332149849967993,
+      "group_paid": 0.004457197691042654,
+      "group_cut_main": 0.004346369028523975
+    },
+    {
+      "seed": 865840179,
+      "width": 6,
+      "mag_full": 1308,
+      "mag_main": 1308,
+      "group_graph": 0.0036190853178151437,
+      "group_paid": 0.0036190853178151437,
+      "group_cut_main": 0.0036190853178151437
+    },
+    {
+      "seed": 438816065,
+      "width": 6,
+      "mag_full": 1266,
+      "mag_main": 1236,
+      "group_graph": 0.0035811618163533324,
+      "group_paid": 0.003926018689447183,
+      "group_cut_main": 0.003612902626743876
+    },
+    {
+      "seed": 416677261,
+      "width": 6,
+      "mag_full": 1368,
+      "mag_main": 1368,
+      "group_graph": 0.006785664879232721,
+      "group_paid": 0.006785664879232721,
+      "group_cut_main": 0.006785664879232721
+    },
+    {
+      "seed": 483768169,
+      "width": 6,
+      "mag_full": 1143,
+      "mag_main": 1119,
+      "group_graph": 0.005161485920605476,
+      "group_paid": 0.005368113623607725,
+      "group_cut_main": 0.005208103660270412
+    },
+    {
+      "seed": 1689311259,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0026254648009638457,
+      "group_paid": 0.0024825241711302704,
+      "group_cut_main": 0.0026456515060663956
+    },
+    {
+      "seed": 948222842,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.001658851911327396,
+      "group_paid": 0.0014889738163136818,
+      "group_cut_main": 0.0016697351179849067
+    },
+    {
+      "seed": 1111795249,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00421808323962369,
+      "group_paid": 0.004255096287968312,
+      "group_cut_main": 0.004246766494396471
+    },
+    {
+      "seed": 843930747,
+      "width": 6,
+      "mag_full": 1230,
+      "mag_main": 1200,
+      "group_graph": 0.003876269371783512,
+      "group_paid": 0.00401786530626792,
+      "group_cut_main": 0.0039041684764268697
+    },
+    {
+      "seed": 1210225423,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002208865776254748,
+      "group_paid": 0.0022499634386307504,
+      "group_cut_main": 0.0022199026946368976
+    },
+    {
+      "seed": 1868473166,
+      "width": 6,
+      "mag_full": 1200,
+      "mag_main": 1200,
+      "group_graph": 0.003169850158713994,
+      "group_paid": 0.003169850158713994,
+      "group_cut_main": 0.003169850158713994
+    },
+    {
+      "seed": 644008476,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0031663047290257824,
+      "group_paid": 0.0033453933043149473,
+      "group_cut_main": 0.0031853068952124885
+    },
+    {
+      "seed": 690145477,
+      "width": 6,
+      "mag_full": 1356,
+      "mag_main": 1356,
+      "group_graph": 0.0019076766654636864,
+      "group_paid": 0.0019076766654636864,
+      "group_cut_main": 0.0019076766654636864
+    },
+    {
+      "seed": 1223446816,
+      "width": 6,
+      "mag_full": 1356,
+      "mag_main": 1356,
+      "group_graph": 0.00505012173181138,
+      "group_paid": 0.00505012173181138,
+      "group_cut_main": 0.00505012173181138
+    },
+    {
+      "seed": 662025352,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004405680697558438,
+      "group_paid": 0.004435406179267352,
+      "group_cut_main": 0.004433118939015191
+    },
+    {
+      "seed": 1328208549,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.006735043490304578,
+      "group_paid": 0.006754493589390873,
+      "group_cut_main": 0.006754493589176624
+    },
+    {
+      "seed": 94792118,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00344731992005299,
+      "group_paid": 0.0034729200673439494,
+      "group_cut_main": 0.003459909277721099
+    },
+    {
+      "seed": 661162842,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.004640450129803703,
+      "group_paid": 0.004640450129803703,
+      "group_cut_main": 0.004640450129803703
+    },
+    {
+      "seed": 1342056759,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0033068345348181804,
+      "group_paid": 0.003642252641867185,
+      "group_cut_main": 0.0033223197973862796
+    },
+    {
+      "seed": 1971544157,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0034538044407095786,
+      "group_paid": 0.003466997737617384,
+      "group_cut_main": 0.00346434095344553
+    },
+    {
+      "seed": 1946884039,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0039301684817494,
+      "group_paid": 0.004051606959995392,
+      "group_cut_main": 0.003949602547728038
+    },
+    {
+      "seed": 1757311875,
+      "width": 6,
+      "mag_full": 1284,
+      "mag_main": 1284,
+      "group_graph": 0.003163991732001426,
+      "group_paid": 0.003163991732001426,
+      "group_cut_main": 0.003163991732001426
+    },
+    {
+      "seed": 491775847,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0029761035042918213,
+      "group_paid": 0.0029972676019061908,
+      "group_cut_main": 0.0029955008284076466
+    },
+    {
+      "seed": 1529282028,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002194996087117739,
+      "group_paid": 0.002685296403804923,
+      "group_cut_main": 0.0022091555959122123
+    },
+    {
+      "seed": 1661008756,
+      "width": 6,
+      "mag_full": 1247,
+      "mag_main": 1217,
+      "group_graph": 0.0029780461230116744,
+      "group_paid": 0.004957505241359394,
+      "group_cut_main": 0.0029883764927990672
+    },
+    {
+      "seed": 215005579,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0032846307510424077,
+      "group_paid": 0.003663007690814348,
+      "group_cut_main": 0.003300254854779336
+    },
+    {
+      "seed": 961039091,
+      "width": 6,
+      "mag_full": 1188,
+      "mag_main": 1188,
+      "group_graph": 0.0037992888046829696,
+      "group_paid": 0.0037992888046829696,
+      "group_cut_main": 0.0037992888046829696
+    },
+    {
+      "seed": 1050240547,
+      "width": 6,
+      "mag_full": 1248,
+      "mag_main": 1248,
+      "group_graph": 0.004813489201032095,
+      "group_paid": 0.004813489201032095,
+      "group_cut_main": 0.004813489201032095
+    },
+    {
+      "seed": 1748857076,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0059873510085655945,
+      "group_paid": 0.006021350096410027,
+      "group_cut_main": 0.006021277300818378
+    },
+    {
+      "seed": 1736082879,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003012391199141177,
+      "group_paid": 0.003370576524309897,
+      "group_cut_main": 0.003027427302192067
+    },
+    {
+      "seed": 1878681330,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003292087220573567,
+      "group_paid": 0.003569575711330651,
+      "group_cut_main": 0.0033047320444974113
+    },
+    {
+      "seed": 956429355,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003361663709784961,
+      "group_paid": 0.0034021349306110086,
+      "group_cut_main": 0.003384571046761464
+    },
+    {
+      "seed": 104943083,
+      "width": 6,
+      "mag_full": 1074,
+      "mag_main": 1050,
+      "group_graph": 0.005185457481902212,
+      "group_paid": 0.005208176872775038,
+      "group_cut_main": 0.0052038363763339925
+    },
+    {
+      "seed": 131406137,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005322337753086972,
+      "group_paid": 0.005352549933441787,
+      "group_cut_main": 0.0053424316310137455
+    },
+    {
+      "seed": 1559586051,
+      "width": 6,
+      "mag_full": 1260,
+      "mag_main": 1260,
+      "group_graph": 0.0020820122455025123,
+      "group_paid": 0.0020820122455025123,
+      "group_cut_main": 0.0020820122455025123
+    },
+    {
+      "seed": 1615912668,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 684,
+      "group_graph": 0.007608396683848816,
+      "group_paid": 0.007608396683848816,
+      "group_cut_main": 0.007608396683848816
+    },
+    {
+      "seed": 1435911628,
+      "width": 6,
+      "mag_full": 1428,
+      "mag_main": 1398,
+      "group_graph": 0.002971732576088779,
+      "group_paid": 0.004621744827132237,
+      "group_cut_main": 0.002981086706943033
+    },
+    {
+      "seed": 1282033268,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0019285562437001643,
+      "group_paid": 0.00177111505317623,
+      "group_cut_main": 0.001941959156961115
+    },
+    {
+      "seed": 1296633748,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002215970742670233,
+      "group_paid": 0.002345485648330656,
+      "group_cut_main": 0.0022257455785240007
+    },
+    {
+      "seed": 1468042605,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0032299836665562252,
+      "group_paid": 0.0029598246617766454,
+      "group_cut_main": 0.003257877446124167
+    },
+    {
+      "seed": 1624234845,
+      "width": 6,
+      "mag_full": 1416,
+      "mag_main": 1416,
+      "group_graph": 0.0024766165180431696,
+      "group_paid": 0.0024766165180431696,
+      "group_cut_main": 0.0024766165180431696
+    },
+    {
+      "seed": 556014493,
+      "width": 6,
+      "mag_full": 1328,
+      "mag_main": 1328,
+      "group_graph": 0.005103225355188149,
+      "group_paid": 0.005103225355188149,
+      "group_cut_main": 0.005103225355188149
+    },
+    {
+      "seed": 1317217851,
+      "width": 6,
+      "mag_full": 1404,
+      "mag_main": 1404,
+      "group_graph": 0.006015306547745381,
+      "group_paid": 0.006015306547745381,
+      "group_cut_main": 0.006015306547745381
+    },
+    {
+      "seed": 1926267339,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002355299353400129,
+      "group_paid": 0.001980075214610885,
+      "group_cut_main": 0.0023740562583547393
+    },
+    {
+      "seed": 571759650,
+      "width": 6,
+      "mag_full": 1392,
+      "mag_main": 1392,
+      "group_graph": 0.0030459266160901104,
+      "group_paid": 0.0030459266160901104,
+      "group_cut_main": 0.0030459266160901104
+    },
+    {
+      "seed": 1451362490,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0033499309926539934,
+      "group_paid": 0.0035352305466414173,
+      "group_cut_main": 0.003374994633555596
+    },
+    {
+      "seed": 297743437,
+      "width": 6,
+      "mag_full": 1146,
+      "mag_main": 1122,
+      "group_graph": 0.003799212155923782,
+      "group_paid": 0.004532253907908391,
+      "group_cut_main": 0.003830066091306353
+    },
+    {
+      "seed": 1823787597,
+      "width": 6,
+      "mag_full": 1332,
+      "mag_main": 1332,
+      "group_graph": 0.004550027911739863,
+      "group_paid": 0.004550027911739863,
+      "group_cut_main": 0.004550027911739863
+    },
+    {
+      "seed": 1014036954,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0022795937134013943,
+      "group_paid": 0.0020177461742342992,
+      "group_cut_main": 0.0022988823908099386
+    },
+    {
+      "seed": 1836829614,
+      "width": 6,
+      "mag_full": 1376,
+      "mag_main": 1376,
+      "group_graph": 0.0040577021807618255,
+      "group_paid": 0.0040577021807618255,
+      "group_cut_main": 0.0040577021807618255
+    },
+    {
+      "seed": 2068988606,
+      "width": 6,
+      "mag_full": 1428,
+      "mag_main": 1428,
+      "group_graph": 0.005276804560869389,
+      "group_paid": 0.005276804560869389,
+      "group_cut_main": 0.005276804560869389
+    },
+    {
+      "seed": 1781080171,
+      "width": 6,
+      "mag_full": 1230,
+      "mag_main": 1230,
+      "group_graph": 0.002895653930580943,
+      "group_paid": 0.002895653930580943,
+      "group_cut_main": 0.002895653930580943
+    },
+    {
+      "seed": 1201964499,
+      "width": 6,
+      "mag_full": 1272,
+      "mag_main": 1242,
+      "group_graph": 0.003247302827547546,
+      "group_paid": 0.004374633133648465,
+      "group_cut_main": 0.0032595544085816156
+    },
+    {
+      "seed": 371793683,
+      "width": 6,
+      "mag_full": 1326,
+      "mag_main": 1326,
+      "group_graph": 0.003702261600002943,
+      "group_paid": 0.003702261600002943,
+      "group_cut_main": 0.003702261600002943
+    },
+    {
+      "seed": 735181882,
+      "width": 6,
+      "mag_full": 1356,
+      "mag_main": 1356,
+      "group_graph": 0.004214435833232421,
+      "group_paid": 0.004214435833232421,
+      "group_cut_main": 0.004214435833232421
+    },
+    {
+      "seed": 632171604,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 684,
+      "group_graph": 0.007602913178241491,
+      "group_paid": 0.007602913178241491,
+      "group_cut_main": 0.007602913178241491
+    },
+    {
+      "seed": 2077120774,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0038880430784585217,
+      "group_paid": 0.0039577221846020996,
+      "group_cut_main": 0.003912305943047971
+    },
+    {
+      "seed": 12258115,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0030551572642183757,
+      "group_paid": 0.0030369780220646436,
+      "group_cut_main": 0.003077695870398734
+    },
+    {
+      "seed": 1000663759,
+      "width": 6,
+      "mag_full": 1266,
+      "mag_main": 1236,
+      "group_graph": 0.0020982538818028825,
+      "group_paid": 0.0019813971626804513,
+      "group_cut_main": 0.002117868169167965
+    },
+    {
+      "seed": 578340783,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0038759645512775197,
+      "group_paid": 0.004034729867066338,
+      "group_cut_main": 0.0038962420705284584
+    },
+    {
+      "seed": 572280629,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005829033717774931,
+      "group_paid": 0.005861588177924545,
+      "group_cut_main": 0.005861078959838534
+    },
+    {
+      "seed": 780693023,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0029055732758327736,
+      "group_paid": 0.0030969860696734627,
+      "group_cut_main": 0.002919957430185671
+    },
+    {
+      "seed": 1941623845,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003605540981618211,
+      "group_paid": 0.003707312053503905,
+      "group_cut_main": 0.003626997468642332
+    },
+    {
+      "seed": 1526639962,
+      "width": 6,
+      "mag_full": 1242,
+      "mag_main": 1212,
+      "group_graph": 0.004080821845169492,
+      "group_paid": 0.004565995558839159,
+      "group_cut_main": 0.00411813263160549
+    },
+    {
+      "seed": 833084847,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.008871486563902053,
+      "group_paid": 0.008871486563902053,
+      "group_cut_main": 0.008871486563902053
+    },
+    {
+      "seed": 1979104122,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003769826742258938,
+      "group_paid": 0.0039292089582382795,
+      "group_cut_main": 0.0037859864210952245
+    },
+    {
+      "seed": 757587860,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.006354415491408515,
+      "group_paid": 0.006391803014442765,
+      "group_cut_main": 0.00639177397532865
+    },
+    {
+      "seed": 70816485,
+      "width": 6,
+      "mag_full": 1344,
+      "mag_main": 1344,
+      "group_graph": 0.006032195293977708,
+      "group_paid": 0.006032195293977708,
+      "group_cut_main": 0.006032195293977708
+    },
+    {
+      "seed": 613195976,
+      "width": 6,
+      "mag_full": 1284,
+      "mag_main": 1284,
+      "group_graph": 0.0025460276059920957,
+      "group_paid": 0.0025460276059920957,
+      "group_cut_main": 0.0025460276059920957
+    },
+    {
+      "seed": 942300211,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0015295778178839692,
+      "group_paid": 0.0013247649419185546,
+      "group_cut_main": 0.0015418853376641935
+    },
+    {
+      "seed": 554087422,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002843826634339482,
+      "group_paid": 0.00285169775225099,
+      "group_cut_main": 0.002851653869452624
+    },
+    {
+      "seed": 1395187209,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 684,
+      "group_graph": 0.006294120079920386,
+      "group_paid": 0.006294120079920386,
+      "group_cut_main": 0.006294120079920386
+    },
+    {
+      "seed": 1214205646,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00359931164478064,
+      "group_paid": 0.003558548041014922,
+      "group_cut_main": 0.00362667406838428
+    },
+    {
+      "seed": 38453246,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0025986104860205835,
+      "group_paid": 0.002916644134137809,
+      "group_cut_main": 0.002618214566828557
+    },
+    {
+      "seed": 1839338220,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.006123735284864016,
+      "group_paid": 0.006123735284864016,
+      "group_cut_main": 0.006123735284864016
+    },
+    {
+      "seed": 1421737304,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00412820240145115,
+      "group_paid": 0.0041988629236611764,
+      "group_cut_main": 0.004158036920555047
+    },
+    {
+      "seed": 1730666224,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004738739158648431,
+      "group_paid": 0.004761951803929573,
+      "group_cut_main": 0.004761926169176205
+    },
+    {
+      "seed": 1397399449,
+      "width": 6,
+      "mag_full": 1416,
+      "mag_main": 1416,
+      "group_graph": 0.0046372150343576635,
+      "group_paid": 0.0046372150343576635,
+      "group_cut_main": 0.0046372150343576635
+    },
+    {
+      "seed": 1823613672,
+      "width": 6,
+      "mag_full": 1368,
+      "mag_main": 1368,
+      "group_graph": 0.004470181411258836,
+      "group_paid": 0.004470181411258836,
+      "group_cut_main": 0.004470181411258836
+    },
+    {
+      "seed": 1884174018,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002062545436350997,
+      "group_paid": 0.002173531491443833,
+      "group_cut_main": 0.0020724347101147293
+    },
+    {
+      "seed": 1713035566,
+      "width": 6,
+      "mag_full": 1356,
+      "mag_main": 1356,
+      "group_graph": 0.0039061726627960497,
+      "group_paid": 0.0039061726627960497,
+      "group_cut_main": 0.0039061726627960497
+    },
+    {
+      "seed": 714813512,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002829212485164086,
+      "group_paid": 0.0028376364993337954,
+      "group_cut_main": 0.002837624861572058
+    },
+    {
+      "seed": 2027848482,
+      "width": 6,
+      "mag_full": 1416,
+      "mag_main": 1386,
+      "group_graph": 0.0060049558714079096,
+      "group_paid": 0.006043207970461525,
+      "group_cut_main": 0.006039119725153463
+    },
+    {
+      "seed": 92480894,
+      "width": 6,
+      "mag_full": 1344,
+      "mag_main": 1344,
+      "group_graph": 0.0032442494152276906,
+      "group_paid": 0.0032442494152276906,
+      "group_cut_main": 0.0032442494152276906
+    },
+    {
+      "seed": 1527209563,
+      "width": 6,
+      "mag_full": 1368,
+      "mag_main": 1368,
+      "group_graph": 0.0024139777878985718,
+      "group_paid": 0.0024139777878985718,
+      "group_cut_main": 0.0024139777878985718
+    },
+    {
+      "seed": 1434366675,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0019477532998176733,
+      "group_paid": 0.0018567948433945607,
+      "group_cut_main": 0.001966386095548702
+    },
+    {
+      "seed": 1706932340,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00301875494307736,
+      "group_paid": 0.003001065629878888,
+      "group_cut_main": 0.003042719510005785
+    },
+    {
+      "seed": 569768617,
+      "width": 6,
+      "mag_full": 1134,
+      "mag_main": 1134,
+      "group_graph": 0.003003127636833464,
+      "group_paid": 0.003003127636833464,
+      "group_cut_main": 0.003003127636833464
+    },
+    {
+      "seed": 1879899466,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0021765594371924973,
+      "group_paid": 0.0019576428209954126,
+      "group_cut_main": 0.002191284691143984
+    },
+    {
+      "seed": 1077419987,
+      "width": 6,
+      "mag_full": 1236,
+      "mag_main": 1206,
+      "group_graph": 0.003840306376801474,
+      "group_paid": 0.004134156264513026,
+      "group_cut_main": 0.003869739522554742
+    },
+    {
+      "seed": 977485630,
+      "width": 6,
+      "mag_full": 1224,
+      "mag_main": 1224,
+      "group_graph": 0.0036075153065261633,
+      "group_paid": 0.0036075153065261633,
+      "group_cut_main": 0.0036075153065261633
+    },
+    {
+      "seed": 735548705,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0030276347857021994,
+      "group_paid": 0.0032394340717660664,
+      "group_cut_main": 0.0030444736237656483
+    },
+    {
+      "seed": 1605976452,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00202669338669141,
+      "group_paid": 0.0019142492310153763,
+      "group_cut_main": 0.002042821348732913
+    },
+    {
+      "seed": 1011848489,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0025945828276271485,
+      "group_paid": 0.0026351892224138833,
+      "group_cut_main": 0.002612887512566845
+    },
+    {
+      "seed": 421932850,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002313201628112723,
+      "group_paid": 0.0022756888317765236,
+      "group_cut_main": 0.002329832644829658
+    },
+    {
+      "seed": 984772044,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0051777638930367,
+      "group_paid": 0.005215205473384696,
+      "group_cut_main": 0.00521220030933525
+    },
+    {
+      "seed": 1701706646,
+      "width": 6,
+      "mag_full": 1260,
+      "mag_main": 1260,
+      "group_graph": 0.006478043339806476,
+      "group_paid": 0.006478043339806476,
+      "group_cut_main": 0.006478043339806476
+    },
+    {
+      "seed": 1335091649,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003168970370707985,
+      "group_paid": 0.0031915738967591986,
+      "group_cut_main": 0.0031888573104399097
+    },
+    {
+      "seed": 1320420769,
+      "width": 6,
+      "mag_full": 1225,
+      "mag_main": 1225,
+      "group_graph": 0.00415752403465305,
+      "group_paid": 0.00415752403465305,
+      "group_cut_main": 0.00415752403465305
+    },
+    {
+      "seed": 1646222996,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0021309499377204885,
+      "group_paid": 0.0017868356022282955,
+      "group_cut_main": 0.0021458040052325846
+    },
+    {
+      "seed": 893792307,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005788168876646301,
+      "group_paid": 0.005818225121929976,
+      "group_cut_main": 0.005818160021984975
+    },
+    {
+      "seed": 1076133546,
+      "width": 6,
+      "mag_full": 1278,
+      "mag_main": 1248,
+      "group_graph": 0.006417156089799599,
+      "group_paid": 0.0068844452487046,
+      "group_cut_main": 0.006466103177305101
+    },
+    {
+      "seed": 16016405,
+      "width": 6,
+      "mag_full": 1458,
+      "mag_main": 1458,
+      "group_graph": 0.00464318339931379,
+      "group_paid": 0.00464318339931379,
+      "group_cut_main": 0.00464318339931379
+    },
+    {
+      "seed": 251391787,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.001986622013035491,
+      "group_paid": 0.0014992714782572844,
+      "group_cut_main": 0.002008817904065285
+    },
+    {
+      "seed": 338908027,
+      "width": 6,
+      "mag_full": 1260,
+      "mag_main": 1260,
+      "group_graph": 0.0028437142817739503,
+      "group_paid": 0.0028437142817739503,
+      "group_cut_main": 0.0028437142817739503
+    },
+    {
+      "seed": 164615369,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0014399280550516755,
+      "group_paid": 0.0015328460270836878,
+      "group_cut_main": 0.0014506446475658617
+    },
+    {
+      "seed": 804881488,
+      "width": 6,
+      "mag_full": 1302,
+      "mag_main": 1272,
+      "group_graph": 0.002904429505091293,
+      "group_paid": 0.0036733673071597025,
+      "group_cut_main": 0.002929202109064248
+    },
+    {
+      "seed": 1303366827,
+      "width": 6,
+      "mag_full": 1428,
+      "mag_main": 1428,
+      "group_graph": 0.005092569832300274,
+      "group_paid": 0.005092569832300274,
+      "group_cut_main": 0.005092569832300274
+    },
+    {
+      "seed": 1729305093,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0025087885812912353,
+      "group_paid": 0.002890956632759673,
+      "group_cut_main": 0.0025248434300973893
+    },
+    {
+      "seed": 365775614,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0011098339156640773,
+      "group_paid": 0.0011091863218491815,
+      "group_cut_main": 0.001117108069921611
+    },
+    {
+      "seed": 1440018316,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.0046641196306243735,
+      "group_paid": 0.0046641196306243735,
+      "group_cut_main": 0.0046641196306243735
+    },
+    {
+      "seed": 505958876,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0023458111102012337,
+      "group_paid": 0.0014394585949871188,
+      "group_cut_main": 0.0023743315128566195
+    },
+    {
+      "seed": 1871761300,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004468441796504095,
+      "group_paid": 0.004529149499461224,
+      "group_cut_main": 0.004491852696280454
+    },
+    {
+      "seed": 1409681788,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002778589187157183,
+      "group_paid": 0.0021855252902490004,
+      "group_cut_main": 0.0028060249936264683
+    },
+    {
+      "seed": 1246389907,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 666,
+      "group_graph": 0.005533130903110531,
+      "group_paid": 0.0056183979376311175,
+      "group_cut_main": 0.005580221901709599
+    },
+    {
+      "seed": 1375130925,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003950564848486557,
+      "group_paid": 0.003858281834768838,
+      "group_cut_main": 0.003980186511110477
+    },
+    {
+      "seed": 1225179582,
+      "width": 6,
+      "mag_full": 1344,
+      "mag_main": 1344,
+      "group_graph": 0.005471083622979443,
+      "group_paid": 0.005471083622979443,
+      "group_cut_main": 0.005471083622979443
+    },
+    {
+      "seed": 1640068787,
+      "width": 6,
+      "mag_full": 1254,
+      "mag_main": 1254,
+      "group_graph": 0.002378282901944909,
+      "group_paid": 0.002378282901944909,
+      "group_cut_main": 0.002378282901944909
+    },
+    {
+      "seed": 1149107372,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002781421729022536,
+      "group_paid": 0.002975247336132781,
+      "group_cut_main": 0.002800906301792089
+    },
+    {
+      "seed": 1846091285,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0023957984858460116,
+      "group_paid": 0.002458964675428778,
+      "group_cut_main": 0.00240553043848026
+    },
+    {
+      "seed": 554088620,
+      "width": 6,
+      "mag_full": 1266,
+      "mag_main": 1236,
+      "group_graph": 0.0028447338068141427,
+      "group_paid": 0.003545312924060829,
+      "group_cut_main": 0.002866200670016268
+    },
+    {
+      "seed": 1543667498,
+      "width": 6,
+      "mag_full": 1380,
+      "mag_main": 1380,
+      "group_graph": 0.004425501822753629,
+      "group_paid": 0.004425501822753629,
+      "group_cut_main": 0.004425501822753629
+    },
+    {
+      "seed": 667669727,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0015125053060519454,
+      "group_paid": 0.0016647134662430255,
+      "group_cut_main": 0.0015223344112976283
+    },
+    {
+      "seed": 62073618,
+      "width": 6,
+      "mag_full": 1332,
+      "mag_main": 1302,
+      "group_graph": 0.0040601898592675665,
+      "group_paid": 0.0043168341354548265,
+      "group_cut_main": 0.004097198741937781
+    },
+    {
+      "seed": 308765976,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.005246314218868702,
+      "group_paid": 0.005246314218868702,
+      "group_cut_main": 0.005246314218868702
+    },
+    {
+      "seed": 1934126293,
+      "width": 6,
+      "mag_full": 756,
+      "mag_main": 756,
+      "group_graph": 0.0071606025321227585,
+      "group_paid": 0.0071606025321227585,
+      "group_cut_main": 0.0071606025321227585
+    },
+    {
+      "seed": 1879251401,
+      "width": 6,
+      "mag_full": 1278,
+      "mag_main": 1278,
+      "group_graph": 0.0038285840565511885,
+      "group_paid": 0.0038285840565511885,
+      "group_cut_main": 0.0038285840565511885
+    },
+    {
+      "seed": 235768555,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.006340927470218565,
+      "group_paid": 0.006340927470218565,
+      "group_cut_main": 0.006340927470218565
+    },
+    {
+      "seed": 1227297791,
+      "width": 6,
+      "mag_full": 1224,
+      "mag_main": 1224,
+      "group_graph": 0.007440298409050878,
+      "group_paid": 0.007440298409050878,
+      "group_cut_main": 0.007440298409050878
+    },
+    {
+      "seed": 505737375,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0024690153427594174,
+      "group_paid": 0.0028471390924433436,
+      "group_cut_main": 0.0024858307999239704
+    },
+    {
+      "seed": 655423085,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0012136838964719556,
+      "group_paid": 0.0009385620671551648,
+      "group_cut_main": 0.0012240173726130626
+    },
+    {
+      "seed": 1373998799,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005778208953713826,
+      "group_paid": 0.00579963186164547,
+      "group_cut_main": 0.005799574535068873
+    },
+    {
+      "seed": 1197718942,
+      "width": 6,
+      "mag_full": 1128,
+      "mag_main": 1104,
+      "group_graph": 0.004873542753478746,
+      "group_paid": 0.006237726917258421,
+      "group_cut_main": 0.004898594133328324
+    },
+    {
+      "seed": 1394855364,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004734034808621866,
+      "group_paid": 0.004799282856390037,
+      "group_cut_main": 0.004765522632588081
+    },
+    {
+      "seed": 1060811433,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00395180271098725,
+      "group_paid": 0.003999174548392112,
+      "group_cut_main": 0.0039781443048606865
+    },
+    {
+      "seed": 20825014,
+      "width": 6,
+      "mag_full": 1206,
+      "mag_main": 1182,
+      "group_graph": 0.0046167065842627805,
+      "group_paid": 0.004355163185699394,
+      "group_cut_main": 0.004658059739822212
+    },
+    {
+      "seed": 2018544288,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0019403819366210903,
+      "group_paid": 0.0017975262036178212,
+      "group_cut_main": 0.0019540880415658385
+    },
+    {
+      "seed": 217687124,
+      "width": 6,
+      "mag_full": 1344,
+      "mag_main": 1344,
+      "group_graph": 0.002641981439087831,
+      "group_paid": 0.002641981439087831,
+      "group_cut_main": 0.002641981439087831
+    },
+    {
+      "seed": 1354516727,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.001907434788371491,
+      "group_paid": 0.0020549253196331494,
+      "group_cut_main": 0.001918586585475313
+    },
+    {
+      "seed": 500600764,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.001741044579428276,
+      "group_paid": 0.0012738828619504386,
+      "group_cut_main": 0.001759491687566174
+    },
+    {
+      "seed": 692626198,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0031043307667205336,
+      "group_paid": 0.0028412178294072513,
+      "group_cut_main": 0.003131155136321211
+    },
+    {
+      "seed": 1466622957,
+      "width": 6,
+      "mag_full": 1374,
+      "mag_main": 1374,
+      "group_graph": 0.0037122533306002854,
+      "group_paid": 0.0037122533306002854,
+      "group_cut_main": 0.0037122533306002854
+    },
+    {
+      "seed": 567746885,
+      "width": 6,
+      "mag_full": 756,
+      "mag_main": 756,
+      "group_graph": 0.006871841130682267,
+      "group_paid": 0.006871841130682267,
+      "group_cut_main": 0.006871841130682267
+    },
+    {
+      "seed": 1693521598,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002701351670257607,
+      "group_paid": 0.002782560927202884,
+      "group_cut_main": 0.002720257102409113
+    },
+    {
+      "seed": 1528123202,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003075255598075758,
+      "group_paid": 0.0033582656280367134,
+      "group_cut_main": 0.003092688053584083
+    },
+    {
+      "seed": 1130567163,
+      "width": 6,
+      "mag_full": 1398,
+      "mag_main": 1368,
+      "group_graph": 0.0030204367317281477,
+      "group_paid": 0.004094150132165402,
+      "group_cut_main": 0.003039689605940439
+    },
+    {
+      "seed": 626643320,
+      "width": 6,
+      "mag_full": 774,
+      "mag_main": 774,
+      "group_graph": 0.006325666975560188,
+      "group_paid": 0.006325666975560188,
+      "group_cut_main": 0.006325666975560188
+    },
+    {
+      "seed": 1752815507,
+      "width": 6,
+      "mag_full": 1254,
+      "mag_main": 1254,
+      "group_graph": 0.0042449667190683875,
+      "group_paid": 0.0042449667190683875,
+      "group_cut_main": 0.0042449667190683875
+    },
+    {
+      "seed": 2089165301,
+      "width": 6,
+      "mag_full": 1296,
+      "mag_main": 1296,
+      "group_graph": 0.003893617575966999,
+      "group_paid": 0.003893617575966999,
+      "group_cut_main": 0.003893617575966999
+    },
+    {
+      "seed": 290339766,
+      "width": 6,
+      "mag_full": 1326,
+      "mag_main": 1326,
+      "group_graph": 0.004796718142415575,
+      "group_paid": 0.004796718142415575,
+      "group_cut_main": 0.004796718142415575
+    },
+    {
+      "seed": 1850546583,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004175957334734915,
+      "group_paid": 0.004333485261203132,
+      "group_cut_main": 0.004194745354661175
+    },
+    {
+      "seed": 1245600255,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0019513455462409357,
+      "group_paid": 0.0016981604188138987,
+      "group_cut_main": 0.0019684151274564775
+    },
+    {
+      "seed": 1212675757,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003488177611020004,
+      "group_paid": 0.0036548097912005965,
+      "group_cut_main": 0.0035046568225965994
+    },
+    {
+      "seed": 942642599,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0032609022924991577,
+      "group_paid": 0.0033619921515943034,
+      "group_cut_main": 0.00327961919508394
+    },
+    {
+      "seed": 1807746744,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.004130985427087958,
+      "group_paid": 0.00420537567398651,
+      "group_cut_main": 0.004160522843441239
+    },
+    {
+      "seed": 103541261,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.005691125590921784,
+      "group_paid": 0.005709063528857381,
+      "group_cut_main": 0.005709054014509117
+    },
+    {
+      "seed": 531267098,
+      "width": 6,
+      "mag_full": 1404,
+      "mag_main": 1404,
+      "group_graph": 0.003940595999298515,
+      "group_paid": 0.003940595999298515,
+      "group_cut_main": 0.003940595999298515
+    },
+    {
+      "seed": 26770678,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003599059486943655,
+      "group_paid": 0.00385323544188933,
+      "group_cut_main": 0.0036137305481241345
+    },
+    {
+      "seed": 1941441818,
+      "width": 6,
+      "mag_full": 1242,
+      "mag_main": 1242,
+      "group_graph": 0.004212135670407064,
+      "group_paid": 0.004212135670407064,
+      "group_cut_main": 0.004212135670407064
+    },
+    {
+      "seed": 6415940,
+      "width": 6,
+      "mag_full": 1308,
+      "mag_main": 1278,
+      "group_graph": 0.002632639197980744,
+      "group_paid": 0.003485708892183023,
+      "group_cut_main": 0.0026516465997296367
+    },
+    {
+      "seed": 1633788900,
+      "width": 6,
+      "mag_full": 1386,
+      "mag_main": 1356,
+      "group_graph": 0.0026591719299956474,
+      "group_paid": 0.003054208946386951,
+      "group_cut_main": 0.002673572860314105
+    },
+    {
+      "seed": 1620721876,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003000695307964328,
+      "group_paid": 0.002870794560318036,
+      "group_cut_main": 0.0030216914070180525
+    },
+    {
+      "seed": 232914420,
+      "width": 6,
+      "mag_full": 1320,
+      "mag_main": 1320,
+      "group_graph": 0.006384335770898708,
+      "group_paid": 0.006384335770898708,
+      "group_cut_main": 0.006384335770898708
+    },
+    {
+      "seed": 226483163,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0023916965590108884,
+      "group_paid": 0.002249317360823434,
+      "group_cut_main": 0.0024079491316899714
+    },
+    {
+      "seed": 349538264,
+      "width": 6,
+      "mag_full": 1458,
+      "mag_main": 1428,
+      "group_graph": 0.0034241990437001465,
+      "group_paid": 0.0037594682387433256,
+      "group_cut_main": 0.003447484945700434
+    },
+    {
+      "seed": 507241161,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.003180827427676115,
+      "group_paid": 0.0030534784339219163,
+      "group_cut_main": 0.0032074364497192125
+    },
+    {
+      "seed": 1850634878,
+      "width": 6,
+      "mag_full": 684,
+      "mag_main": 666,
+      "group_graph": 0.009096744172124305,
+      "group_paid": 0.009180596875512712,
+      "group_cut_main": 0.009180596875511695
+    },
+    {
+      "seed": 1597811763,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0033299450542102387,
+      "group_paid": 0.003436213331968906,
+      "group_cut_main": 0.0033484712342853355
+    },
+    {
+      "seed": 198739782,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0022902494290836677,
+      "group_paid": 0.0024312047981233605,
+      "group_cut_main": 0.0023024942330200074
+    },
+    {
+      "seed": 1352714963,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.004775150937571863,
+      "group_paid": 0.004775150937571863,
+      "group_cut_main": 0.004775150937571863
+    },
+    {
+      "seed": 1029126731,
+      "width": 6,
+      "mag_full": 1368,
+      "mag_main": 1368,
+      "group_graph": 0.005097845928496296,
+      "group_paid": 0.005097845928496296,
+      "group_cut_main": 0.005097845928496296
+    },
+    {
+      "seed": 1147409187,
+      "width": 6,
+      "mag_full": 1092,
+      "mag_main": 1068,
+      "group_graph": 0.002870050146929299,
+      "group_paid": 0.0023774753223792027,
+      "group_cut_main": 0.0028982763947237324
+    },
+    {
+      "seed": 1950072475,
+      "width": 6,
+      "mag_full": 1332,
+      "mag_main": 1332,
+      "group_graph": 0.004890963139053601,
+      "group_paid": 0.004890963139053601,
+      "group_cut_main": 0.004890963139053601
+    },
+    {
+      "seed": 1267258817,
+      "width": 6,
+      "mag_full": 1248,
+      "mag_main": 1248,
+      "group_graph": 0.0030110397349457827,
+      "group_paid": 0.0030110397349457827,
+      "group_cut_main": 0.0030110397349457827
+    },
+    {
+      "seed": 2113429670,
+      "width": 6,
+      "mag_full": 1206,
+      "mag_main": 1206,
+      "group_graph": 0.004185421701936783,
+      "group_paid": 0.004185421701936783,
+      "group_cut_main": 0.004185421701936783
+    },
+    {
+      "seed": 1991189433,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00710357393945755,
+      "group_paid": 0.007133428408270321,
+      "group_cut_main": 0.007133428397199842
+    },
+    {
+      "seed": 378717995,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0014056045087581465,
+      "group_paid": 0.00143545575737055,
+      "group_cut_main": 0.0014154959577934645
+    },
+    {
+      "seed": 1943242039,
+      "width": 6,
+      "mag_full": 1348,
+      "mag_main": 1348,
+      "group_graph": 0.0028125199176210185,
+      "group_paid": 0.0028125199176210185,
+      "group_cut_main": 0.0028125199176210185
+    },
+    {
+      "seed": 347164570,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0048295407036929965,
+      "group_paid": 0.0048585522985463555,
+      "group_cut_main": 0.00485130360878031
+    },
+    {
+      "seed": 1948723443,
+      "width": 6,
+      "mag_full": 768,
+      "mag_main": 768,
+      "group_graph": 0.003913940798990122,
+      "group_paid": 0.003913940798990122,
+      "group_cut_main": 0.003913940798990122
+    },
+    {
+      "seed": 1078040160,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002236264587298058,
+      "group_paid": 0.0022458583340200008,
+      "group_cut_main": 0.0022502923486978736
+    },
+    {
+      "seed": 65463115,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.002670586029831237,
+      "group_paid": 0.0022873892066533306,
+      "group_cut_main": 0.002696459898373658
+    },
+    {
+      "seed": 633783147,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0032184801274276246,
+      "group_paid": 0.003573166942462836,
+      "group_cut_main": 0.0032337238259856093
+    },
+    {
+      "seed": 699407567,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0054009317402189914,
+      "group_paid": 0.005438069091501252,
+      "group_cut_main": 0.005434291342359019
+    },
+    {
+      "seed": 1662377497,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.00397881066137428,
+      "group_paid": 0.003869877098523282,
+      "group_cut_main": 0.004013186206586162
+    },
+    {
+      "seed": 297197350,
+      "width": 6,
+      "mag_full": 1242,
+      "mag_main": 1242,
+      "group_graph": 0.002740819240613087,
+      "group_paid": 0.002740819240613087,
+      "group_cut_main": 0.002740819240613087
+    },
+    {
+      "seed": 203552809,
+      "width": 6,
+      "mag_full": 1500,
+      "mag_main": 1470,
+      "group_graph": 0.0036718002402288765,
+      "group_paid": 0.0038882659823110356,
+      "group_cut_main": 0.003692298970668313
+    },
+    {
+      "seed": 2026184500,
+      "width": 8,
+      "group_graph": 0.004447278300155323,
+      "group_paid": 0.004447278300155323
+    },
+    {
+      "seed": 1442067974,
+      "width": 8,
+      "mag_full": 1736,
+      "mag_main": 1736,
+      "group_graph": 0.0031728857719159494,
+      "group_paid": 0.0031728857719159494,
+      "group_cut_main": 0.0031728857719159494
+    },
+    {
+      "seed": 313929855,
+      "width": 8,
+      "mag_full": 2034,
+      "mag_main": 2034,
+      "group_graph": 0.003965614962773166,
+      "group_paid": 0.003965614962773166,
+      "group_cut_main": 0.003965614962773166
+    },
+    {
+      "seed": 1859052998,
+      "width": 8,
+      "group_graph": 0.003681401978709527,
+      "group_paid": 0.003681401978709527
+    },
+    {
+      "seed": 999899289,
+      "width": 8,
+      "group_graph": 0.011761054489585084,
+      "group_paid": 0.011761054489585084
+    },
+    {
+      "seed": 1995477032,
+      "width": 8,
+      "group_graph": 0.002690464587795484,
+      "group_paid": 0.002690464587795484
+    },
+    {
+      "seed": 230548288,
+      "width": 8,
+      "mag_full": 1888,
+      "mag_main": 1888,
+      "group_graph": 0.003383457110876552,
+      "group_paid": 0.003383457110876552,
+      "group_cut_main": 0.003383457110876552
+    },
+    {
+      "seed": 1670814878,
+      "width": 8,
+      "group_graph": 0.004443967095762034,
+      "group_paid": 0.004443967095762034
+    },
+    {
+      "seed": 1078033140,
+      "width": 8,
+      "group_graph": 0.010138444841156887,
+      "group_paid": 0.010138444841156887
+    },
+    {
+      "seed": 2012184907,
+      "width": 8,
+      "group_graph": 0.00769603777173761,
+      "group_paid": 0.00769603777173761
+    },
+    {
+      "seed": 2105518376,
+      "width": 8,
+      "group_graph": 0.006004078108206624,
+      "group_paid": 0.006004078108206624
+    },
+    {
+      "seed": 1752440855,
+      "width": 8,
+      "mag_full": 2024,
+      "mag_main": 2024,
+      "group_graph": 0.005083776594916187,
+      "group_paid": 0.005083776594916187,
+      "group_cut_main": 0.005083776594916187
+    },
+    {
+      "seed": 1065279317,
+      "width": 8,
+      "group_graph": 0.012200450829343634,
+      "group_paid": 0.012200450829343634
+    },
+    {
+      "seed": 1722494409,
+      "width": 8,
+      "group_graph": 0.015992214796680705,
+      "group_paid": 0.015992214796680705
+    },
+    {
+      "seed": 1912616204,
+      "width": 8,
+      "mag_full": 1848,
+      "mag_main": 1848,
+      "group_graph": 0.004137676867757053,
+      "group_paid": 0.004137676867757053,
+      "group_cut_main": 0.004137676867757053
+    },
+    {
+      "seed": 36015494,
+      "width": 8,
+      "mag_full": 1920,
+      "mag_main": 1920,
+      "group_graph": 0.0027634041845304687,
+      "group_paid": 0.0027634041845304687,
+      "group_cut_main": 0.0027634041845304687
+    },
+    {
+      "seed": 711693105,
+      "width": 8,
+      "mag_full": 1952,
+      "mag_main": 1912,
+      "group_graph": 0.001214765682599143,
+      "group_paid": 0.0011360294034706044,
+      "group_cut_main": 0.001221888227348145
+    },
+    {
+      "seed": 825840687,
+      "width": 8,
+      "group_graph": 0.0038269306994022393,
+      "group_paid": 0.0038269306994022393
+    },
+    {
+      "seed": 712056972,
+      "width": 8,
+      "group_graph": 0.005767074865457127,
+      "group_paid": 0.005767074865457127
+    },
+    {
+      "seed": 528669053,
+      "width": 8,
+      "group_graph": 0.003239514299955966,
+      "group_paid": 0.003239514299955966
+    },
+    {
+      "seed": 1313750703,
+      "width": 8,
+      "group_graph": 0.018787050090967452,
+      "group_paid": 0.018787050090967452
+    },
+    {
+      "seed": 2122470794,
+      "width": 8,
+      "mag_full": 1768,
+      "mag_main": 1728,
+      "group_graph": 0.0050791160946941335,
+      "group_paid": 0.005102255419318447,
+      "group_cut_main": 0.005102255419318447
+    },
+    {
+      "seed": 1937460730,
+      "width": 8,
+      "group_graph": 0.0024497217604233052,
+      "group_paid": 0.0024497217604233052
+    },
+    {
+      "seed": 1570322141,
+      "width": 8,
+      "mag_full": 1760,
+      "mag_main": 1760,
+      "group_graph": 0.0024052185537365026,
+      "group_paid": 0.0024052185537365026,
+      "group_cut_main": 0.0024052185537365026
+    },
+    {
+      "seed": 523012603,
+      "width": 8,
+      "group_graph": 0.008995141205082859,
+      "group_paid": 0.008995141205082859
+    },
+    {
+      "seed": 1226391396,
+      "width": 8,
+      "group_graph": 0.009350482185900282,
+      "group_paid": 0.009350482185900282
+    },
+    {
+      "seed": 1890370403,
+      "width": 8,
+      "group_graph": 0.010409441329269294,
+      "group_paid": 0.010409441329269294
+    },
+    {
+      "seed": 678152093,
+      "width": 8,
+      "group_graph": 0.012165696865856144,
+      "group_paid": 0.012165696865856144
+    },
+    {
+      "seed": 1973364441,
+      "width": 8,
+      "group_graph": 0.002461601725693592,
+      "group_paid": 0.002461601725693592
+    },
+    {
+      "seed": 544373734,
+      "width": 8,
+      "mag_full": 1912,
+      "mag_main": 1872,
+      "group_graph": 0.00272370710856104,
+      "group_paid": 0.0027390228899810813,
+      "group_cut_main": 0.0027375320898515056
+    },
+    {
+      "seed": 1317096689,
+      "width": 8,
+      "mag_full": 1920,
+      "mag_main": 1920,
+      "group_graph": 0.0034310271016696615,
+      "group_paid": 0.0034310271016696615,
+      "group_cut_main": 0.0034310271016696615
+    },
+    {
+      "seed": 426326936,
+      "width": 8,
+      "mag_full": 1856,
+      "mag_main": 1856,
+      "group_graph": 0.005285720870350504,
+      "group_paid": 0.005285720870350504,
+      "group_cut_main": 0.005285720870350504
+    },
+    {
+      "seed": 1090131444,
+      "width": 8,
+      "group_graph": 0.0168115914952541,
+      "group_paid": 0.0168115914952541
+    },
+    {
+      "seed": 1857435574,
+      "width": 8,
+      "mag_full": 2024,
+      "mag_main": 1982,
+      "group_graph": 0.0037086024445743913,
+      "group_paid": 0.0037275254026846536,
+      "group_cut_main": 0.003727505997567228
+    },
+    {
+      "seed": 1523525800,
+      "width": 8,
+      "group_graph": 0.0052493701655919505,
+      "group_paid": 0.0052493701655919505
+    },
+    {
+      "seed": 524068652,
+      "width": 8,
+      "group_graph": 0.006342668283676302,
+      "group_paid": 0.006342668283676302
+    },
+    {
+      "seed": 434124738,
+      "width": 8,
+      "mag_full": 1816,
+      "mag_main": 1816,
+      "group_graph": 0.0023006547721063078,
+      "group_paid": 0.0023006547721063078,
+      "group_cut_main": 0.0023006547721063078
+    },
+    {
+      "seed": 808059693,
+      "width": 8,
+      "group_graph": 0.02741185471625588,
+      "group_paid": 0.02741185471625588
+    },
+    {
+      "seed": 1557259419,
+      "width": 8,
+      "group_graph": 0.005200795103770352,
+      "group_paid": 0.005200795103770352
+    },
+    {
+      "seed": 1384364348,
+      "width": 8,
+      "mag_full": 1736,
+      "mag_main": 1736,
+      "group_graph": 0.004618367179404556,
+      "group_paid": 0.004618367179404556,
+      "group_cut_main": 0.004618367179404556
+    },
+    {
+      "seed": 770347061,
+      "width": 8,
+      "group_graph": 0.003054072215167534,
+      "group_paid": 0.003054072215167534
+    },
+    {
+      "seed": 76456045,
+      "width": 8,
+      "mag_full": 1840,
+      "mag_main": 1840,
+      "group_graph": 0.005028322467890796,
+      "group_paid": 0.005028322467890796,
+      "group_cut_main": 0.005028322467890796
+    },
+    {
+      "seed": 1430061101,
+      "width": 8,
+      "mag_full": 1920,
+      "mag_main": 1920,
+      "group_graph": 0.005890805038441294,
+      "group_paid": 0.005890805038441294,
+      "group_cut_main": 0.005890805038441294
+    },
+    {
+      "seed": 565492784,
+      "width": 8,
+      "group_graph": 0.00910607320361816,
+      "group_paid": 0.00910607320361816
+    },
+    {
+      "seed": 139146590,
+      "width": 8,
+      "group_graph": 0.009622956052977612,
+      "group_paid": 0.009622956052977612
+    },
+    {
+      "seed": 25923603,
+      "width": 8,
+      "mag_full": 1832,
+      "mag_main": 1792,
+      "group_graph": 0.0025482021233354545,
+      "group_paid": 0.0025996372082678593,
+      "group_cut_main": 0.0025623193966235963
+    },
+    {
+      "seed": 1196318478,
+      "width": 8,
+      "group_graph": 0.01553145595420236,
+      "group_paid": 0.01553145595420236
+    },
+    {
+      "seed": 958829476,
+      "width": 8,
+      "group_graph": 0.01202464393450308,
+      "group_paid": 0.01202464393450308
+    },
+    {
+      "seed": 1956477857,
+      "width": 8,
+      "mag_full": 1928,
+      "mag_main": 1928,
+      "group_graph": 0.0025974420895952493,
+      "group_paid": 0.0025974420895952493,
+      "group_cut_main": 0.0025974420895952493
+    },
+    {
+      "seed": 117892582,
+      "width": 8,
+      "mag_full": 1978,
+      "mag_main": 1978,
+      "group_graph": 0.00492408634062171,
+      "group_paid": 0.00492408634062171,
+      "group_cut_main": 0.00492408634062171
+    },
+    {
+      "seed": 1693350691,
+      "width": 8,
+      "group_graph": 0.010203031175860362,
+      "group_paid": 0.010203031175860362
+    },
+    {
+      "seed": 2099524962,
+      "width": 8,
+      "mag_full": 1840,
+      "mag_main": 1800,
+      "group_graph": 0.002511894648356022,
+      "group_paid": 0.0025224015915839668,
+      "group_cut_main": 0.0025224015790209072
+    },
+    {
+      "seed": 2126693817,
+      "width": 8,
+      "group_graph": 0.008549745121639316,
+      "group_paid": 0.008549745121639316
+    },
+    {
+      "seed": 1355445767,
+      "width": 8,
+      "mag_full": 1856,
+      "mag_main": 1816,
+      "group_graph": 0.002965043078212441,
+      "group_paid": 0.0029752461568986325,
+      "group_cut_main": 0.0029752209295462965
+    },
+    {
+      "seed": 1841251383,
+      "width": 8,
+      "mag_full": 1976,
+      "mag_main": 1976,
+      "group_graph": 0.004883318889418075,
+      "group_paid": 0.004883318889418075,
+      "group_cut_main": 0.004883318889418075
+    },
+    {
+      "seed": 1274465964,
+      "width": 8,
+      "group_graph": 0.0036812286471873843,
+      "group_paid": 0.0036812286471873843
+    },
+    {
+      "seed": 1623078938,
+      "width": 8,
+      "group_graph": 0.0057791129522947494,
+      "group_paid": 0.0057791129522947494
+    },
+    {
+      "seed": 537414980,
+      "width": 8,
+      "mag_full": 1774,
+      "mag_main": 1774,
+      "group_graph": 0.003313488112681941,
+      "group_paid": 0.003313488112681941,
+      "group_cut_main": 0.003313488112681941
+    },
+    {
+      "seed": 619135926,
+      "width": 8,
+      "group_graph": 0.002727900819100866,
+      "group_paid": 0.002727900819100866
+    },
+    {
+      "seed": 841934048,
+      "width": 8,
+      "mag_full": 1912,
+      "mag_main": 1872,
+      "group_graph": 0.0034627129055135207,
+      "group_paid": 0.0034786238082246553,
+      "group_cut_main": 0.003476285126066815
+    },
+    {
+      "seed": 16863096,
+      "width": 8,
+      "group_graph": 0.006054889397898948,
+      "group_paid": 0.006054889397898948
+    },
+    {
+      "seed": 593268695,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1920,
+      "group_graph": 0.0020421669336145097,
+      "group_paid": 0.0021490066764909654,
+      "group_cut_main": 0.00205505583011508
+    },
+    {
+      "seed": 97954587,
+      "width": 8,
+      "group_graph": 0.027978585219733364,
+      "group_paid": 0.027978585219733364
+    },
+    {
+      "seed": 1848926627,
+      "width": 8,
+      "mag_full": 1880,
+      "mag_main": 1880,
+      "group_graph": 0.004942503599559594,
+      "group_paid": 0.004942503599559594,
+      "group_cut_main": 0.004942503599559594
+    },
+    {
+      "seed": 81155426,
+      "width": 8,
+      "group_graph": 0.004021429255248138,
+      "group_paid": 0.004021429255248138
+    },
+    {
+      "seed": 1392416753,
+      "width": 8,
+      "group_graph": 0.003862725088814179,
+      "group_paid": 0.003862725088814179
+    },
+    {
+      "seed": 1137795145,
+      "width": 8,
+      "mag_full": 1808,
+      "mag_main": 1808,
+      "group_graph": 0.006918824389858535,
+      "group_paid": 0.006918824389858535,
+      "group_cut_main": 0.006918824389858535
+    },
+    {
+      "seed": 804806733,
+      "width": 8,
+      "group_graph": 0.012290713822026657,
+      "group_paid": 0.012290713822026657
+    },
+    {
+      "seed": 139333079,
+      "width": 8,
+      "mag_full": 1912,
+      "mag_main": 1912,
+      "group_graph": 0.004566517197809882,
+      "group_paid": 0.004566517197809882,
+      "group_cut_main": 0.004566517197809882
+    },
+    {
+      "seed": 699355567,
+      "width": 8,
+      "group_graph": 0.0038001222337177196,
+      "group_paid": 0.0038001222337177196
+    },
+    {
+      "seed": 1087772682,
+      "width": 8,
+      "group_graph": 0.020134586336255814,
+      "group_paid": 0.020134586336255814
+    },
+    {
+      "seed": 1544625182,
+      "width": 8,
+      "group_graph": 0.008899175581983321,
+      "group_paid": 0.008899175581983321
+    },
+    {
+      "seed": 708970400,
+      "width": 8,
+      "group_graph": 0.0019631251957733173,
+      "group_paid": 0.0019631251957733173
+    },
+    {
+      "seed": 792245413,
+      "width": 8,
+      "group_graph": 0.015182211498581882,
+      "group_paid": 0.015182211498581882
+    },
+    {
+      "seed": 823129354,
+      "width": 8,
+      "group_graph": 0.004184284601934376,
+      "group_paid": 0.004184284601934376
+    },
+    {
+      "seed": 1975026082,
+      "width": 8,
+      "group_graph": 0.011167241711801432,
+      "group_paid": 0.011167241711801432
+    },
+    {
+      "seed": 1645612177,
+      "width": 8,
+      "group_graph": 0.004746119070363567,
+      "group_paid": 0.004746119070363567
+    },
+    {
+      "seed": 1968392013,
+      "width": 8,
+      "group_graph": 0.02095370517790769,
+      "group_paid": 0.02095370517790769
+    },
+    {
+      "seed": 1286506067,
+      "width": 8,
+      "group_graph": 0.003113250092184625,
+      "group_paid": 0.003113250092184625
+    },
+    {
+      "seed": 119006204,
+      "width": 8,
+      "group_graph": 0.008953101661260964,
+      "group_paid": 0.008953101661260964
+    },
+    {
+      "seed": 2083609808,
+      "width": 8,
+      "group_graph": 0.0038959045318841465,
+      "group_paid": 0.0038959045318841465
+    },
+    {
+      "seed": 1204678121,
+      "width": 8,
+      "mag_full": 1688,
+      "mag_main": 1688,
+      "group_graph": 0.006605947615114281,
+      "group_paid": 0.006605947615114281,
+      "group_cut_main": 0.006605947615114281
+    },
+    {
+      "seed": 1174607854,
+      "width": 8,
+      "group_graph": 0.003432336614457597,
+      "group_paid": 0.003432336614457597
+    },
+    {
+      "seed": 1060725404,
+      "width": 8,
+      "mag_full": 1856,
+      "mag_main": 1816,
+      "group_graph": 0.0021836001499572467,
+      "group_paid": 0.0022150257906266837,
+      "group_cut_main": 0.002199507021237257
+    },
+    {
+      "seed": 1120709270,
+      "width": 8,
+      "group_graph": 0.010773210978607076,
+      "group_paid": 0.010773210978607076
+    },
+    {
+      "seed": 1928979380,
+      "width": 8,
+      "group_graph": 0.018530021576194832,
+      "group_paid": 0.018530021576194832
+    },
+    {
+      "seed": 171192685,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.005185832950021195,
+      "group_paid": 0.005185832950021195,
+      "group_cut_main": 0.005185832950021195
+    },
+    {
+      "seed": 1790161794,
+      "width": 8,
+      "group_graph": 0.0068928598826460494,
+      "group_paid": 0.0068928598826460494
+    },
+    {
+      "seed": 931545239,
+      "width": 8,
+      "group_graph": 0.0044356655792483135,
+      "group_paid": 0.0044356655792483135
+    },
+    {
+      "seed": 944503800,
+      "width": 8,
+      "group_graph": 0.01348491000779298,
+      "group_paid": 0.01348491000779298
+    },
+    {
+      "seed": 1776738411,
+      "width": 8,
+      "group_graph": 0.005952395264559825,
+      "group_paid": 0.005952395264559825
+    },
+    {
+      "seed": 1796077082,
+      "width": 8,
+      "group_graph": 0.013409665498663325,
+      "group_paid": 0.013409665498663325
+    },
+    {
+      "seed": 384124888,
+      "width": 8,
+      "group_graph": 0.011363177425889562,
+      "group_paid": 0.011363177425889562
+    },
+    {
+      "seed": 1346202209,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.006836211940119675,
+      "group_paid": 0.006836211940119675,
+      "group_cut_main": 0.006836211940119675
+    },
+    {
+      "seed": 1956017699,
+      "width": 8,
+      "group_graph": 0.009756686084517484,
+      "group_paid": 0.009756686084517484
+    },
+    {
+      "seed": 2078420371,
+      "width": 8,
+      "group_graph": 0.011921891915875858,
+      "group_paid": 0.011921891915875858
+    },
+    {
+      "seed": 1776659314,
+      "width": 8,
+      "mag_full": 2032,
+      "mag_main": 1988,
+      "group_graph": 0.004503075996552189,
+      "group_paid": 0.004519554390187457,
+      "group_cut_main": 0.004519550383220812
+    },
+    {
+      "seed": 2108389018,
+      "width": 8,
+      "group_graph": 0.01288720021517497,
+      "group_paid": 0.01288720021517497
+    },
+    {
+      "seed": 68807323,
+      "width": 8,
+      "group_graph": 0.01077654864740921,
+      "group_paid": 0.01077654864740921
+    },
+    {
+      "seed": 1680823803,
+      "width": 8,
+      "mag_full": 1774,
+      "mag_main": 1774,
+      "group_graph": 0.0034815922085168565,
+      "group_paid": 0.0034815922085168565,
+      "group_cut_main": 0.0034815922085168565
+    },
+    {
+      "seed": 333271672,
+      "width": 8,
+      "group_graph": 0.0043590172310722115,
+      "group_paid": 0.0043590172310722115
+    },
+    {
+      "seed": 119364210,
+      "width": 8,
+      "group_graph": 0.016034487547629508,
+      "group_paid": 0.016034487547629508
+    },
+    {
+      "seed": 1717182764,
+      "width": 8,
+      "group_graph": 0.008088239821985387,
+      "group_paid": 0.008088239821985387
+    },
+    {
+      "seed": 676450310,
+      "width": 8,
+      "mag_full": 1816,
+      "mag_main": 1816,
+      "group_graph": 0.0031554747610916477,
+      "group_paid": 0.0031554747610916477,
+      "group_cut_main": 0.0031554747610916477
+    },
+    {
+      "seed": 86168733,
+      "width": 8,
+      "group_graph": 0.007274861535620585,
+      "group_paid": 0.007274861535620585
+    },
+    {
+      "seed": 1834378267,
+      "width": 8,
+      "group_graph": 0.023726410435543768,
+      "group_paid": 0.023726410435543768
+    },
+    {
+      "seed": 2001760727,
+      "width": 8,
+      "mag_full": 1784,
+      "mag_main": 1784,
+      "group_graph": 0.0031271481577909177,
+      "group_paid": 0.0031271481577909177,
+      "group_cut_main": 0.0031271481577909177
+    },
+    {
+      "seed": 79583560,
+      "width": 8,
+      "group_graph": 0.006111118808351828,
+      "group_paid": 0.006111118808351828
+    },
+    {
+      "seed": 1226406865,
+      "width": 8,
+      "group_graph": 0.029149090104022637,
+      "group_paid": 0.029149090104022637
+    },
+    {
+      "seed": 1329673434,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.004226241905203232,
+      "group_paid": 0.004226241905203232,
+      "group_cut_main": 0.004226241905203232
+    },
+    {
+      "seed": 615435693,
+      "width": 8,
+      "group_graph": 0.003040810738898287,
+      "group_paid": 0.003040810738898287
+    },
+    {
+      "seed": 512645212,
+      "width": 8,
+      "group_graph": 0.005560428687706105,
+      "group_paid": 0.005560428687706105
+    },
+    {
+      "seed": 1360208201,
+      "width": 8,
+      "mag_full": 1724,
+      "mag_main": 1724,
+      "group_graph": 0.0028501696865881514,
+      "group_paid": 0.0028501696865881514,
+      "group_cut_main": 0.0028501696865881514
+    },
+    {
+      "seed": 1702268687,
+      "width": 8,
+      "mag_full": 1800,
+      "mag_main": 1800,
+      "group_graph": 0.00258520604697337,
+      "group_paid": 0.00258520604697337,
+      "group_cut_main": 0.00258520604697337
+    },
+    {
+      "seed": 81297102,
+      "width": 8,
+      "mag_full": 1696,
+      "mag_main": 1696,
+      "group_graph": 0.00556962554696667,
+      "group_paid": 0.00556962554696667,
+      "group_cut_main": 0.00556962554696667
+    },
+    {
+      "seed": 1091206833,
+      "width": 8,
+      "group_graph": 0.007594960921533602,
+      "group_paid": 0.007594960921533602
+    },
+    {
+      "seed": 1498089338,
+      "width": 8,
+      "mag_full": 1784,
+      "mag_main": 1784,
+      "group_graph": 0.0033183398796544678,
+      "group_paid": 0.0033183398796544678,
+      "group_cut_main": 0.0033183398796544678
+    },
+    {
+      "seed": 1100508683,
+      "width": 8,
+      "group_graph": 0.009375577564614906,
+      "group_paid": 0.009375577564614906
+    },
+    {
+      "seed": 1667259808,
+      "width": 8,
+      "mag_full": 1912,
+      "mag_main": 1912,
+      "group_graph": 0.0045387443410465035,
+      "group_paid": 0.0045387443410465035,
+      "group_cut_main": 0.0045387443410465035
+    },
+    {
+      "seed": 1772707276,
+      "width": 8,
+      "group_graph": 0.009947751455496805,
+      "group_paid": 0.009947751455496805
+    },
+    {
+      "seed": 742105519,
+      "width": 8,
+      "group_graph": 0.0037521887172464533,
+      "group_paid": 0.0037521887172464533
+    },
+    {
+      "seed": 1644433395,
+      "width": 8,
+      "group_graph": 0.0068502807920314155,
+      "group_paid": 0.0068502807920314155
+    },
+    {
+      "seed": 1861126719,
+      "width": 8,
+      "mag_full": 1760,
+      "mag_main": 1760,
+      "group_graph": 0.0038491969649393078,
+      "group_paid": 0.0038491969649393078,
+      "group_cut_main": 0.0038491969649393078
+    },
+    {
+      "seed": 1886663594,
+      "width": 8,
+      "group_graph": 0.011919856878757773,
+      "group_paid": 0.011919856878757773
+    },
+    {
+      "seed": 1161319540,
+      "width": 8,
+      "mag_full": 1928,
+      "mag_main": 1928,
+      "group_graph": 0.0055635105943888895,
+      "group_paid": 0.0055635105943888895,
+      "group_cut_main": 0.0055635105943888895
+    },
+    {
+      "seed": 264205650,
+      "width": 8,
+      "group_graph": 0.003850628107930693,
+      "group_paid": 0.003850628107930693
+    },
+    {
+      "seed": 755443385,
+      "width": 8,
+      "group_graph": 0.020085638675287176,
+      "group_paid": 0.020085638675287176
+    },
+    {
+      "seed": 2084514233,
+      "width": 8,
+      "group_graph": 0.006536732743862318,
+      "group_paid": 0.006536732743862318
+    },
+    {
+      "seed": 1900867244,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.0041738775638036855,
+      "group_paid": 0.0041738775638036855,
+      "group_cut_main": 0.0041738775638036855
+    },
+    {
+      "seed": 1267669695,
+      "width": 8,
+      "group_graph": 0.012124146882569508,
+      "group_paid": 0.012124146882569508
+    },
+    {
+      "seed": 491435819,
+      "width": 8,
+      "group_graph": 0.036019902644216686,
+      "group_paid": 0.036019902644216686
+    },
+    {
+      "seed": 2018899068,
+      "width": 8,
+      "group_graph": 0.006692303722640196,
+      "group_paid": 0.006692303722640196
+    },
+    {
+      "seed": 1499863221,
+      "width": 8,
+      "group_graph": 0.011034982095149377,
+      "group_paid": 0.011034982095149377
+    },
+    {
+      "seed": 1033244457,
+      "width": 8,
+      "mag_full": 1696,
+      "mag_main": 1696,
+      "group_graph": 0.005368067643311506,
+      "group_paid": 0.005368067643311506,
+      "group_cut_main": 0.005368067643311506
+    },
+    {
+      "seed": 1116435692,
+      "width": 8,
+      "mag_full": 1912,
+      "mag_main": 1872,
+      "group_graph": 0.0045210156928468005,
+      "group_paid": 0.004538124165195851,
+      "group_cut_main": 0.004538124057160611
+    },
+    {
+      "seed": 1107819576,
+      "width": 8,
+      "mag_full": 2024,
+      "mag_main": 1978,
+      "group_graph": 0.002695226194449293,
+      "group_paid": 0.0027244861869903515,
+      "group_cut_main": 0.0027083277369074213
+    },
+    {
+      "seed": 1660801868,
+      "width": 8,
+      "group_graph": 0.0035527046850234896,
+      "group_paid": 0.0035527046850234896
+    },
+    {
+      "seed": 621561310,
+      "width": 8,
+      "mag_full": 1832,
+      "mag_main": 1832,
+      "group_graph": 0.004305730413334238,
+      "group_paid": 0.004305730413334238,
+      "group_cut_main": 0.004305730413334238
+    },
+    {
+      "seed": 904995183,
+      "width": 8,
+      "group_graph": 0.006866776016704675,
+      "group_paid": 0.006866776016704675
+    },
+    {
+      "seed": 603680427,
+      "width": 8,
+      "group_graph": 0.005843705592883531,
+      "group_paid": 0.005843705592883531
+    },
+    {
+      "seed": 2023526817,
+      "width": 8,
+      "group_graph": 0.007635033898315718,
+      "group_paid": 0.007635033898315718
+    },
+    {
+      "seed": 1432953213,
+      "width": 8,
+      "group_graph": 0.044307975318938556,
+      "group_paid": 0.044307975318938556
+    },
+    {
+      "seed": 1914690713,
+      "width": 8,
+      "mag_full": 1708,
+      "mag_main": 1670,
+      "group_graph": 0.003084769251766538,
+      "group_paid": 0.0030990692163317735,
+      "group_cut_main": 0.0030990692161606947
+    },
+    {
+      "seed": 750402419,
+      "width": 8,
+      "group_graph": 0.004149478897464011,
+      "group_paid": 0.004149478897464011
+    },
+    {
+      "seed": 1551431797,
+      "width": 8,
+      "mag_full": 1992,
+      "mag_main": 1992,
+      "group_graph": 0.004481496227401863,
+      "group_paid": 0.004481496227401863,
+      "group_cut_main": 0.004481496227401863
+    },
+    {
+      "seed": 552766474,
+      "width": 8,
+      "mag_full": 1832,
+      "mag_main": 1832,
+      "group_graph": 0.003282382190081363,
+      "group_paid": 0.003282382190081363,
+      "group_cut_main": 0.003282382190081363
+    },
+    {
+      "seed": 585993651,
+      "width": 8,
+      "mag_full": 1976,
+      "mag_main": 1976,
+      "group_graph": 0.003833373268895128,
+      "group_paid": 0.003833373268895128,
+      "group_cut_main": 0.003833373268895128
+    },
+    {
+      "seed": 948801848,
+      "width": 8,
+      "group_graph": 0.006134277239336732,
+      "group_paid": 0.006134277239336732
+    },
+    {
+      "seed": 627400355,
+      "width": 8,
+      "group_graph": 0.006939475429968223,
+      "group_paid": 0.006939475429968223
+    },
+    {
+      "seed": 135424997,
+      "width": 8,
+      "mag_full": 1912,
+      "mag_main": 1872,
+      "group_graph": 0.004241020869224835,
+      "group_paid": 0.004257361745984821,
+      "group_cut_main": 0.004257361092624539
+    },
+    {
+      "seed": 943630075,
+      "width": 8,
+      "mag_full": 1872,
+      "mag_main": 1872,
+      "group_graph": 0.004101808809371723,
+      "group_paid": 0.004101808809371723,
+      "group_cut_main": 0.004101808809371723
+    },
+    {
+      "seed": 1985888728,
+      "width": 8,
+      "group_graph": 0.011412579160105688,
+      "group_paid": 0.011412579160105688
+    },
+    {
+      "seed": 1823181118,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.005086423991606428,
+      "group_paid": 0.005086423991606428,
+      "group_cut_main": 0.005086423991606428
+    },
+    {
+      "seed": 26050176,
+      "width": 8,
+      "mag_full": 1834,
+      "mag_main": 1834,
+      "group_graph": 0.004455813691028684,
+      "group_paid": 0.004455813691028684,
+      "group_cut_main": 0.004455813691028684
+    },
+    {
+      "seed": 1023710950,
+      "width": 8,
+      "group_graph": 0.008503536990849374,
+      "group_paid": 0.008503536990849374
+    },
+    {
+      "seed": 1169730782,
+      "width": 8,
+      "group_graph": 0.013075009264667776,
+      "group_paid": 0.013075009264667776
+    },
+    {
+      "seed": 1423075351,
+      "width": 8,
+      "group_graph": 0.004978764966669394,
+      "group_paid": 0.004978764966669394
+    },
+    {
+      "seed": 2134722475,
+      "width": 8,
+      "group_graph": 0.006149738948293575,
+      "group_paid": 0.006149738948293575
+    },
+    {
+      "seed": 1162795994,
+      "width": 8,
+      "group_graph": 0.005535593240399748,
+      "group_paid": 0.005535593240399748
+    },
+    {
+      "seed": 394349026,
+      "width": 8,
+      "mag_full": 1936,
+      "mag_main": 1936,
+      "group_graph": 0.004345203393889885,
+      "group_paid": 0.004345203393889885,
+      "group_cut_main": 0.004345203393889885
+    },
+    {
+      "seed": 150578834,
+      "width": 8,
+      "group_graph": 0.006804089486623097,
+      "group_paid": 0.006804089486623097
+    },
+    {
+      "seed": 772643120,
+      "width": 8,
+      "group_graph": 0.02228685729234737,
+      "group_paid": 0.02228685729234737
+    },
+    {
+      "seed": 784844862,
+      "width": 8,
+      "group_graph": 0.004993121645082441,
+      "group_paid": 0.004993121645082441
+    },
+    {
+      "seed": 870584359,
+      "width": 8,
+      "group_graph": 0.007350391486801194,
+      "group_paid": 0.007350391486801194
+    },
+    {
+      "seed": 1262741948,
+      "width": 8,
+      "mag_full": 2000,
+      "mag_main": 2000,
+      "group_graph": 0.0032883185793326016,
+      "group_paid": 0.0032883185793326016,
+      "group_cut_main": 0.0032883185793326016
+    },
+    {
+      "seed": 389097848,
+      "width": 8,
+      "group_graph": 0.014649549367283604,
+      "group_paid": 0.014649549367283604
+    },
+    {
+      "seed": 2066116219,
+      "width": 8,
+      "mag_full": 1944,
+      "mag_main": 1944,
+      "group_graph": 0.004347833739257461,
+      "group_paid": 0.004347833739257461,
+      "group_cut_main": 0.004347833739257461
+    },
+    {
+      "seed": 271803236,
+      "width": 8,
+      "mag_full": 1856,
+      "mag_main": 1816,
+      "group_graph": 0.003183075195468009,
+      "group_paid": 0.003194306946349308,
+      "group_cut_main": 0.003194303914210345
+    },
+    {
+      "seed": 938665493,
+      "width": 8,
+      "group_graph": 0.005827853669414761,
+      "group_paid": 0.005827853669414761
+    },
+    {
+      "seed": 972506384,
+      "width": 8,
+      "group_graph": 0.012037183724422282,
+      "group_paid": 0.012037183724422282
+    },
+    {
+      "seed": 881547518,
+      "width": 8,
+      "group_graph": 0.008056124029348286,
+      "group_paid": 0.008056124029348286
+    },
+    {
+      "seed": 1856454867,
+      "width": 8,
+      "group_graph": 0.005642842859384222,
+      "group_paid": 0.005642842859384222
+    },
+    {
+      "seed": 1500968694,
+      "width": 8,
+      "group_graph": 0.005702218808684665,
+      "group_paid": 0.005702218808684665
+    },
+    {
+      "seed": 556695251,
+      "width": 8,
+      "group_graph": 0.0034342461903178897,
+      "group_paid": 0.0034342461903178897
+    },
+    {
+      "seed": 1709581759,
+      "width": 8,
+      "group_graph": 0.013221979877330852,
+      "group_paid": 0.013221979877330852
+    },
+    {
+      "seed": 2027957667,
+      "width": 8,
+      "group_graph": 0.021928310433323592,
+      "group_paid": 0.021928310433323592
+    },
+    {
+      "seed": 840072975,
+      "width": 8,
+      "mag_full": 1832,
+      "mag_main": 1832,
+      "group_graph": 0.004637234190733841,
+      "group_paid": 0.004637234190733841,
+      "group_cut_main": 0.004637234190733841
+    },
+    {
+      "seed": 545802195,
+      "width": 8,
+      "group_graph": 0.010148608970681105,
+      "group_paid": 0.010148608970681105
+    },
+    {
+      "seed": 2081732526,
+      "width": 8,
+      "mag_full": 1896,
+      "mag_main": 1896,
+      "group_graph": 0.004296594533376164,
+      "group_paid": 0.004296594533376164,
+      "group_cut_main": 0.004296594533376164
+    },
+    {
+      "seed": 656013544,
+      "width": 8,
+      "group_graph": 0.01199918172321746,
+      "group_paid": 0.01199918172321746
+    },
+    {
+      "seed": 1513828067,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.002209740774708476,
+      "group_paid": 0.002209740774708476,
+      "group_cut_main": 0.002209740774708476
+    },
+    {
+      "seed": 1734260266,
+      "width": 8,
+      "mag_full": 1816,
+      "mag_main": 1816,
+      "group_graph": 0.005244261811955776,
+      "group_paid": 0.005244261811955776,
+      "group_cut_main": 0.005244261811955776
+    },
+    {
+      "seed": 160957101,
+      "width": 8,
+      "group_graph": 0.008843935173966384,
+      "group_paid": 0.008843935173966384
+    },
+    {
+      "seed": 567502946,
+      "width": 8,
+      "group_graph": 0.014828668497547968,
+      "group_paid": 0.014828668497547968
+    },
+    {
+      "seed": 440302953,
+      "width": 8,
+      "mag_full": 1984,
+      "mag_main": 1984,
+      "group_graph": 0.0036435842110547774,
+      "group_paid": 0.0036435842110547774,
+      "group_cut_main": 0.0036435842110547774
+    },
+    {
+      "seed": 335108739,
+      "width": 8,
+      "mag_full": 1920,
+      "mag_main": 1920,
+      "group_graph": 0.0035700041548246825,
+      "group_paid": 0.0035700041548246825,
+      "group_cut_main": 0.0035700041548246825
+    },
+    {
+      "seed": 862563775,
+      "width": 8,
+      "mag_full": 1979,
+      "mag_main": 1979,
+      "group_graph": 0.003459794482898017,
+      "group_paid": 0.003459794482898017,
+      "group_cut_main": 0.003459794482898017
+    },
+    {
+      "seed": 1114071959,
+      "width": 8,
+      "mag_full": 1712,
+      "mag_main": 1674,
+      "group_graph": 0.0049972266171702286,
+      "group_paid": 0.005016887731981221,
+      "group_cut_main": 0.00501688773117739
+    },
+    {
+      "seed": 726820205,
+      "width": 8,
+      "group_graph": 0.015422747330560751,
+      "group_paid": 0.015422747330560751
+    },
+    {
+      "seed": 1067522905,
+      "width": 8,
+      "group_graph": 0.018392546812325584,
+      "group_paid": 0.018392546812325584
+    },
+    {
+      "seed": 446747628,
+      "width": 8,
+      "group_graph": 0.009046104660698197,
+      "group_paid": 0.009046104660698197
+    },
+    {
+      "seed": 379336317,
+      "width": 8,
+      "group_graph": 0.013049936020209256,
+      "group_paid": 0.013049936020209256
+    },
+    {
+      "seed": 940317073,
+      "width": 8,
+      "mag_full": 1872,
+      "mag_main": 1832,
+      "group_graph": 0.004065840935215595,
+      "group_paid": 0.004089991088658712,
+      "group_cut_main": 0.004086150917865553
+    },
+    {
+      "seed": 1795437268,
+      "width": 8,
+      "mag_full": 1872,
+      "mag_main": 1872,
+      "group_graph": 0.004439337705555284,
+      "group_paid": 0.004439337705555284,
+      "group_cut_main": 0.004439337705555284
+    },
+    {
+      "seed": 437069094,
+      "width": 8,
+      "group_graph": 0.005571292417710677,
+      "group_paid": 0.005571292417710677
+    },
+    {
+      "seed": 522178854,
+      "width": 8,
+      "group_graph": 0.010789957172952783,
+      "group_paid": 0.010789957172952783
+    },
+    {
+      "seed": 1736566568,
+      "width": 8,
+      "group_graph": 0.003971547468671733,
+      "group_paid": 0.003971547468671733
+    },
+    {
+      "seed": 417627228,
+      "width": 8,
+      "mag_full": 1736,
+      "mag_main": 1736,
+      "group_graph": 0.002680352596017655,
+      "group_paid": 0.002680352596017655,
+      "group_cut_main": 0.002680352596017655
+    },
+    {
+      "seed": 3349325,
+      "width": 8,
+      "mag_full": 1848,
+      "mag_main": 1848,
+      "group_graph": 0.003370539465180325,
+      "group_paid": 0.003370539465180325,
+      "group_cut_main": 0.003370539465180325
+    },
+    {
+      "seed": 1101319700,
+      "width": 8,
+      "mag_full": 1728,
+      "mag_main": 1690,
+      "group_graph": 0.0036280846133761213,
+      "group_paid": 0.0036551486625204742,
+      "group_cut_main": 0.003652700669681116
+    },
+    {
+      "seed": 756608736,
+      "width": 8,
+      "mag_full": 1984,
+      "mag_main": 1984,
+      "group_graph": 0.002893260765979103,
+      "group_paid": 0.002893260765979103,
+      "group_cut_main": 0.002893260765979103
+    },
+    {
+      "seed": 606288073,
+      "width": 8,
+      "group_graph": 0.005658682353066493,
+      "group_paid": 0.005658682353066493
+    },
+    {
+      "seed": 163976240,
+      "width": 8,
+      "mag_full": 1880,
+      "mag_main": 1880,
+      "group_graph": 0.0036330456733326393,
+      "group_paid": 0.0036330456733326393,
+      "group_cut_main": 0.0036330456733326393
+    },
+    {
+      "seed": 677436593,
+      "width": 8,
+      "group_graph": 0.002031045574302241,
+      "group_paid": 0.002031045574302241
+    },
+    {
+      "seed": 1277110635,
+      "width": 8,
+      "mag_full": 1944,
+      "mag_main": 1944,
+      "group_graph": 0.003027843849580121,
+      "group_paid": 0.003027843849580121,
+      "group_cut_main": 0.003027843849580121
+    },
+    {
+      "seed": 865289339,
+      "width": 8,
+      "group_graph": 0.013836459672089563,
+      "group_paid": 0.013836459672089563
+    },
+    {
+      "seed": 472057079,
+      "width": 8,
+      "mag_full": 1672,
+      "mag_main": 1672,
+      "group_graph": 0.005448116034192815,
+      "group_paid": 0.005448116034192815,
+      "group_cut_main": 0.005448116034192815
+    },
+    {
+      "seed": 295707407,
+      "width": 8,
+      "mag_full": 2008,
+      "mag_main": 2008,
+      "group_graph": 0.00434624811357268,
+      "group_paid": 0.00434624811357268,
+      "group_cut_main": 0.00434624811357268
+    },
+    {
+      "seed": 912066486,
+      "width": 8,
+      "mag_full": 1632,
+      "mag_main": 1632,
+      "group_graph": 0.003144424268678789,
+      "group_paid": 0.003144424268678789,
+      "group_cut_main": 0.003144424268678789
+    },
+    {
+      "seed": 380744478,
+      "width": 8,
+      "group_graph": 0.00551480422034998,
+      "group_paid": 0.00551480422034998
+    },
+    {
+      "seed": 1005890465,
+      "width": 8,
+      "mag_full": 1788,
+      "mag_main": 1788,
+      "group_graph": 0.003088219410024565,
+      "group_paid": 0.003088219410024565,
+      "group_cut_main": 0.003088219410024565
+    },
+    {
+      "seed": 1820276735,
+      "width": 8,
+      "group_graph": 0.006229640444403917,
+      "group_paid": 0.006229640444403917
+    },
+    {
+      "seed": 1457030150,
+      "width": 8,
+      "mag_full": 1848,
+      "mag_main": 1848,
+      "group_graph": 0.002392820180978015,
+      "group_paid": 0.002392820180978015,
+      "group_cut_main": 0.002392820180978015
+    },
+    {
+      "seed": 317805257,
+      "width": 8,
+      "mag_full": 1920,
+      "mag_main": 1920,
+      "group_graph": 0.002392966004178116,
+      "group_paid": 0.002392966004178116,
+      "group_cut_main": 0.002392966004178116
+    },
+    {
+      "seed": 278134783,
+      "width": 8,
+      "mag_full": 1784,
+      "mag_main": 1784,
+      "group_graph": 0.004329417857040885,
+      "group_paid": 0.004329417857040885,
+      "group_cut_main": 0.004329417857040885
+    },
+    {
+      "seed": 430276637,
+      "width": 8,
+      "mag_full": 2016,
+      "mag_main": 1968,
+      "group_graph": 0.003556256680282332,
+      "group_paid": 0.003582820076990859,
+      "group_cut_main": 0.003573787850919548
+    },
+    {
+      "seed": 752864895,
+      "width": 8,
+      "mag_full": 1848,
+      "mag_main": 1848,
+      "group_graph": 0.0036156786780625707,
+      "group_paid": 0.0036156786780625707,
+      "group_cut_main": 0.0036156786780625707
+    },
+    {
+      "seed": 16988089,
+      "width": 8,
+      "mag_full": 1816,
+      "mag_main": 1816,
+      "group_graph": 0.0033472965948818734,
+      "group_paid": 0.0033472965948818734,
+      "group_cut_main": 0.0033472965948818734
+    },
+    {
+      "seed": 1198014028,
+      "width": 8,
+      "mag_full": 1800,
+      "mag_main": 1800,
+      "group_graph": 0.003868939470166729,
+      "group_paid": 0.003868939470166729,
+      "group_cut_main": 0.003868939470166729
+    },
+    {
+      "seed": 1414138202,
+      "width": 8,
+      "group_graph": 0.012108400136849903,
+      "group_paid": 0.012108400136849903
+    },
+    {
+      "seed": 1780012462,
+      "width": 8,
+      "group_graph": 0.018210136967958666,
+      "group_paid": 0.018210136967958666
+    },
+    {
+      "seed": 1543991063,
+      "width": 8,
+      "mag_full": 1832,
+      "mag_main": 1832,
+      "group_graph": 0.004324718835197132,
+      "group_paid": 0.004324718835197132,
+      "group_cut_main": 0.004324718835197132
+    },
+    {
+      "seed": 207224281,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.0044908285082568625,
+      "group_paid": 0.0044908285082568625,
+      "group_cut_main": 0.0044908285082568625
+    },
+    {
+      "seed": 525947368,
+      "width": 8,
+      "group_graph": 0.01337600769050928,
+      "group_paid": 0.01337600769050928
+    },
+    {
+      "seed": 1156824228,
+      "width": 8,
+      "group_graph": 0.007512779462639592,
+      "group_paid": 0.007512779462639592
+    },
+    {
+      "seed": 793982463,
+      "width": 8,
+      "mag_full": 1918,
+      "mag_main": 1878,
+      "group_graph": 0.002356421171610879,
+      "group_paid": 0.0023923964705044156,
+      "group_cut_main": 0.0023708171366355595
+    },
+    {
+      "seed": 1290389943,
+      "width": 8,
+      "mag_full": 1928,
+      "mag_main": 1928,
+      "group_graph": 0.0025045721902691516,
+      "group_paid": 0.0025045721902691516,
+      "group_cut_main": 0.0025045721902691516
+    },
+    {
+      "seed": 754147832,
+      "width": 8,
+      "group_graph": 0.009591740355673731,
+      "group_paid": 0.009591740355673731
+    },
+    {
+      "seed": 1458739770,
+      "width": 8,
+      "mag_full": 1960,
+      "mag_main": 1960,
+      "group_graph": 0.0022425959238267703,
+      "group_paid": 0.0022425959238267703,
+      "group_cut_main": 0.0022425959238267703
+    },
+    {
+      "seed": 1659736837,
+      "width": 8,
+      "group_graph": 0.004038146272676536,
+      "group_paid": 0.004038146272676536
+    },
+    {
+      "seed": 1959807835,
+      "width": 8,
+      "group_graph": 0.005899157727153376,
+      "group_paid": 0.005899157727153376
+    },
+    {
+      "seed": 759656910,
+      "width": 8,
+      "group_graph": 0.027460227357084012,
+      "group_paid": 0.027460227357084012
+    },
+    {
+      "seed": 1001094666,
+      "width": 8,
+      "mag_full": 1976,
+      "mag_main": 1976,
+      "group_graph": 0.003233671601332191,
+      "group_paid": 0.003233671601332191,
+      "group_cut_main": 0.003233671601332191
+    },
+    {
+      "seed": 693144911,
+      "width": 8,
+      "group_graph": 0.0033277507441697362,
+      "group_paid": 0.0033277507441697362
+    },
+    {
+      "seed": 1218096452,
+      "width": 8,
+      "mag_full": 1752,
+      "mag_main": 1752,
+      "group_graph": 0.003696942383658649,
+      "group_paid": 0.003696942383658649,
+      "group_cut_main": 0.003696942383658649
+    },
+    {
+      "seed": 1357283999,
+      "width": 8,
+      "mag_full": 1896,
+      "mag_main": 1856,
+      "group_graph": 0.002281168652517166,
+      "group_paid": 0.002292136704314047,
+      "group_cut_main": 0.002292130176764147
+    },
+    {
+      "seed": 1889929808,
+      "width": 8,
+      "mag_full": 1936,
+      "mag_main": 1896,
+      "group_graph": 0.00430618493234351,
+      "group_paid": 0.004327137650500458,
+      "group_cut_main": 0.004327129084357735
+    },
+    {
+      "seed": 710228451,
+      "width": 8,
+      "mag_full": 1650,
+      "mag_main": 1650,
+      "group_graph": 0.0029436752698707345,
+      "group_paid": 0.0029436752698707345,
+      "group_cut_main": 0.0029436752698707345
+    },
+    {
+      "seed": 1579682619,
+      "width": 8,
+      "mag_full": 1872,
+      "mag_main": 1832,
+      "group_graph": 0.0030703650212741667,
+      "group_paid": 0.0031147938500556416,
+      "group_cut_main": 0.0030896123844478063
+    },
+    {
+      "seed": 1697154127,
+      "width": 8,
+      "group_graph": 0.010369223397395341,
+      "group_paid": 0.010369223397395341
+    },
+    {
+      "seed": 10222025,
+      "width": 8,
+      "group_graph": 0.007471227934849292,
+      "group_paid": 0.007471227934849292
+    },
+    {
+      "seed": 1191298085,
+      "width": 8,
+      "group_graph": 0.007935075560296568,
+      "group_paid": 0.007935075560296568
+    },
+    {
+      "seed": 547746830,
+      "width": 8,
+      "group_graph": 0.01626873245771213,
+      "group_paid": 0.01626873245771213
+    },
+    {
+      "seed": 1609980427,
+      "width": 8,
+      "mag_full": 1992,
+      "mag_main": 1992,
+      "group_graph": 0.003678475806942835,
+      "group_paid": 0.003678475806942835,
+      "group_cut_main": 0.003678475806942835
+    },
+    {
+      "seed": 232537485,
+      "width": 8,
+      "group_graph": 0.010326714419292154,
+      "group_paid": 0.010326714419292154
+    },
+    {
+      "seed": 862028213,
+      "width": 8,
+      "group_graph": 0.005385542894936153,
+      "group_paid": 0.005385542894936153
+    },
+    {
+      "seed": 1843063926,
+      "width": 8,
+      "group_graph": 0.012028528981441178,
+      "group_paid": 0.012028528981441178
+    },
+    {
+      "seed": 1219766502,
+      "width": 8,
+      "mag_full": 1664,
+      "mag_main": 1664,
+      "group_graph": 0.002612435156151739,
+      "group_paid": 0.002612435156151739,
+      "group_cut_main": 0.002612435156151739
+    },
+    {
+      "seed": 418934830,
+      "width": 8,
+      "group_graph": 0.007800118082520318,
+      "group_paid": 0.007800118082520318
+    },
+    {
+      "seed": 880607782,
+      "width": 8,
+      "mag_full": 1952,
+      "mag_main": 1952,
+      "group_graph": 0.005389314875666646,
+      "group_paid": 0.005389314875666646,
+      "group_cut_main": 0.005389314875666646
+    },
+    {
+      "seed": 998216662,
+      "width": 8,
+      "group_graph": 0.02098137479054504,
+      "group_paid": 0.02098137479054504
+    },
+    {
+      "seed": 1938260366,
+      "width": 8,
+      "group_graph": 0.013877567651631352,
+      "group_paid": 0.013877567651631352
+    },
+    {
+      "seed": 1027402039,
+      "width": 8,
+      "group_graph": 0.01625391432215608,
+      "group_paid": 0.01625391432215608
+    },
+    {
+      "seed": 1885901084,
+      "width": 8,
+      "mag_full": 1808,
+      "mag_main": 1808,
+      "group_graph": 0.002076187208562853,
+      "group_paid": 0.002076187208562853,
+      "group_cut_main": 0.002076187208562853
+    },
+    {
+      "seed": 1662808822,
+      "width": 8,
+      "group_graph": 0.006742009776393408,
+      "group_paid": 0.006742009776393408
+    },
+    {
+      "seed": 604254685,
+      "width": 8,
+      "group_graph": 0.008699713250814093,
+      "group_paid": 0.008699713250814093
+    }
+  ]
+}

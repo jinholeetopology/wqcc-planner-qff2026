@@ -1,0 +1,132 @@
+{
+  "design_sha256": "7bcf5a13ffd6c6f68cb0bcb90ef053c34adacb05688cc969b29a1ac8dd52a109",
+  "widths": {
+    "6": {
+      "n": 1024,
+      "feasible": 1024,
+      "fallback": 0,
+      "means": {
+        "direct": 0.005858783591170881,
+        "separate": 0.004153287318705769,
+        "joint": 0.003988428842840001,
+        "paid": 0.00397930604912398
+      },
+      "grouping": {
+        "gap": -0.00016485847586576683,
+        "se": 3.494126477597497e-06,
+        "simultaneous_t": [
+          -0.00017323712545328057,
+          -0.0001564798262782531
+        ],
+        "bootstrap": [
+          -0.0001735823795157849,
+          -0.00015681942770513494
+        ],
+        "lower": 1014,
+        "tie": 0,
+        "higher": 10,
+        "relative_pct": -3.9693491736839293,
+        "feasible_mean_gap": -0.00016485847586576683,
+        "feasible_relative_pct": -3.9693491736839293
+      },
+      "mechanism": {
+        "variance_decreased": 1024,
+        "bias_overran_variance": 10,
+        "median_joint_over_separate_mag_variance": 0.30793719087271043,
+        "variance_saved": 0.0002960026012399417,
+        "bias_price": -3.3714350491592024e-05,
+        "allocation": 1.3049812548615962e-05,
+        "dependence": 0.0002826756986958443,
+        "marginal": 2.7708999548142683e-07,
+        "rescued": 56,
+        "new_losses": 0,
+        "sufficient_bound_count": 973,
+        "largest_increase_case": {
+          "seed": 1149265293,
+          "mag_bias_price": 0.0004903472180234959,
+          "mag_var_saving": 0.0001556965409243915,
+          "mag_full": 1500,
+          "separate": 0.005303708462809799,
+          "joint": 0.005471033801359351
+        }
+      },
+      "pilot": {
+        "gap": -9.122793716021383e-06,
+        "se": 4.51288997584991e-06,
+        "simultaneous_t": [
+          -1.9944360701956196e-05,
+          1.6987732699134294e-06
+        ],
+        "bootstrap": [
+          -2.0788961543770585e-05,
+          8.178317719895436e-07
+        ],
+        "lower": 107,
+        "tie": 411,
+        "higher": 506,
+        "relative_pct": -0.22873151497734642,
+        "queried": 613,
+        "observed_direct": 87,
+        "expected_direct": 85.01175378860606,
+        "baseline_losses": 155,
+        "saved": 2.8548780124983132e-05,
+        "lost": 7.069669038692817e-06,
+        "debit": 1.2356317370268929e-05,
+        "oracle_main_gap": -5.673842587577035e-05
+      }
+    },
+    "8": {
+      "n": 256,
+      "feasible": 118,
+      "fallback": 138,
+      "means": {
+        "direct": 0.008265696639901298,
+        "separate": 0.006717188209482836,
+        "joint": 0.0066538643397385504
+      },
+      "grouping": {
+        "gap": -6.332386974428656e-05,
+        "se": 1.1343419574979193e-05,
+        "simultaneous_t": [
+          -9.066012504532138e-05,
+          -3.598761444325175e-05
+        ],
+        "bootstrap": [
+          -9.126964153850632e-05,
+          -3.708546436010315e-05
+        ],
+        "lower": 102,
+        "tie": 138,
+        "higher": 16,
+        "relative_pct": -0.9427139417485808,
+        "feasible_mean_gap": -0.00013738059876726577,
+        "feasible_relative_pct": -3.5324994561512586
+      },
+      "mechanism": {
+        "variance_decreased": 118,
+        "bias_overran_variance": 16,
+        "median_joint_over_separate_mag_variance": 0.2380731477933522,
+        "variance_saved": 0.00010569574713996335,
+        "bias_price": -2.0951992348609782e-05,
+        "allocation": 4.518602031488748e-06,
+        "dependence": 0.00010107286641238946,
+        "marginal": 1.0427869608515474e-07,
+        "rescued": 1,
+        "new_losses": 0,
+        "sufficient_bound_count": 82,
+        "largest_increase_case": {
+          "seed": 487008151,
+          "mag_bias_price": 0.0016433549176090648,
+          "mag_var_saving": 0.00019511432822084382,
+          "mag_full": 1952,
+          "separate": 0.0033450304697064115,
+          "joint": 0.004069150764400523
+        }
+      }
+    }
+  },
+  "audit": {
+    "max_risk_identity_residual": 4.391018798566293e-18,
+    "max_binomial_discrepancy": 2.7200464103316335e-15
+  }
+}

@@ -1,0 +1,3627 @@
+{
+  "schema_version": "wqcc-execution-plan-1",
+  "instance": {
+    "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369",
+    "family": "modular",
+    "seed": 32,
+    "n_qubits": 4,
+    "max_width": 2,
+    "shots": 12000,
+    "hardware": {
+      "name": "mild",
+      "topology": "line",
+      "one_qubit_error": 0.0005,
+      "two_qubit_error": 0.01,
+      "readout_error": 0.005
+    },
+    "observable": [
+      [
+        "ZIIZ",
+        1.0
+      ]
+    ],
+    "metadata": {
+      "generator_version": 2,
+      "layers": 1,
+      "graph": "modular",
+      "logical_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "edge_weights": [
+        0.62336370744151,
+        0.5888831471606663,
+        0.8519016603929271
+      ],
+      "logical_to_circuit": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "module_size": 2,
+      "disorder": 0.35,
+      "coupling_strength": 1.0,
+      "weighted": true,
+      "normalization": {
+        "rule": "divide_by_coefficient_l1",
+        "scale": 1.0,
+        "coefficient_l1": 1.0,
+        "ideal_spectral_radius_upper_bound": 1.0
+      },
+      "parameter_seed": 32,
+      "controlled_gates": [
+        {
+          "layer": 0,
+          "axis": "z",
+          "angle": 0.11266399013819085,
+          "logical_control": 3,
+          "logical_target": 1,
+          "control": 3,
+          "target": 1
+        }
+      ],
+      "ansatz_parameters": [
+        [
+          [
+            0.8037382562823795,
+            0.3726129230428652
+          ],
+          [
+            0.9666208019445216,
+            0.20281771780375907
+          ],
+          [
+            0.41980989643847055,
+            0.18592098801242166
+          ],
+          [
+            0.9725605400079789,
+            0.8428117340347372
+          ]
+        ]
+      ],
+      "target": "logical endpoint ZZ correlation",
+      "fingerprint": "e5c80354662ee369"
+    },
+    "targets": {
+      "endpoint_ZZ": [
+        [
+          "ZIIZ",
+          1.0
+        ]
+      ],
+      "mean_Z": [
+        [
+          "IIIZ",
+          0.25
+        ],
+        [
+          "IIZI",
+          0.25
+        ],
+        [
+          "IZII",
+          0.25
+        ],
+        [
+          "ZIII",
+          0.25
+        ]
+      ]
+    },
+    "shared_physical_shot_budget": 12000
+  },
+  "plan": {
+    "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369",
+    "strategy": "structured_cut",
+    "allocation": "coefficient",
+    "target_count": 2,
+    "experiments": 60,
+    "physical_shots": 12000,
+    "maximum_experiment_width": 2,
+    "shot_weighted_two_qubit_gates": 12000,
+    "targets": {
+      "endpoint_ZZ": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:endpoint_ZZ",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 12,
+        "physical_shots": 5962,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 5962,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 1.2874029999948107,
+        "shot_allocation_min": 4,
+        "shot_allocation_max": 2669,
+        "bundle_target": "endpoint_ZZ",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 5962
+      },
+      "mean_Z": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:mean_Z",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 48,
+        "physical_shots": 6038,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 6038,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 0.43769970900029875,
+        "shot_allocation_min": 2,
+        "shot_allocation_max": 669,
+        "bundle_target": "mean_Z",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 6038
+      }
+    },
+    "planning_seconds": 1.7281705409986898,
+    "shared_physical_shot_budget": 12000,
+    "max_experiments": 2048,
+    "measurement_reuse_across_targets": false,
+    "allocation_scope": "all targets jointly"
+  },
+  "input_circuit": {
+    "qubits": 4,
+    "instructions": [
+      {
+        "index": 0,
+        "gate": "ry",
+        "qubits": [
+          0
+        ],
+        "parameters": [
+          0.8037382562823795
+        ]
+      },
+      {
+        "index": 1,
+        "gate": "rz",
+        "qubits": [
+          0
+        ],
+        "parameters": [
+          0.3726129230428652
+        ]
+      },
+      {
+        "index": 2,
+        "gate": "ry",
+        "qubits": [
+          1
+        ],
+        "parameters": [
+          0.9666208019445216
+        ]
+      },
+      {
+        "index": 3,
+        "gate": "rz",
+        "qubits": [
+          1
+        ],
+        "parameters": [
+          0.20281771780375907
+        ]
+      },
+      {
+        "index": 4,
+        "gate": "ry",
+        "qubits": [
+          2
+        ],
+        "parameters": [
+          0.41980989643847055
+        ]
+      },
+      {
+        "index": 5,
+        "gate": "rz",
+        "qubits": [
+          2
+        ],
+        "parameters": [
+          0.18592098801242166
+        ]
+      },
+      {
+        "index": 6,
+        "gate": "ry",
+        "qubits": [
+          3
+        ],
+        "parameters": [
+          0.9725605400079789
+        ]
+      },
+      {
+        "index": 7,
+        "gate": "rz",
+        "qubits": [
+          3
+        ],
+        "parameters": [
+          0.8428117340347372
+        ]
+      },
+      {
+        "index": 8,
+        "gate": "cx",
+        "qubits": [
+          0,
+          1
+        ],
+        "parameters": []
+      },
+      {
+        "index": 9,
+        "gate": "crz",
+        "qubits": [
+          3,
+          1
+        ],
+        "parameters": [
+          0.11266399013819085
+        ]
+      },
+      {
+        "index": 10,
+        "gate": "cx",
+        "qubits": [
+          2,
+          3
+        ],
+        "parameters": []
+      },
+      {
+        "index": 11,
+        "gate": "rx",
+        "qubits": [
+          0
+        ],
+        "parameters": [
+          0.314326444441949
+        ]
+      },
+      {
+        "index": 12,
+        "gate": "rx",
+        "qubits": [
+          1
+        ],
+        "parameters": [
+          0.1813011976598105
+        ]
+      },
+      {
+        "index": 13,
+        "gate": "rx",
+        "qubits": [
+          2
+        ],
+        "parameters": [
+          0.22263081171658425
+        ]
+      },
+      {
+        "index": 14,
+        "gate": "rx",
+        "qubits": [
+          3
+        ],
+        "parameters": [
+          0.2685030101478674
+        ]
+      }
+    ]
+  },
+  "targets": {
+    "endpoint_ZZ": {
+      "observable": [
+        [
+          "ZIIZ",
+          1.0
+        ]
+      ],
+      "constant": 0.0,
+      "decision": "cut",
+      "summary": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:endpoint_ZZ",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 12,
+        "physical_shots": 5962,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 5962,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 1.2874029999948107,
+        "shot_allocation_min": 4,
+        "shot_allocation_max": 2669,
+        "bundle_target": "endpoint_ZZ",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 5962
+      },
+      "cut_locations": [
+        {
+          "instruction_index": 9,
+          "gate": "crz",
+          "qubits": [
+            3,
+            1
+          ],
+          "parameters": [
+            0.11266399013819085
+          ]
+        }
+      ],
+      "partition_map": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          2,
+          3
+        ]
+      },
+      "trace_available": true,
+      "physical_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "experiments": [
+        {
+          "experiment": 0,
+          "global_experiment": 0,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "0",
+          "shots": 2669,
+          "allocation_weight": 0.9992068863480428,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 1,
+          "global_experiment": 1,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "0",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 2,
+          "global_experiment": 2,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "0",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 3,
+          "global_experiment": 3,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "0",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 4,
+          "global_experiment": 4,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "0",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 5,
+          "global_experiment": 5,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "0",
+          "shots": 4,
+          "allocation_weight": 0.0007931136519574044,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 6,
+          "global_experiment": 6,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "1",
+          "shots": 2669,
+          "allocation_weight": 0.9992068863480428,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 7,
+          "global_experiment": 7,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "1",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 8,
+          "global_experiment": 8,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "1",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 9,
+          "global_experiment": 9,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "1",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 10,
+          "global_experiment": 10,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "1",
+          "shots": 77,
+          "allocation_weight": 0.028151103400976728,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        },
+        {
+          "experiment": 11,
+          "global_experiment": 11,
+          "target": "endpoint_ZZ",
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "1",
+          "shots": 4,
+          "allocation_weight": 0.0007931136519574044,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIIZ",
+          "observable_coefficient": 1.0
+        }
+      ],
+      "reconstruction_products": [
+        {
+          "coefficient": 0.9992068863480428,
+          "experiments": [
+            0,
+            6
+          ]
+        },
+        {
+          "coefficient": -0.028151103400976728,
+          "experiments": [
+            1,
+            7
+          ]
+        },
+        {
+          "coefficient": 0.028151103400976728,
+          "experiments": [
+            2,
+            8
+          ]
+        },
+        {
+          "coefficient": -0.028151103400976728,
+          "experiments": [
+            3,
+            9
+          ]
+        },
+        {
+          "coefficient": 0.028151103400976728,
+          "experiments": [
+            4,
+            10
+          ]
+        },
+        {
+          "coefficient": 0.0007931136519574044,
+          "experiments": [
+            5,
+            11
+          ]
+        }
+      ]
+    },
+    "mean_Z": {
+      "observable": [
+        [
+          "IIIZ",
+          0.25
+        ],
+        [
+          "IIZI",
+          0.25
+        ],
+        [
+          "IZII",
+          0.25
+        ],
+        [
+          "ZIII",
+          0.25
+        ]
+      ],
+      "constant": 0.0,
+      "decision": "cut",
+      "summary": {
+        "instance_id": "modular-v2-n4-l1-s32-e5c80354662ee369::target:mean_Z",
+        "strategy": "structured_cut",
+        "decision": "cut",
+        "allocation": "coefficient",
+        "experiments": 48,
+        "physical_shots": 6038,
+        "maximum_experiment_width": 2,
+        "maximum_two_qubit_depth": 1,
+        "shot_weighted_two_qubit_gates": 6038,
+        "selected_strategy": "structured_cut",
+        "partition_map": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            2,
+            3
+          ]
+        },
+        "cut_locations": [
+          {
+            "instruction_index": 9,
+            "gate": "crz",
+            "qubits": [
+              3,
+              1
+            ],
+            "parameters": [
+              0.11266399013819085
+            ]
+          }
+        ],
+        "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+        "topology": "line",
+        "physical_edges": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maximum_qpd_overhead": 1.2378885811708933,
+        "gate_cuts": 1,
+        "logical_fragment_widths": [
+          2
+        ],
+        "planning_seconds": 0.43769970900029875,
+        "shot_allocation_min": 2,
+        "shot_allocation_max": 669,
+        "bundle_target": "mean_Z",
+        "allocation_scope": "all targets jointly",
+        "shared_physical_shot_budget": 12000,
+        "allocated_target_shots": 6038
+      },
+      "cut_locations": [
+        {
+          "instruction_index": 9,
+          "gate": "crz",
+          "qubits": [
+            3,
+            1
+          ],
+          "parameters": [
+            0.11266399013819085
+          ]
+        }
+      ],
+      "partition_map": {
+        "0": [
+          0,
+          1
+        ],
+        "1": [
+          2,
+          3
+        ]
+      },
+      "trace_available": true,
+      "physical_edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "experiments": [
+        {
+          "experiment": 0,
+          "global_experiment": 12,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "0",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 1,
+          "global_experiment": 13,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 2,
+          "global_experiment": 14,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 3,
+          "global_experiment": 15,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 4,
+          "global_experiment": 16,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 5,
+          "global_experiment": 17,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "0",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 6,
+          "global_experiment": 18,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 0,
+          "partition": "1",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 7,
+          "global_experiment": 19,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 1,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 8,
+          "global_experiment": 20,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 2,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 9,
+          "global_experiment": 21,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 3,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 10,
+          "global_experiment": 22,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 4,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 11,
+          "global_experiment": 23,
+          "target": "mean_Z",
+          "term": 0,
+          "qpd_term": 5,
+          "partition": "1",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIIZ",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 12,
+          "global_experiment": 24,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 0,
+          "partition": "0",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 13,
+          "global_experiment": 25,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 1,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 14,
+          "global_experiment": 26,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 2,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 15,
+          "global_experiment": 27,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 3,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 16,
+          "global_experiment": 28,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 4,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 17,
+          "global_experiment": 29,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 5,
+          "partition": "0",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 3,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 18,
+          "global_experiment": 30,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 0,
+          "partition": "1",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 19,
+          "global_experiment": 31,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 1,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 20,
+          "global_experiment": 32,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 2,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 21,
+          "global_experiment": 33,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 3,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 22,
+          "global_experiment": 34,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 4,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 23,
+          "global_experiment": 35,
+          "target": "mean_Z",
+          "term": 1,
+          "qpd_term": 5,
+          "partition": "1",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 2,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IIZI",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 24,
+          "global_experiment": 36,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 0,
+          "partition": "0",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 25,
+          "global_experiment": 37,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 1,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 26,
+          "global_experiment": 38,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 2,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 27,
+          "global_experiment": 39,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 3,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 28,
+          "global_experiment": 40,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 4,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 29,
+          "global_experiment": 41,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 5,
+          "partition": "0",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 30,
+          "global_experiment": 42,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 0,
+          "partition": "1",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 31,
+          "global_experiment": 43,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 1,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 32,
+          "global_experiment": 44,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 2,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 33,
+          "global_experiment": 45,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 3,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 34,
+          "global_experiment": 46,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 4,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 35,
+          "global_experiment": 47,
+          "target": "mean_Z",
+          "term": 2,
+          "qpd_term": 5,
+          "partition": "1",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "IZII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 36,
+          "global_experiment": 48,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 0,
+          "partition": "0",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 37,
+          "global_experiment": 49,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 1,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 38,
+          "global_experiment": 50,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 2,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 39,
+          "global_experiment": 51,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 3,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 40,
+          "global_experiment": 52,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 4,
+          "partition": "0",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 11,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 41,
+          "global_experiment": 53,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 5,
+          "partition": "0",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 2,
+          "logical_qubits": [
+            0,
+            1
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 0,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 1,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 42,
+          "global_experiment": 54,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 0,
+          "partition": "1",
+          "shots": 669,
+          "allocation_weight": 0.2498017215870107,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 43,
+          "global_experiment": 55,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 1,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 44,
+          "global_experiment": 56,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 2,
+          "partition": "1",
+          "shots": 21,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 9,
+            "sx": 8,
+            "measure": 2,
+            "cx": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 45,
+          "global_experiment": 57,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 3,
+          "partition": "1",
+          "shots": 20,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 46,
+          "global_experiment": 58,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 4,
+          "partition": "1",
+          "shots": 20,
+          "allocation_weight": 0.007037775850244182,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        },
+        {
+          "experiment": 47,
+          "global_experiment": 59,
+          "target": "mean_Z",
+          "term": 3,
+          "qpd_term": 5,
+          "partition": "1",
+          "shots": 2,
+          "allocation_weight": 0.0001982784129893511,
+          "parity_mask": 3,
+          "logical_qubits": [
+            2,
+            3
+          ],
+          "initial_physical_layout": [
+            0,
+            1
+          ],
+          "final_physical_layout": [
+            0,
+            1
+          ],
+          "physical_mapping": [
+            {
+              "logical_qubit": 2,
+              "initial_physical_qubit": 0,
+              "final_physical_qubit": 0
+            },
+            {
+              "logical_qubit": 3,
+              "initial_physical_qubit": 1,
+              "final_physical_qubit": 1
+            }
+          ],
+          "compiled_width": 2,
+          "compiled_depth": 12,
+          "compiled_two_qubit_depth": 1,
+          "compiled_operations": {
+            "rz": 10,
+            "sx": 8,
+            "cx": 1,
+            "measure": 1
+          },
+          "pauli": "ZIII",
+          "observable_coefficient": 0.25
+        }
+      ],
+      "reconstruction_products": [
+        {
+          "coefficient": 0.2498017215870107,
+          "experiments": [
+            0,
+            6
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            1,
+            7
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            2,
+            8
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            3,
+            9
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            4,
+            10
+          ]
+        },
+        {
+          "coefficient": 0.0001982784129893511,
+          "experiments": [
+            5,
+            11
+          ]
+        },
+        {
+          "coefficient": 0.2498017215870107,
+          "experiments": [
+            12,
+            18
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            13,
+            19
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            14,
+            20
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            15,
+            21
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            16,
+            22
+          ]
+        },
+        {
+          "coefficient": 0.0001982784129893511,
+          "experiments": [
+            17,
+            23
+          ]
+        },
+        {
+          "coefficient": 0.2498017215870107,
+          "experiments": [
+            24,
+            30
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            25,
+            31
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            26,
+            32
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            27,
+            33
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            28,
+            34
+          ]
+        },
+        {
+          "coefficient": 0.0001982784129893511,
+          "experiments": [
+            29,
+            35
+          ]
+        },
+        {
+          "coefficient": 0.2498017215870107,
+          "experiments": [
+            36,
+            42
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            37,
+            43
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            38,
+            44
+          ]
+        },
+        {
+          "coefficient": -0.007037775850244182,
+          "experiments": [
+            39,
+            45
+          ]
+        },
+        {
+          "coefficient": 0.007037775850244182,
+          "experiments": [
+            40,
+            46
+          ]
+        },
+        {
+          "coefficient": 0.0001982784129893511,
+          "experiments": [
+            41,
+            47
+          ]
+        }
+      ]
+    }
+  },
+  "interpretation": "Mappings and cuts are from the selected compiled plans. Fragment physical labels identify separate circuit runs, not concurrent hardware occupancy. QPD sign bits are included in parity_mask. This is a prepared plan, not evidence of execution."
+}

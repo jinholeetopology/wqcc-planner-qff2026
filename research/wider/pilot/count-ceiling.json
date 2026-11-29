@@ -1,0 +1,79 @@
+{
+  "6": {
+    "count_only": {
+      "risk": 0.0039857972879504796,
+      "best_minus_graph": -2.312187421594277e-05,
+      "queried": 163,
+      "strata": {
+        "pooled": {
+          "cases": 163,
+          "direct_count_intervals": [
+            [
+              0,
+              167
+            ]
+          ]
+        }
+      }
+    },
+    "count_and_cx": {
+      "risk": 0.00397840302132345,
+      "best_minus_graph": -3.051614084297223e-05,
+      "queried": 163,
+      "strata": {
+        "6": {
+          "cases": 131,
+          "direct_count_intervals": [
+            [
+              0,
+              172
+            ]
+          ]
+        },
+        "7": {
+          "cases": 32,
+          "direct_count_intervals": [
+            [
+              0,
+              160
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "8": {
+    "count_only": {
+      "risk": 0.007506127569740975,
+      "best_minus_graph": 8.5947262259186e-07,
+      "queried": 24,
+      "strata": {
+        "pooled": {
+          "cases": 24,
+          "direct_count_intervals": [
+            [
+              0,
+              147
+            ]
+          ]
+        }
+      }
+    },
+    "count_and_cx": {
+      "risk": 0.007506127569740975,
+      "best_minus_graph": 8.5947262259186e-07,
+      "queried": 24,
+      "strata": {
+        "8": {
+          "cases": 24,
+          "direct_count_intervals": [
+            [
+              0,
+              147
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4768 @@
+{
+  "schema": "wqcc-evaluation-v2",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "qiskit": "2.5.2",
+      "qiskit-aer": "0.17.2",
+      "qiskit-addon-cutting": "0.10.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "public-qaoa-direct-feasible-0",
+      "split": "public",
+      "stratum": "qaoa/direct-feasible",
+      "required": true,
+      "family": "qaoa",
+      "n_qubits": 4,
+      "max_width": 4,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": true
+    },
+    {
+      "case_id": "public-qaoa-width-constrained-0",
+      "split": "public",
+      "stratum": "qaoa/width-constrained",
+      "required": true,
+      "family": "qaoa",
+      "n_qubits": 4,
+      "max_width": 2,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": false
+    },
+    {
+      "case_id": "public-spin-direct-feasible-0",
+      "split": "public",
+      "stratum": "spin/direct-feasible",
+      "required": true,
+      "family": "spin",
+      "n_qubits": 4,
+      "max_width": 4,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": true
+    },
+    {
+      "case_id": "public-spin-width-constrained-0",
+      "split": "public",
+      "stratum": "spin/width-constrained",
+      "required": true,
+      "family": "spin",
+      "n_qubits": 4,
+      "max_width": 2,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": false
+    },
+    {
+      "case_id": "public-variational-direct-feasible-0",
+      "split": "public",
+      "stratum": "variational/direct-feasible",
+      "required": true,
+      "family": "variational",
+      "n_qubits": 4,
+      "max_width": 4,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": true
+    },
+    {
+      "case_id": "public-variational-width-constrained-0",
+      "split": "public",
+      "stratum": "variational/width-constrained",
+      "required": true,
+      "family": "variational",
+      "n_qubits": 4,
+      "max_width": 2,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": false
+    },
+    {
+      "case_id": "public-modular-direct-feasible-0",
+      "split": "public",
+      "stratum": "modular/direct-feasible",
+      "required": true,
+      "family": "modular",
+      "n_qubits": 4,
+      "max_width": 4,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": true
+    },
+    {
+      "case_id": "public-modular-width-constrained-0",
+      "split": "public",
+      "stratum": "modular/width-constrained",
+      "required": true,
+      "family": "modular",
+      "n_qubits": 4,
+      "max_width": 2,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "synthetic-public-0",
+        "topology": "line",
+        "one_qubit_error": 0.0004,
+        "two_qubit_error": 0.008,
+        "readout_error": 0.003
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": false
+    },
+    {
+      "case_id": "public-product-zero",
+      "split": "public",
+      "stratum": "product/no-cut-control",
+      "required": true,
+      "family": "product",
+      "n_qubits": 4,
+      "max_width": 4,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "ideal-control",
+        "topology": "line",
+        "one_qubit_error": 0.0,
+        "two_qubit_error": 0.0,
+        "readout_error": 0.0
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": true
+    },
+    {
+      "case_id": "public-product-alternating",
+      "split": "public",
+      "stratum": "product/no-cut-control",
+      "required": true,
+      "family": "product",
+      "n_qubits": 4,
+      "max_width": 4,
+      "shot_budget": 12000,
+      "hardware": {
+        "name": "ideal-control",
+        "topology": "line",
+        "one_qubit_error": 0.0,
+        "two_qubit_error": 0.0,
+        "readout_error": 0.0
+      },
+      "target_names": [
+        "primary",
+        "magnetization_z"
+      ],
+      "direct_feasible": true
+    }
+  ],
+  "modes": [
+    "participant"
+  ],
+  "allocations": [
+    "coefficient"
+  ],
+  "replicates": 2,
+  "sampling_seed": 2026100101,
+  "rows": [
+    {
+      "case_id": "public-qaoa-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 400323547,
+      "status": "infeasible",
+      "reason": "combined targets exceed the global experiment-count cap"
+    },
+    {
+      "case_id": "public-qaoa-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 2836077974,
+      "status": "infeasible",
+      "reason": "combined targets exceed the global experiment-count cap"
+    },
+    {
+      "case_id": "public-qaoa-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 2299099298,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": -0.19360472818961105,
+          "sampling_interval": [
+            -0.8475199496662124,
+            0.42785720988039494
+          ],
+          "sampling_standard_error_approx": 0.03789116239839171,
+          "confidence": 0.975,
+          "physical_shots": 5986,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.11000970797613263,
+          "ideal_reference": -0.22575459744256873,
+          "squared_error": 0.0010336140929822735
+        },
+        "magnetization_z": {
+          "estimate": -0.06069861927113466,
+          "sampling_interval": [
+            -0.8327827624276707,
+            0.7016916055354984
+          ],
+          "sampling_standard_error_approx": 0.0360168796347522,
+          "confidence": 0.975,
+          "physical_shots": 6014,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.12325645799865015,
+          "ideal_reference": 3.469446951953614e-18,
+          "squared_error": 0.0036843223814221606
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.24312224998720922,
+      "plan": {
+        "instance_id": "qaoa-v2-n4-l1-s1097925462-4a00452960ec873e",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 84,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 24000,
+        "targets": {
+          "primary": {
+            "instance_id": "qaoa-v2-n4-l1-s1097925462-4a00452960ec873e::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 36,
+            "physical_shots": 5986,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 11972,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 6.920108414054175,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  3,
+                  2
+                ],
+                "parameters": [
+                  -0.953255649599477
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 6.920108414054175,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.6363140419998672,
+            "shot_allocation_min": 50,
+            "shot_allocation_max": 485,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 6.920108414054175,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 36,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.92608910554329,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 216,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 11996
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.8489915420068428,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5986
+          },
+          "magnetization_z": {
+            "instance_id": "qaoa-v2-n4-l1-s1097925462-4a00452960ec873e::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 6014,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 12028,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 6.920108414054175,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  3,
+                  2
+                ],
+                "parameters": [
+                  -0.953255649599477
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 6.920108414054175,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 2.9332004169991706,
+            "shot_allocation_min": 61,
+            "shot_allocation_max": 224,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 6.920108414054175,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.92608910554329,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.7595415000105277,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6014
+          }
+        },
+        "planning_seconds": 4.570816666004248,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.002358968237202217
+    },
+    {
+      "case_id": "public-qaoa-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 3458000687,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": -0.2782807587443939,
+          "sampling_interval": [
+            -0.9015529842319578,
+            0.3582707681542693
+          ],
+          "sampling_standard_error_approx": 0.0374403687927039,
+          "confidence": 0.975,
+          "physical_shots": 5986,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.11643083300441504,
+          "ideal_reference": -0.22575459744256873,
+          "squared_error": 0.0027589976211053555
+        },
+        "magnetization_z": {
+          "estimate": 0.033010921424300364,
+          "sampling_interval": [
+            -0.7246238685792241,
+            0.7838372961100132
+          ],
+          "sampling_standard_error_approx": 0.03589909361938078,
+          "confidence": 0.975,
+          "physical_shots": 6014,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.15079483299632557,
+          "ideal_reference": 3.469446951953614e-18,
+          "squared_error": 0.0010897209332813324
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.27565612498437986,
+      "plan": {
+        "instance_id": "qaoa-v2-n4-l1-s1097925462-4a00452960ec873e",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 84,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 24000,
+        "targets": {
+          "primary": {
+            "instance_id": "qaoa-v2-n4-l1-s1097925462-4a00452960ec873e::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 36,
+            "physical_shots": 5986,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 11972,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 6.920108414054175,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  3,
+                  2
+                ],
+                "parameters": [
+                  -0.953255649599477
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 6.920108414054175,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.6363140419998672,
+            "shot_allocation_min": 50,
+            "shot_allocation_max": 485,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 6.920108414054175,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 36,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.92608910554329,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 216,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 11996
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.8489915420068428,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5986
+          },
+          "magnetization_z": {
+            "instance_id": "qaoa-v2-n4-l1-s1097925462-4a00452960ec873e::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 6014,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 12028,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 6.920108414054175,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  3,
+                  2
+                ],
+                "parameters": [
+                  -0.953255649599477
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 6.920108414054175,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 2.9332004169991706,
+            "shot_allocation_min": 61,
+            "shot_allocation_max": 224,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 6.920108414054175,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.92608910554329,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.7595415000105277,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6014
+          }
+        },
+        "planning_seconds": 4.570816666004248,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0019243592771933439
+    },
+    {
+      "case_id": "public-spin-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1134850372,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7676140149658027,
+          "sampling_interval": [
+            -1.3363172486046666,
+            2.55248323866452
+          ],
+          "sampling_standard_error_approx": 0.042675888862856254,
+          "confidence": 0.975,
+          "physical_shots": 6056,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 1.1657766250136774,
+          "ideal_reference": 0.7607981780897508,
+          "squared_error": 4.6455632320949156e-05
+        },
+        "magnetization_z": {
+          "estimate": -0.05988264851480202,
+          "sampling_interval": [
+            -1.8879284054545253,
+            1.7910784886336286
+          ],
+          "sampling_standard_error_approx": 0.04440472764209216,
+          "confidence": 0.975,
+          "physical_shots": 5944,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 1.193619541998487,
+          "ideal_reference": -0.01149806246467212,
+          "squared_error": 0.0023410681672424243
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 2.419930333009688,
+      "plan": {
+        "instance_id": "spin-v2-n4-l1-s486364313-99340d32503c99a3",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 576,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 24000,
+        "targets": {
+          "primary": {
+            "instance_id": "spin-v2-n4-l1-s486364313-99340d32503c99a3::target:primary",
+            "strategy": "structured_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 288,
+            "physical_shots": 6056,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 12112,
+            "selected_strategy": "structured_cut",
+            "partition_map": {
+              "0": [
+                0,
+                1
+              ],
+              "1": [
+                2,
+                3
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 4,
+                "gate": "rzz",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": [
+                  -0.5289752186026014
+                ]
+              },
+              {
+                "instruction_index": 7,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  3
+                ],
+                "parameters": [
+                  0.2798025998391887
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 9.728765810971714,
+            "gate_cuts": 2,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.7332765829924028,
+            "shot_allocation_min": 2,
+            "shot_allocation_max": 201,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.728765810971714,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 24000
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.7879017499799374,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6056
+          },
+          "magnetization_z": {
+            "instance_id": "spin-v2-n4-l1-s486364313-99340d32503c99a3::target:magnetization_z",
+            "strategy": "structured_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 288,
+            "physical_shots": 5944,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 11888,
+            "selected_strategy": "structured_cut",
+            "partition_map": {
+              "0": [
+                0,
+                1
+              ],
+              "1": [
+                2,
+                3
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 4,
+                "gate": "rzz",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": [
+                  -0.5289752186026014
+                ]
+              },
+              {
+                "instruction_index": 7,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  3
+                ],
+                "parameters": [
+                  0.2798025998391887
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 9.728765810971714,
+            "gate_cuts": 2,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.820362209022278,
+            "shot_allocation_min": 2,
+            "shot_allocation_max": 201,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.728765810971714,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 24000
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 1.0391428339935374,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5944
+          }
+        },
+        "planning_seconds": 3.5547702080220915,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0011937618997816867
+    },
+    {
+      "case_id": "public-spin-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 2253554018,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7858063732300707,
+          "sampling_interval": [
+            -1.277395064580059,
+            2.6214142429461917
+          ],
+          "sampling_standard_error_approx": 0.04285724505686507,
+          "confidence": 0.975,
+          "physical_shots": 6056,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 1.383954790973803,
+          "ideal_reference": 0.7607981780897508,
+          "squared_error": 0.0006254098241763215
+        },
+        "magnetization_z": {
+          "estimate": -0.04806469500736077,
+          "sampling_interval": [
+            -1.9139577581504779,
+            1.809543652180166
+          ],
+          "sampling_standard_error_approx": 0.04566477698920144,
+          "confidence": 0.975,
+          "physical_shots": 5944,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 1.121479959023418,
+          "ideal_reference": -0.01149806246467212,
+          "squared_error": 0.0013371186155120163
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 2.562864667008398,
+      "plan": {
+        "instance_id": "spin-v2-n4-l1-s486364313-99340d32503c99a3",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 576,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 24000,
+        "targets": {
+          "primary": {
+            "instance_id": "spin-v2-n4-l1-s486364313-99340d32503c99a3::target:primary",
+            "strategy": "structured_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 288,
+            "physical_shots": 6056,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 12112,
+            "selected_strategy": "structured_cut",
+            "partition_map": {
+              "0": [
+                0,
+                1
+              ],
+              "1": [
+                2,
+                3
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 4,
+                "gate": "rzz",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": [
+                  -0.5289752186026014
+                ]
+              },
+              {
+                "instruction_index": 7,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  3
+                ],
+                "parameters": [
+                  0.2798025998391887
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 9.728765810971714,
+            "gate_cuts": 2,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.7332765829924028,
+            "shot_allocation_min": 2,
+            "shot_allocation_max": 201,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.728765810971714,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 24000
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.7879017499799374,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6056
+          },
+          "magnetization_z": {
+            "instance_id": "spin-v2-n4-l1-s486364313-99340d32503c99a3::target:magnetization_z",
+            "strategy": "structured_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 288,
+            "physical_shots": 5944,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 11888,
+            "selected_strategy": "structured_cut",
+            "partition_map": {
+              "0": [
+                0,
+                1
+              ],
+              "1": [
+                2,
+                3
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 4,
+                "gate": "rzz",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": [
+                  -0.5289752186026014
+                ]
+              },
+              {
+                "instruction_index": 7,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  3
+                ],
+                "parameters": [
+                  0.2798025998391887
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 9.728765810971714,
+            "gate_cuts": 2,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.820362209022278,
+            "shot_allocation_min": 2,
+            "shot_allocation_max": 201,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 7,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 120000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 9.728765810971714,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 24000
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 1.0391428339935374,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5944
+          }
+        },
+        "planning_seconds": 3.5547702080220915,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0009812642198441688
+    },
+    {
+      "case_id": "public-spin-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 1582730331,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.778969799442928,
+          "sampling_interval": [
+            -0.017283785856239055,
+            1.3582047671329804
+          ],
+          "sampling_standard_error_approx": 0.02804237269092208,
+          "confidence": 0.975,
+          "physical_shots": 6016,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.13259858399396762,
+          "ideal_reference": 0.7855688623207475,
+          "squared_error": 4.3547630865415756e-05
+        },
+        "magnetization_z": {
+          "estimate": -0.0014313616090678733,
+          "sampling_interval": [
+            -0.6263222372953337,
+            0.6265791162912998
+          ],
+          "sampling_standard_error_approx": 0.03139145483107565,
+          "confidence": 0.975,
+          "physical_shots": 5984,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.13057816599030048,
+          "ideal_reference": -0.00022463431543131435,
+          "squared_error": 1.456190761207414e-06
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.2732588330109138,
+      "plan": {
+        "instance_id": "spin-v2-n4-l1-s558656534-53d0fcf56374082e",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 96,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 24000,
+        "targets": {
+          "primary": {
+            "instance_id": "spin-v2-n4-l1-s558656534-53d0fcf56374082e::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 6016,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 12032,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 4.710106989299583,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  0
+                ],
+                "parameters": [
+                  0.6250515103487138
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 4.710106989299583,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.7118643329886254,
+            "shot_allocation_min": 34,
+            "shot_allocation_max": 310,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 4.710106989299583,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 15.09324722773219,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.8736894999747165,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6016
+          },
+          "magnetization_z": {
+            "instance_id": "spin-v2-n4-l1-s558656534-53d0fcf56374082e::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 5984,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 11968,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 4.710106989299583,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  0
+                ],
+                "parameters": [
+                  0.6250515103487138
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 4.710106989299583,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.6217797079880256,
+            "shot_allocation_min": 34,
+            "shot_allocation_max": 310,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 4.710106989299583,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 15.09324722773219,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.796055625018198,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5984
+          }
+        },
+        "planning_seconds": 3.334833625005558,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 2.2501910813311586e-05
+    },
+    {
+      "case_id": "public-spin-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 2708184601,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.7056611184226129,
+          "sampling_interval": [
+            -0.09838598195300688,
+            1.3057625140455302
+          ],
+          "sampling_standard_error_approx": 0.02827256345957246,
+          "confidence": 0.975,
+          "physical_shots": 6016,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.15920345901395194,
+          "ideal_reference": 0.7855688623207475,
+          "squared_error": 0.006385247534889867
+        },
+        "magnetization_z": {
+          "estimate": -0.028430533212359634,
+          "sampling_interval": [
+            -0.6588448767919395,
+            0.6019838103672202
+          ],
+          "sampling_standard_error_approx": 0.03127187204947648,
+          "confidence": 0.975,
+          "physical_shots": 5984,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.2345106250140816,
+          "ideal_reference": -0.00022463431543131435,
+          "squared_error": 0.0007955727325837422
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.4056344170239754,
+      "plan": {
+        "instance_id": "spin-v2-n4-l1-s558656534-53d0fcf56374082e",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 96,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 24000,
+        "targets": {
+          "primary": {
+            "instance_id": "spin-v2-n4-l1-s558656534-53d0fcf56374082e::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 6016,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 12032,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 4.710106989299583,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  0
+                ],
+                "parameters": [
+                  0.6250515103487138
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 4.710106989299583,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.7118643329886254,
+            "shot_allocation_min": 34,
+            "shot_allocation_max": 310,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 4.710106989299583,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 15.09324722773219,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.8736894999747165,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6016
+          },
+          "magnetization_z": {
+            "instance_id": "spin-v2-n4-l1-s558656534-53d0fcf56374082e::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 5984,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 2,
+            "shot_weighted_two_qubit_gates": 11968,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  5
+                ]
+              ],
+              "sampling_overhead": 4.710106989299583,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 5,
+                "gate": "rzz",
+                "qubits": [
+                  1,
+                  0
+                ],
+                "parameters": [
+                  0.6250515103487138
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 4.710106989299583,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.6217797079880256,
+            "shot_allocation_min": 34,
+            "shot_allocation_max": 310,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 4.710106989299583,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 24000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 15.09324722773219,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.796055625018198,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5984
+          }
+        },
+        "planning_seconds": 3.334833625005558,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0035904101337368047
+    },
+    {
+      "case_id": "public-variational-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 3059451271,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.4019433821020581,
+          "sampling_interval": [
+            0.2535389322293581,
+            0.5476355302795259
+          ],
+          "sampling_standard_error_approx": 0.011334022219154725,
+          "confidence": 0.975,
+          "physical_shots": 6008,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.053780000016558915,
+          "ideal_reference": 0.4030121857538805,
+          "squared_error": 1.1423412461488573e-06
+        },
+        "magnetization_z": {
+          "estimate": 0.5560747663551402,
+          "sampling_interval": [
+            0.4683173555840148,
+            0.6438321771262656
+          ],
+          "sampling_standard_error_approx": 0.010369226182104065,
+          "confidence": 0.975,
+          "physical_shots": 5992,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.03004233297542669,
+          "ideal_reference": 0.5880012536104159,
+          "squared_error": 0.0010193005884612813
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.08711895800661296,
+      "plan": {
+        "instance_id": "variational-v2-n4-l1-s1791781649-5cd2d2ed6c2385c4",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 15,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 72000,
+        "targets": {
+          "primary": {
+            "instance_id": "variational-v2-n4-l1-s1791781649-5cd2d2ed6c2385c4::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 11,
+            "physical_shots": 6008,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 6,
+            "shot_weighted_two_qubit_gates": 36048,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 2.812866958003724,
+            "shot_allocation_min": 142,
+            "shot_allocation_max": 1508,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 11,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 11,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 792,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 5988
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.1968434170121327,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6008
+          },
+          "magnetization_z": {
+            "instance_id": "variational-v2-n4-l1-s1791781649-5cd2d2ed6c2385c4::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 5992,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 6,
+            "shot_weighted_two_qubit_gates": 35952,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 1.4972204999940004,
+            "shot_allocation_min": 1498,
+            "shot_allocation_max": 1498,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 288,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 5988
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.06267004099208862,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5992
+          }
+        },
+        "planning_seconds": 4.311658000020543,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0005102214648537151
+    },
+    {
+      "case_id": "public-variational-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 1849890034,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.3976212847801516,
+          "sampling_interval": [
+            0.2492168349074516,
+            0.5424352632722917
+          ],
+          "sampling_standard_error_approx": 0.01128190342836832,
+          "confidence": 0.975,
+          "physical_shots": 6008,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.06796733400551602,
+          "ideal_reference": 0.4030121857538805,
+          "squared_error": 2.906181330855128e-05
+        },
+        "magnetization_z": {
+          "estimate": 0.5410547396528705,
+          "sampling_interval": [
+            0.4532973288817451,
+            0.6288121504239959
+          ],
+          "sampling_standard_error_approx": 0.010479706632744681,
+          "confidence": 0.975,
+          "physical_shots": 5992,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.027851375023601577,
+          "ideal_reference": 0.5880012536104159,
+          "squared_error": 0.002203975172766
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.09936870899400674,
+      "plan": {
+        "instance_id": "variational-v2-n4-l1-s1791781649-5cd2d2ed6c2385c4",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 15,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 72000,
+        "targets": {
+          "primary": {
+            "instance_id": "variational-v2-n4-l1-s1791781649-5cd2d2ed6c2385c4::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 11,
+            "physical_shots": 6008,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 6,
+            "shot_weighted_two_qubit_gates": 36048,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 2.812866958003724,
+            "shot_allocation_min": 142,
+            "shot_allocation_max": 1508,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 11,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 11,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 792,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 5988
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.1968434170121327,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6008
+          },
+          "magnetization_z": {
+            "instance_id": "variational-v2-n4-l1-s1791781649-5cd2d2ed6c2385c4::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 5992,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 6,
+            "shot_weighted_two_qubit_gates": 35952,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 1.4972204999940004,
+            "shot_allocation_min": 1498,
+            "shot_allocation_max": 1498,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 6,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 72000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 288,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 5988
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.06267004099208862,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5992
+          }
+        },
+        "planning_seconds": 4.311658000020543,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0011165184930372754
+    },
+    {
+      "case_id": "public-variational-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 4001979996,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.4537546349423289,
+          "sampling_interval": [
+            -1.2611098573524546,
+            1.9157115395949205
+          ],
+          "sampling_standard_error_approx": 0.0426777933790747,
+          "confidence": 0.975,
+          "physical_shots": 6096,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.29582916700746864,
+          "ideal_reference": 0.47892226256005194,
+          "squared_error": 0.000633409479904374
+        },
+        "magnetization_z": {
+          "estimate": 0.7513880626611142,
+          "sampling_interval": [
+            -0.45082561967638274,
+            1.7070423184392591
+          ],
+          "sampling_standard_error_approx": 0.04182675045514229,
+          "confidence": 0.975,
+          "physical_shots": 5904,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.1250690000015311,
+          "ideal_reference": 0.7496163203190078,
+          "squared_error": 3.1390709268127403e-06
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.4335197500186041,
+      "plan": {
+        "instance_id": "variational-v2-n4-l1-s471400315-6cc8a0a55b011312",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 180,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 12000,
+        "targets": {
+          "primary": {
+            "instance_id": "variational-v2-n4-l1-s471400315-6cc8a0a55b011312::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 132,
+            "physical_shots": 6096,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 6096,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 9.0,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "cx",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": []
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 9.0,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.8256222079799045,
+            "shot_allocation_min": 6,
+            "shot_allocation_max": 92,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 9.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 132,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              },
+              {
+                "strategy": "structured_cut",
+                "reason": "pre-generation experiment-count cap exceeded"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 1.1683501660008915,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6096
+          },
+          "magnetization_z": {
+            "instance_id": "variational-v2-n4-l1-s471400315-6cc8a0a55b011312::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 5904,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 5904,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 9.0,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "cx",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": []
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 9.0,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 3.6793302909936756,
+            "shot_allocation_min": 123,
+            "shot_allocation_max": 123,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 9.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 729.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 1728,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 1.0808099579880945,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5904
+          }
+        },
+        "planning_seconds": 5.506508958002087,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.00031827427541559334
+    },
+    {
+      "case_id": "public-variational-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 2650027882,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.4612578819085969,
+          "sampling_interval": [
+            -1.2724087861094453,
+            1.919874968329546
+          ],
+          "sampling_standard_error_approx": 0.04378593987551863,
+          "confidence": 0.975,
+          "physical_shots": 6096,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.374698958999943,
+          "ideal_reference": 0.47892226256005194,
+          "squared_error": 0.00031203034379949905
+        },
+        "magnetization_z": {
+          "estimate": 0.7145052548086455,
+          "sampling_interval": [
+            -0.4903669493595886,
+            1.694444778895696
+          ],
+          "sampling_standard_error_approx": 0.04304224162380286,
+          "confidence": 0.975,
+          "physical_shots": 5904,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.13787587499246,
+          "ideal_reference": 0.7496163203190078,
+          "squared_error": 0.0012327869212729573
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.5251688749995083,
+      "plan": {
+        "instance_id": "variational-v2-n4-l1-s471400315-6cc8a0a55b011312",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 180,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 12000,
+        "targets": {
+          "primary": {
+            "instance_id": "variational-v2-n4-l1-s471400315-6cc8a0a55b011312::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 132,
+            "physical_shots": 6096,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 6096,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 9.0,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "cx",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": []
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 9.0,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.8256222079799045,
+            "shot_allocation_min": 6,
+            "shot_allocation_max": 92,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 9.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 132,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              },
+              {
+                "strategy": "structured_cut",
+                "reason": "pre-generation experiment-count cap exceeded"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 1.1683501660008915,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6096
+          },
+          "magnetization_z": {
+            "instance_id": "variational-v2-n4-l1-s471400315-6cc8a0a55b011312::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 5904,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 5904,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 9.0,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "cx",
+                "qubits": [
+                  2,
+                  0
+                ],
+                "parameters": []
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 9.0,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 3.6793302909936756,
+            "shot_allocation_min": 123,
+            "shot_allocation_max": 123,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 9.0,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 729.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 1728,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 1.0808099579880945,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5904
+          }
+        },
+        "planning_seconds": 5.506508958002087,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0007724086325362282
+    },
+    {
+      "case_id": "public-modular-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 298050920,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.49641487410371854,
+          "sampling_interval": [
+            0.4581865305872215,
+            0.5346432176202156
+          ],
+          "sampling_standard_error_approx": 0.011210671920303915,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.01784991699969396,
+          "ideal_reference": 0.5211558414859087,
+          "squared_error": 0.0006121154670065952
+        },
+        "magnetization_z": {
+          "estimate": 0.7691356873195647,
+          "sampling_interval": [
+            0.6814587147689171,
+            0.8468872482094394
+          ],
+          "sampling_standard_error_approx": 0.007973576616273105,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.03590570800588466,
+          "ideal_reference": 0.7783184320364547,
+          "squared_error": 8.43228005355704e-05
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.05680512500111945,
+      "plan": {
+        "instance_id": "modular-v2-n4-l1-s2028611840-1d5a23771f1f6016",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 5,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 48000,
+        "targets": {
+          "primary": {
+            "instance_id": "modular-v2-n4-l1-s2028611840-1d5a23771f1f6016::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 1,
+            "physical_shots": 5997,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 4,
+            "shot_weighted_two_qubit_gates": 23988,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 2.284281833010027,
+            "shot_allocation_min": 5997,
+            "shot_allocation_max": 5997,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 1,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 1,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 129.4280145218658,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 432,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.02538479201029986,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5997
+          },
+          "magnetization_z": {
+            "instance_id": "modular-v2-n4-l1-s2028611840-1d5a23771f1f6016::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6003,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 4,
+            "shot_weighted_two_qubit_gates": 24012,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 7.063616792001994,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1501,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 129.4280145218658,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 1728,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.04240954198758118,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6003
+          }
+        },
+        "planning_seconds": 9.350868708977941,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0003482191337710828
+    },
+    {
+      "case_id": "public-modular-direct-feasible-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 3221246374,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.4914123728530932,
+          "sampling_interval": [
+            0.4531840293365962,
+            0.5296407163695902
+          ],
+          "sampling_standard_error_approx": 0.011247369270699619,
+          "confidence": 0.975,
+          "physical_shots": 5997,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.023113375005777925,
+          "ideal_reference": 0.5211558414859087,
+          "squared_error": 0.0008846739263112772
+        },
+        "magnetization_z": {
+          "estimate": 0.7501465689540306,
+          "sampling_interval": [
+            0.662469596403383,
+            0.8278981298439053
+          ],
+          "sampling_standard_error_approx": 0.008207345996244323,
+          "confidence": 0.975,
+          "physical_shots": 6003,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.03997787498519756,
+          "ideal_reference": 0.7783184320364547,
+          "squared_error": 0.000793653869534846
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.06575849998625927,
+      "plan": {
+        "instance_id": "modular-v2-n4-l1-s2028611840-1d5a23771f1f6016",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 5,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 48000,
+        "targets": {
+          "primary": {
+            "instance_id": "modular-v2-n4-l1-s2028611840-1d5a23771f1f6016::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 1,
+            "physical_shots": 5997,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 4,
+            "shot_weighted_two_qubit_gates": 23988,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 2.284281833010027,
+            "shot_allocation_min": 5997,
+            "shot_allocation_max": 5997,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 1,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 1,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 129.4280145218658,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 432,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.02538479201029986,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5997
+          },
+          "magnetization_z": {
+            "instance_id": "modular-v2-n4-l1-s2028611840-1d5a23771f1f6016::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6003,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 4,
+            "shot_weighted_two_qubit_gates": 24012,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 7.063616792001994,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1501,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 4,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 48000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 129.4280145218658,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 1728,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.04240954198758118,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6003
+          }
+        },
+        "planning_seconds": 9.350868708977941,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0008391638979230616
+    },
+    {
+      "case_id": "public-modular-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 3341468893,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.5883065804001161,
+          "sampling_interval": [
+            0.3181865937601373,
+            0.8699133924163542
+          ],
+          "sampling_standard_error_approx": 0.019008042445490748,
+          "confidence": 0.975,
+          "physical_shots": 5966,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.04278841699124314,
+          "ideal_reference": 0.6008656954493994,
+          "squared_error": 0.0001577313708211345
+        },
+        "magnetization_z": {
+          "estimate": 0.7329014054335027,
+          "sampling_interval": [
+            0.23922034008645043,
+            1.1078656604725543
+          ],
+          "sampling_standard_error_approx": 0.016826932674189683,
+          "confidence": 0.975,
+          "physical_shots": 6034,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.12609562498982996,
+          "ideal_reference": 0.7374036887196055,
+          "squared_error": 2.027055478832066e-05
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.17701666700304486,
+      "plan": {
+        "instance_id": "modular-v2-n4-l1-s589511239-58b1fd3eb35d8a12",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 60,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 12000,
+        "targets": {
+          "primary": {
+            "instance_id": "modular-v2-n4-l1-s589511239-58b1fd3eb35d8a12::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 12,
+            "physical_shots": 5966,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 5966,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 2.1476809299697788,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "crz",
+                "qubits": [
+                  0,
+                  1
+                ],
+                "parameters": [
+                  0.4698055055530111
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 2.1476809299697788,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.3205155839968938,
+            "shot_allocation_min": 30,
+            "shot_allocation_max": 2001,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 2.1476809299697788,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 12,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 72,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12024
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.8229893329844344,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5966
+          },
+          "magnetization_z": {
+            "instance_id": "modular-v2-n4-l1-s589511239-58b1fd3eb35d8a12::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 6034,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 6034,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 2.1476809299697788,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "crz",
+                "qubits": [
+                  0,
+                  1
+                ],
+                "parameters": [
+                  0.4698055055530111
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 2.1476809299697788,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 3.2267530000244733,
+            "shot_allocation_min": 9,
+            "shot_allocation_max": 502,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 2.1476809299697788,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12024
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.9003664169867989,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6034
+          }
+        },
+        "planning_seconds": 4.5487364159780554,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 8.900096280472758e-05
+    },
+    {
+      "case_id": "public-modular-width-constrained-0",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 3134585036,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.6023866153390444,
+          "sampling_interval": [
+            0.327460308000621,
+            0.8814288985523367
+          ],
+          "sampling_standard_error_approx": 0.018887677005442815,
+          "confidence": 0.975,
+          "physical_shots": 5966,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.0396991660236381,
+          "ideal_reference": 0.6008656954493994,
+          "squared_error": 2.313197310717693e-06
+        },
+        "magnetization_z": {
+          "estimate": 0.7274044751537349,
+          "sampling_interval": [
+            0.23375398227433983,
+            1.101874039980513
+          ],
+          "sampling_standard_error_approx": 0.0172583438370991,
+          "confidence": 0.975,
+          "physical_shots": 6034,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.1281497500021942,
+          "ideal_reference": 0.7374036887196055,
+          "squared_error": 9.998427193589134e-05
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.17646224997588433,
+      "plan": {
+        "instance_id": "modular-v2-n4-l1-s589511239-58b1fd3eb35d8a12",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 60,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 2,
+        "shot_weighted_two_qubit_gates": 12000,
+        "targets": {
+          "primary": {
+            "instance_id": "modular-v2-n4-l1-s589511239-58b1fd3eb35d8a12::target:primary",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 12,
+            "physical_shots": 5966,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 5966,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 2.1476809299697788,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "crz",
+                "qubits": [
+                  0,
+                  1
+                ],
+                "parameters": [
+                  0.4698055055530111
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 2.1476809299697788,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 1.3205155839968938,
+            "shot_allocation_min": 30,
+            "shot_allocation_max": 2001,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 2.1476809299697788,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 12,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 72,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12024
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.8229893329844344,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 5966
+          },
+          "magnetization_z": {
+            "instance_id": "modular-v2-n4-l1-s589511239-58b1fd3eb35d8a12::target:magnetization_z",
+            "strategy": "auto_cut",
+            "decision": "cut",
+            "allocation": "coefficient",
+            "experiments": 48,
+            "physical_shots": 6034,
+            "maximum_experiment_width": 2,
+            "maximum_two_qubit_depth": 1,
+            "shot_weighted_two_qubit_gates": 6034,
+            "selected_strategy": "auto_cut",
+            "automatic_finder": {
+              "cuts": [
+                [
+                  "Gate Cut",
+                  9
+                ]
+              ],
+              "sampling_overhead": 2.1476809299697788,
+              "minimum_reached": true
+            },
+            "partition_map": {
+              "0": [
+                0,
+                3
+              ],
+              "1": [
+                1,
+                2
+              ]
+            },
+            "cut_locations": [
+              {
+                "instruction_index": 9,
+                "gate": "crz",
+                "qubits": [
+                  0,
+                  1
+                ],
+                "parameters": [
+                  0.4698055055530111
+                ]
+              }
+            ],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "maximum_qpd_overhead": 2.1476809299697788,
+            "gate_cuts": 1,
+            "logical_fragment_widths": [
+              2
+            ],
+            "planning_seconds": 3.2267530000244733,
+            "shot_allocation_min": 9,
+            "shot_allocation_max": 502,
+            "candidate_features": [
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 2.1476809299697788,
+                "maximum_two_qubit_depth": 1,
+                "experiments": 48,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12000
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 81.0,
+                "maximum_two_qubit_depth": 2,
+                "experiments": 288,
+                "maximum_experiment_width": 2,
+                "shot_weighted_two_qubit_gates": 12024
+              }
+            ],
+            "rejected_candidates": [
+              {
+                "strategy": "direct",
+                "reason": "direct circuit exceeds maximum experiment width"
+              }
+            ],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.9003664169867989,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6034
+          }
+        },
+        "planning_seconds": 4.5487364159780554,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 5.1148734623304515e-05
+    },
+    {
+      "case_id": "public-product-zero",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 2906340310,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 1.0,
+          "sampling_interval": [
+            0.9123011136840475,
+            1.0
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.010691500006942078,
+          "ideal_reference": 1.0,
+          "squared_error": 0.0
+        },
+        "magnetization_z": {
+          "estimate": 1.0,
+          "sampling_interval": [
+            0.9123011136840475,
+            1.0
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.011754582985304296,
+          "ideal_reference": 1.0,
+          "squared_error": 0.0
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.023253457999089733,
+      "plan": {
+        "instance_id": "product-v2-n4-l1-s1095732732-7c75002ec0daa7d8",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 8,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 0,
+        "targets": {
+          "primary": {
+            "instance_id": "product-v2-n4-l1-s1095732732-7c75002ec0daa7d8::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.9187087090103887,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.039549084001919255,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          },
+          "magnetization_z": {
+            "instance_id": "product-v2-n4-l1-s1095732732-7c75002ec0daa7d8::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.9178332909941673,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.04254258400760591,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          }
+        },
+        "planning_seconds": 1.8373668749991339,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0
+    },
+    {
+      "case_id": "public-product-zero",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 2116184843,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 1.0,
+          "sampling_interval": [
+            0.9123011136840475,
+            1.0
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.010447916982229799,
+          "ideal_reference": 1.0,
+          "squared_error": 0.0
+        },
+        "magnetization_z": {
+          "estimate": 1.0,
+          "sampling_interval": [
+            0.9123011136840475,
+            1.0
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.01226733301882632,
+          "ideal_reference": 1.0,
+          "squared_error": 0.0
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.0239786249876488,
+      "plan": {
+        "instance_id": "product-v2-n4-l1-s1095732732-7c75002ec0daa7d8",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 8,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 0,
+        "targets": {
+          "primary": {
+            "instance_id": "product-v2-n4-l1-s1095732732-7c75002ec0daa7d8::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.9187087090103887,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.039549084001919255,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          },
+          "magnetization_z": {
+            "instance_id": "product-v2-n4-l1-s1095732732-7c75002ec0daa7d8::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.9178332909941673,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.04254258400760591,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          }
+        },
+        "planning_seconds": 1.8373668749991339,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0
+    },
+    {
+      "case_id": "public-product-alternating",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 0,
+      "sampling_seed": 655422080,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.0,
+          "sampling_interval": [
+            -0.04384944315797623,
+            0.04384944315797623
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.011507166986120865,
+          "ideal_reference": 0.0,
+          "squared_error": 0.0
+        },
+        "magnetization_z": {
+          "estimate": 0.0,
+          "sampling_interval": [
+            -0.04384944315797623,
+            0.04384944315797623
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.011952958011534065,
+          "ideal_reference": 0.0,
+          "squared_error": 0.0
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.024489875009749085,
+      "plan": {
+        "instance_id": "product-v2-n4-l1-s513216027-f1dce81943b708cb",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 8,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 0,
+        "targets": {
+          "primary": {
+            "instance_id": "product-v2-n4-l1-s513216027-f1dce81943b708cb::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.9133755840011872,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.045403084019199014,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          },
+          "magnetization_z": {
+            "instance_id": "product-v2-n4-l1-s513216027-f1dce81943b708cb::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.8565141669823788,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.026281499973265454,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          }
+        },
+        "planning_seconds": 1.7706809170194902,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0
+    },
+    {
+      "case_id": "public-product-alternating",
+      "mode": "participant",
+      "allocation": "coefficient",
+      "replicate": 1,
+      "sampling_seed": 833553172,
+      "status": "ok",
+      "targets": {
+        "primary": {
+          "estimate": 0.0,
+          "sampling_interval": [
+            -0.04384944315797623,
+            0.04384944315797623
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.010762958001578227,
+          "ideal_reference": 0.0,
+          "squared_error": 0.0
+        },
+        "magnetization_z": {
+          "estimate": 0.0,
+          "sampling_interval": [
+            -0.04384944315797623,
+            0.04384944315797623
+          ],
+          "sampling_standard_error_approx": 0.0,
+          "confidence": 0.975,
+          "physical_shots": 6000,
+          "qiskit_reconstruction_agrees": true,
+          "execution_seconds": 0.014929708006093279,
+          "ideal_reference": 0.0,
+          "squared_error": 0.0
+        }
+      },
+      "physical_shots": 12000,
+      "shot_budget": 12000,
+      "confidence": 0.95,
+      "target_confidence": 0.975,
+      "execution_seconds": 0.02763220900669694,
+      "plan": {
+        "instance_id": "product-v2-n4-l1-s513216027-f1dce81943b708cb",
+        "strategy": "participant",
+        "allocation": "coefficient",
+        "target_count": 2,
+        "experiments": 8,
+        "physical_shots": 12000,
+        "maximum_experiment_width": 4,
+        "shot_weighted_two_qubit_gates": 0,
+        "targets": {
+          "primary": {
+            "instance_id": "product-v2-n4-l1-s513216027-f1dce81943b708cb::target:primary",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.9133755840011872,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.045403084019199014,
+            "bundle_target": "primary",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          },
+          "magnetization_z": {
+            "instance_id": "product-v2-n4-l1-s513216027-f1dce81943b708cb::target:magnetization_z",
+            "strategy": "direct",
+            "decision": "direct_or_factorized",
+            "allocation": "coefficient",
+            "experiments": 4,
+            "physical_shots": 6000,
+            "maximum_experiment_width": 4,
+            "maximum_two_qubit_depth": 0,
+            "shot_weighted_two_qubit_gates": 0,
+            "selected_strategy": "direct",
+            "partition_map": {
+              "0": [
+                0,
+                1,
+                2,
+                3
+              ]
+            },
+            "cut_locations": [],
+            "mapping_policy": "Qiskit optimization_level=3, seeded connectivity-aware layout",
+            "topology": "line",
+            "physical_edges": [
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                2
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ],
+              [
+                3,
+                2
+              ]
+            ],
+            "maximum_qpd_overhead": 1.0,
+            "gate_cuts": 0,
+            "logical_fragment_widths": [
+              4
+            ],
+            "planning_seconds": 0.8565141669823788,
+            "shot_allocation_min": 1500,
+            "shot_allocation_max": 1500,
+            "candidate_features": [
+              {
+                "strategy": "direct",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 4,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "auto_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 16,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              },
+              {
+                "strategy": "structured_cut",
+                "maximum_qpd_overhead": 1.0,
+                "maximum_two_qubit_depth": 0,
+                "experiments": 8,
+                "maximum_experiment_width": 4,
+                "shot_weighted_two_qubit_gates": 0
+              }
+            ],
+            "rejected_candidates": [],
+            "participant_hook": "wqcc_planner.participant.select_candidate",
+            "chosen_candidate_planning_seconds": 0.026281499973265454,
+            "bundle_target": "magnetization_z",
+            "allocation_scope": "all targets jointly",
+            "shared_physical_shot_budget": 12000,
+            "allocated_target_shots": 6000
+          }
+        },
+        "planning_seconds": 1.7706809170194902,
+        "shared_physical_shot_budget": 12000,
+        "max_experiments": 2048,
+        "measurement_reuse_across_targets": false,
+        "allocation_scope": "all targets jointly"
+      },
+      "mse": 0.0
+    }
+  ],
+  "resource_rule": "One total physical-shot allowance per case/method/repetition, shared across targets.",
+  "uncertainty_target": "Noisy reconstructed estimand; excludes bias relative to ideal circuit."
+}

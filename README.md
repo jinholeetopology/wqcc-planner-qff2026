@@ -1,0 +1,89 @@
+# When does a physical-edge error model help a circuit-cutting planner?
+
+**QuantumGrad WQCC Planner · Beyond track.** At the same 12,000-shot budget, weighting compiled CX gates by physical connection increased the six-qubit validation error by **25.8%** relative to the official starter. The effect came from a single modular circuit. Across the validation and noise-sensitivity studies, replacing individual connection rates with their topology-wide mean gave exactly the same decisions on all 52 observable targets.
+
+## Which policy to use on the native modular family
+
+For feasible six- and eight-qubit graph cuts, the hackathon default measures magnetization jointly and uses zero pilot shots. On infeasibility it runs the two targets directly on the same bitstrings. Each request spends exactly 12,000 shots across both targets.
+
+| Mean MSE reduction on the independent modular archive | 6 qubits (1,024 circuits) | 8 qubits (256 circuits) |
+| --- | ---: | ---: |
+| Separate to joint magnetization at the same cut | 3.97% | 0.94% |
+| Shared direct execution to the no-pilot joint policy | 31.92% | 19.50% |
+
+A fixed 8% contribution from direct endpoint parity lowered MSE by another 0.385% on 512 fresh six-qubit circuits with the inherited joint ledger. A second experiment supported shifting some magnetization shots back to the fragments at both widths. The optional combined policy implements both refinements. Neither the 8% blend nor the decision to cut transferred across every synthetic channel or circuit family tested. The IQM calibration-block comparison is prospective. [One-page results](research/wider/review3/review-brief.pdf) · [English manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Data, code and hardware protocol](research/wider/review3/README.md)
+
+```sh
+.venv/bin/python research/wider/review3-control/serve.py --width 6 --seed 395108635
+.venv/bin/python research/wider/review3-control/serve.py --width 6 --seed 395108635 --policy combined
+```
+
+## Completed official workbooks
+
+1. [Cut a gate and reconstruct a correlation](01_cut_and_reconstruct.ipynb). Eight exercises cover signed reconstruction, local measurements, total shots, uncertainty and an empirical comparison. The 12 width-four requests spent 144,000 simulated shots. Over four repeats the RMSE was 0.00311 for direct, 0.01314 for equal-allocation cutting and 0.02605 for coefficient-allocation cutting.
+2. [Share one budget across observables](02_workloads_and_shared_budget.ipynb). Seven exercises include a new seeded ring, a zero-shot constant target and an executed budget comparison. Doubling the shared budget lowered RMSE in three of four method/target combinations. Direct execution's mean-Z RMSE rose from 0.02269 to 0.02831 across three repeats.
+3. [Improve and evaluate the planner](03_improve_and_evaluate.ipynb). Eight exercises implement the workbook proxy, check empty pools and ties, compare against the original direct-first rule through the participant entry point, and report coverage on the public development suite. The independent validation of the new physical-edge rule is below.
+
+## Comparison design
+
+The official planner constructs direct, automatic-cut and structured-cut candidates for each observable. It then allocates measurements across the two selected plans. The experimental change affects candidate ranking. Candidate generation, width limits, compilation, signed reconstruction and the final coefficient-based shot allocator are shared across policies.
+
+The workbook proxy adds a sampling cost, maximum squared quasiprobability coefficient norm divided by the provisional target budget, to a squared two-qubit noise exposure. The workbook uses the nominal two-qubit error parameter times the shot-weighted mean two-qubit gate count. Our rule instead counts each compiled native CX on physical wires `a,b`, weights it by the synthetic Aer parameter `p₂ × [1 + 0.1(a+b)]`, and averages the result using each experiment's provisional shots. A fourth control applies the mean rate over all allowed physical connections to every CX. The scoring formula ranks execution plans and has no fitted parameters. The independent measurements supply its accuracy assessment. [Selector implementation](python/wqcc_planner/participant.py)
+
+The [frozen design](benchmark/results/design.json) records the policy and runner hashes, simulation environment, seeds, limits and evaluation criteria. Each case uses two observables, **12,000 shots total** per policy and repetition, and five paired measurement seeds. Policies receive the same compiled candidate pool. When two policies choose identical plans, the benchmark reuses the same seeded measurement record. It computes ideal answers after selection. The validation uses a fresh seed with the official six-qubit generator, four circuit families, width-constrained and direct-feasible cases, and two product-state controls. The four-qubit sensitivity study holds four circuits fixed and varies each circuit's base CX noise over 0.002, 0.006, 0.012 and 0.024.
+
+## Measured results
+
+| Selection rule | Six-qubit validation, 10 cases | Four-qubit noise sweep, 16 conditions |
+|---|---:|---:|
+| Official starter, direct first | **0.046173** | **0.028786** |
+| Workbook 3, nominal two-qubit error | **0.046173** | 0.030063 |
+| Uniform mean over the physical connections | 0.058088 | 0.031254 |
+| Error specific to each physical connection | 0.058088 | 0.031254 |
+
+Values are official macro RMSE against the ideal circuit expectation, with equal weight per required stratum. Lower is better. Every rule completed every required case. The 16 conditions in the noise sweep come from four distinct circuits. [Validation case comparisons](benchmark/results/validation/paired-cases.csv) · [Noise-sweep case comparisons](benchmark/results/noise-sweep/paired-cases.csv)
+
+![Validation macro RMSE and shot allocation on the modular case](benchmark/results/validation/comparison.png)
+
+**The modular counterexample.** On the only six-qubit case where the choice changed, the starter measured the endpoint correlation and mean magnetization directly. It needed 7 settings and assigned them 5,995 and 6,005 shots respectively. The edge rule cut three gates for the correlation and kept the magnetization circuit direct. The bundle now needed 654 settings and assigned 11,700 and 300 shots. The primary target's squared coefficient norm reached 147.36. Both target RMSEs increased, taking case RMSE from **0.07305 to 0.12852**. The selector scores each target before the allocator sets the final shared budget. This example shows a cost that the provisional ranking missed. [Exact plans and five paired records](benchmark/results/validation/cases/validation-modular-direct-feasible-0.json)
+
+**Scope.** On the six-qubit set the edge rule tied the workbook proxy in nine cases and lost one. In the four-qubit sweep it tied in fifteen conditions and lost one. Against the direct-first starter in that sweep it won five, tied three and lost eight. For the six-qubit set, single-repeat macro RMSE differences versus the workbook proxy ranged from −0.00439 to +0.02594. Five paired repeats characterize variation on these fixed examples. The local noise model, small circuit family sample and candidate sets limit transfer to other hardware. A next experiment would score the *complete two-observable bundle after shot allocation*, freeze that rule, then compare on fresh circuits with independently varied edge noise. [Verification and shot accounting](benchmark/results/audit.json)
+
+## Finite-budget analysis and follow-up
+
+On the archived modular circuit at 12,000 shots, cutting reduced endpoint bias but increased its sampling variance by a factor of 133. For the original estimator with disjoint fragment records, even the best integer allocation using the model's exact fragment means left the cut with higher expected error. In a separate study of eight new four-qubit circuits under two matched hotspot locations, the joint edge selector reduced population root risk from 0.049316 to 0.045860 relative to the original edge rule. Direct-first achieved 0.041468. The research note gives the variance proofs, budget crossovers and held-out comparisons, together with three open conjectures. [English PDF](research/fixed-budget-wqcc.pdf) · [TeX](research/fixed-budget-wqcc.tex) · [Joint selector](benchmark/joint_selector.py) · [Finite-shot and model results](benchmark/results/followup)
+
+## Observable bias, shared records and calibrated switching
+
+The expanded study tests three ways of choosing or estimating a cut. At 12,000 shots, pooling equivalent physical measurements and reallocating across their classes lowered the archived six-qubit cut's mean squared error to 0.004412, compared with 0.004823 for shared direct measurement. Across four new modular circuits the pooled policy with direct fallback averaged 0.005393 versus 0.005386 for direct. On a separate, matched four-qubit panel, direct, model-based selection and statistically calibrated selection had root risks of 0.045465, 0.037797 and 0.039437 respectively. The study gives exact mixed-mask covariance and budget-window results, with a Lean check for a two-crossing example. [Expanded English PDF](research/fixed-budget-wqcc-expanded.pdf) · [Self-contained TeX](research/fixed-budget-wqcc-expanded.tex) · [Experiment code and data](research/extension) · [Additional papers and English notes](references/extension/README.md)
+
+## Transfers to six and eight qubits
+
+Section 8 of the research manuscript tests why two feasible six-qubit cuts had opposite finite-shot outcomes and two more failed the recipe cap. Pairing interacting wires cut the mean two-target MSE by 21.8% and 13.7% on two new 24-circuit cohorts, retaining direct fallbacks in the averages. A controlled line experiment isolates the effect of moving a noisy CX from the cut boundary into a module and changing preparation angles. The study includes a separate independently drawn confirmation, finite-shot Aer counts, exact graph eligibility, an observable-based selection certificate and rational Lean checks. [English manuscript](research/fixed-budget-wqcc-expanded.pdf) · [TeX](research/fixed-budget-wqcc-expanded.tex) · [Wider experiments and data](research/wider/README.md)
+
+## Paid pilot selection at six and eight qubits
+
+Section 8.7 traces the 11 six-qubit cut losses to the endpoint and magnetization separately. A frozen 256-shot parity pilot on 256 new circuits per width raised mean MSE by 0.354% at six qubits and 0.016% at eight relative to graph matching. Both paired intervals included zero. The analysis also tests joint magnetization readout under the same budget. [English manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Self-contained TeX](research/fixed-budget-wqcc-expanded.tex) · [Experiments, raw records and Lean checks](research/wider/pilot/README.md)
+
+The independent replication drew 1,024 six-qubit and 256 eight-qubit circuits. Joint magnetization reduced mean MSE by 3.97% and 0.94%, respectively. At six qubits the 162-count direct-return threshold lowered the observed mean by another 0.23%. The family-adjusted interval for the pilot included zero. [Independent replication in Section 8.8](research/wider/joint-confirmation/README.md)
+
+## Reproduce
+
+Run from this folder with Python 3.12. The completed notebooks contain their outputs. To regenerate them, select the project kernel in JupyterLab and restart and run all cells in notebooks 01, 02 and 03 in order. Notebook 3 writes a fresh timestamped development run. The replay below writes its independent benchmark to a new folder.
+
+```sh
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r python/requirements.txt
+.venv/bin/python python/check_environment.py
+.venv/bin/python -m jupyterlab
+```
+
+```sh
+PYTHONPATH=python .venv/bin/python -m unittest discover -s python/tests
+.venv/bin/python benchmark/compare.py --output benchmark/replay
+.venv/bin/python benchmark/audit.py --output benchmark/replay
+```
+
+The official workbooks and simulator are supplied by UW–Madison WQCC through [QuantumGrad's published materials](https://github.com/quantumgrad/Qiskit-Fall-Fest-2026/blob/e6d8a048e62ee5280077e6a6ab6e9c94c038e691/QFF26-hackathon-prompts/WQCC%20Planner%20Materials.zip). The source ZIP SHA-256 is `9c031bbae350f21bc6bdadc56665e2e150e422a956dff31b9a002469adce3920`. All reported measurements used the local Aer simulator.
+
+**AI assistance.** OpenAI Codex proposed the physical-edge hypothesis based on the participant's prior research. At the participant's request, Codex implemented the exercise solutions, selectors, comparison runner and checks, ran the simulations, and drafted the analysis. The benchmark uses the supplied synthetic circuits and profiles. Its plan choices and results come from these executions.

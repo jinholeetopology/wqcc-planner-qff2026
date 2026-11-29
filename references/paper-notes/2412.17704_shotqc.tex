@@ -1,0 +1,57 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - Enhanced Quantum Circuit Cutting Framework for Sampling Overhead Reduction},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2024\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright Enhanced Quantum Circuit Cutting Framework for Sampling Overhead Reduction\par}
+\vspace{7pt}
+{\small\raggedright Po-Hung Chen, Dah-Wei Chiou, Bo-Hung Chen, Jie-Hong Roland Jiang\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright Which subcircuit configurations deserve the next shots?\par}
+
+\notesection{Contribution}
+Chen and colleagues introduce ShotQC, which spends additional shots on configurations
+that contribute most to reconstruction variance. It also changes the parameters of
+mathematically equivalent cut decompositions to make the estimator less variable. At the
+same total shot count, their six-state preparation scheme (setting D) reduced
+reconstruction variance by about a factor of 19 relative to even allocation on the
+14-qubit approximate quantum Fourier transform.
+
+\notesection{Method}
+Starting from a fixed partition, ShotQC collects an initial batch of measurements. It
+uses the resulting estimates of outcome probabilities to model how uncertainty in
+different subcircuit configurations propagates to the reconstructed output. Free
+parameters in the cut identity can then be optimized while preserving the exact
+reconstruction for exact probabilities. The model guides allocation of the remaining
+shots. This gives the estimator two adjustable features, the reconstruction coefficients
+and the allocation of samples to its inputs.
+
+\notesection{Relevance to the WQCC experiment}
+On the six-qubit modular WQCC case, the current allocator assigned 11,700 shots to the
+endpoint correlation and 300 to mean magnetization. This split gives a concrete test
+case for variance-aware allocation on the same candidates. Charge the initial samples to
+the shared budget and report errors for both the correlation and the magnetization.
+ShotQC studies reconstructed output probabilities. Optimizing the mean squared error of
+two specified observables requires defining that joint objective explicitly.
+
+\notesection{Source}
+{\small\raggedright Secs. IV--VI, especially the workflow in Fig. 2 and the fixed-shot comparison in Fig. 4.\par
+\href{https://arxiv.org/abs/2412.17704v3}{arXiv:2412.17704v3}\par}
+\end{document}

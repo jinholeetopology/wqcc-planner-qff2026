@@ -1,0 +1,44 @@
+{
+  "cap": 32,
+  "shots": 12000,
+  "seeds": [
+    921404,
+    921405,
+    921406,
+    921407,
+    921408,
+    921409
+  ],
+  "families": [
+    "modular",
+    "modular",
+    "modular",
+    "modular",
+    "spin",
+    "spin"
+  ],
+  "width": 6,
+  "max_width": 6,
+  "layers": 1,
+  "graph": "modular",
+  "module_size": 3,
+  "relabel": true,
+  "hardware": {
+    "name": "six-qubit-transfer",
+    "topology": "ring",
+    "one_qubit_error": 0.0008,
+    "two_qubit_error": 0.015,
+    "readout_error": 0.006
+  },
+  "pool": [
+    [
+      "direct",
+      "direct"
+    ],
+    [
+      "structured_cut",
+      "direct"
+    ]
+  ],
+  "comparison": "minimize mean upper risk with original coefficient layout; include every failed candidate"
+}

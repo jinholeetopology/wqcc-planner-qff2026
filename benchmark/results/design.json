@@ -1,0 +1,80 @@
+{
+  "source_sha256": {
+    "benchmark/compare.py": "edc939d8d71e9c91b552cb218b44319fec1919e4be6c6e228aeab7933f48155f",
+    "python/wqcc_planner/__init__.py": "64ade621346190e0b8171f1122cb278fba3fae5419f8c3928d6bf642a5ac163f",
+    "python/wqcc_planner/__main__.py": "4da6cc70dfb3e3a1881ae5ee25e234688296fccac7fd1129e489277543c650f1",
+    "python/wqcc_planner/benchmark.py": "f4802f1eaec4aea103c731c32e9ee08164a5a2e164cab69ff48578101fb26253",
+    "python/wqcc_planner/bundle.py": "3865c51e8f8b40b6843ce778718ddfa2691fda615c144a37df28b272c4299b15",
+    "python/wqcc_planner/conditions.py": "2ebeceda1502c5415b0284309a4cd23d02bae580e4b1e6e92da3dc232bee15b7",
+    "python/wqcc_planner/engine.py": "71d7e519d0eaa32abe5be64ac82202fa9251157da8658834bdd18c75153cd536",
+    "python/wqcc_planner/instances.py": "cdd39594e78eafb9c6909d84130667aa06db1d223c1541aa5f3bdd8a11ac8fb1",
+    "python/wqcc_planner/participant.py": "44ffcf1a2fdbc75870a76af12eff831f75b82fbe309e4016345897de77defcc9",
+    "python/wqcc_planner/reference.py": "5c49a12de86fcd8ba351d4f8994ff23fd37594666bac33db4ffa82fd614936a5",
+    "python/wqcc_planner/scoring.py": "fcbccc2d84680bcbfe86f3e6c3a36ad78e4db23621626ad4a44fbb88d78fdf88",
+    "python/wqcc_planner/statistics.py": "c2a6d8b56bd332567b202e5482ad3260a43620b9933ad6e8e9577763f4696aa7",
+    "python/wqcc_planner/suites.py": "ed0c9715e5a98ff758219ed87d3d41d972b4c005dc585a4b277908a2339d381b",
+    "python/wqcc_planner/toolkit.py": "2bd535bfed06ea1d802fc9d7bc7a7b1f7be3d8371cb31fdd757b340a79e8da94",
+    "python/wqcc_planner/visualization.py": "c4eea2d85096a2ad251e97d3f647c72deb490eb95d1512fc6716386c7919badd"
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "packages": {
+      "qiskit": "2.5.2",
+      "qiskit-aer": "0.17.2",
+      "qiskit-addon-cutting": "0.10.0",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "limits": {
+    "max_qpd_terms": 256,
+    "max_experiments": 2048,
+    "max_overhead": 10000.0,
+    "max_backjumps": 1000,
+    "cut_search_seconds": 20.0,
+    "min_shots_per_experiment": 2
+  },
+  "policies": {
+    "starter": "select_starter",
+    "workbook_average": "select_average",
+    "calibrated_mean": "select_calibrated_mean",
+    "edge": "select_candidate"
+  },
+  "shots": 12000,
+  "repeats": 5,
+  "sampling_seed": 917321,
+  "validation_seed": 410631,
+  "validation": "Every case from the official validation/smoke suite; n=6 including controls.",
+  "diagnostic": {
+    "families": [
+      "qaoa",
+      "spin",
+      "variational",
+      "modular"
+    ],
+    "seeds": [
+      78311,
+      78312,
+      78313,
+      78314
+    ],
+    "n_qubits": 4,
+    "graph": "modular",
+    "topology": "line",
+    "relabel": false,
+    "base_cx_rates": [
+      0.002,
+      0.006,
+      0.012,
+      0.024
+    ],
+    "one_qubit_error": 0.0005,
+    "readout_error": 0.005,
+    "repetitions": 5
+  },
+  "primary": "Eligible official macro RMSE at complete required-case coverage, independently per suite.",
+  "improvement": "Strictly lower qualifying held-out macro RMSE than the comparator; failure to complete a required case precludes an overall win.",
+  "secondary": "Paired case RMSE and common-complete-strata RMSE, descriptive only. The diagnostic sweep varies only the two-qubit noise scale on each of four fixed circuits.",
+  "sampler": "Same measurement seed for all policies in a case/repetition; same ordered selection from the same candidate pool shares its exact simulated measurement record."
+}

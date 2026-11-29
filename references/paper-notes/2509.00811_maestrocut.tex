@@ -1,0 +1,54 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - MAESTROCUT: Dynamic, Noise-Adaptive, and Secure Quantum Circuit Cutting on Near-Term Hardware},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2025\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright MAESTROCUT: Dynamic, Noise-Adaptive, and Secure Quantum Circuit Cutting on Near-Term Hardware\par}
+\vspace{7pt}
+{\small\raggedright Samuel Punch, Krishnendu Guha\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright When should a planner revise an allocation or replace a partition?\par}
+
+\notesection{Contribution}
+Punch and Guha propose MAESTROCUT, a feedback loop that revises fragment boundaries,
+shot allocations, and the reconstruction estimator while a workload is running. In five
+simulated workloads they report lower variance with topology-aware allocation than with
+uniform allocation. A separate emulation studies queueing, latency, and service behavior
+under changing noise and load. These are distinct sources of evidence.
+
+\notesection{Method}
+A Kalman filter tracks changing estimates, and a cumulative-sum detector triggers local
+partition updates when a shift persists. A Gaussian-process model uses correlations
+across the device topology to estimate variance where observations are sparse. A
+water-filling allocation then assigns shots according to their estimated marginal value.
+An entropy- and shot-dependent rule switches between classical-shadow and
+maximum-likelihood estimators. The authors vary operating conditions to examine both
+estimator accuracy and the time until the first result.
+
+\notesection{Relevance to the WQCC experiment}
+For a WQCC comparison, one can first hold the cut candidates fixed and test the
+allocator alone. Charging pilot and monitoring measurements to the same budget would
+isolate any gain in final observable RMSE. Testing repartitioning as well would require
+a drifting calibration sequence and a record of when each update became available.
+
+\notesection{Source}
+{\small\raggedright Secs. IV--V, including the simulation and emulation results in Figs. 3--7 and 15--19.\par
+\href{https://arxiv.org/abs/2509.00811v1}{arXiv:2509.00811v1}\par}
+\end{document}

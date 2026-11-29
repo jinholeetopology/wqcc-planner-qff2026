@@ -1,0 +1,62 @@
+\section{C1. A bias certificate for non-Clifford cut plans}
+\label{sec:extension-pauli}
+
+\paragraph{Prior work and the design question.}
+Rudolph et al.\ describe sparse backward propagation of Pauli observables, including truncation strategies. Gonz\'alez-Garc\'ia, Cirac and Trivedi identify conditions for efficient noisy Pauli-path simulation and give examples where path truncation fails. Eddins, Tran and Rall bound the effect of individual error channels on a target observable to allocate probabilistic error cancellation. A subsequent study by Eddins et al.\ propagates inverse noise channels into an observable to be measured. Kyaw, D\'iez-Valle and Saxena connect a learned small-circuit mitigator with cut reconstruction and discuss coefficient-amplified uncertainty. These results motivate a different operational question. Can the signed \emph{change} in each measured parity, without either marginal expectation as input, certify the risk of a specific finite-shot cut plan? Our construction combines a coupled truncation bound with a product optimization over admissible pairs of parity means. This combination is the proposed contribution relative to the cited methods.
+\href{https://arxiv.org/abs/2505.21606v2}{Rudolph et al.} $\cdot$
+\href{https://arxiv.org/abs/2407.16068v2}{Gonz\'alez-Garc\'ia et al.} $\cdot$
+\href{https://arxiv.org/abs/2409.04401v1}{Eddins, Tran and Rall} $\cdot$
+\href{https://arxiv.org/abs/2606.20441v1}{Eddins et al.} $\cdot$
+\href{https://arxiv.org/abs/2611.28261v1}{Kyaw et al.}
+
+\paragraph{Coupled propagation of a signed difference.}
+Process one compiled measurement setting in reverse order. Let $T_j$ and $N_j$ be its ideal and calibrated noisy adjoint maps at instruction $j$. The terminal observable is the identity when all selected measurement signs are incorporated by their instruments. Initialize $H=I$ and $D=0$. For each preceding instruction the exact update is
+\[
+ H'=T_jH,\qquad D'=N_jD+(N_j-T_j)H.
+\]
+By induction, $H$ is the ideal suffix observable and $H+D$ the noisy one. Only $D$ is contracted with the known preparation to estimate the shift $\delta=\mu^{\rm noisy}-\mu^{\rm ideal}$. Intermediate cut signs must enter these maps. A retained $Z$ measurement propagates $A$ as $P_0 A P_0-P_1 A P_1$, multiplied by $1-2e$ for symmetric readout error $e$. Ignoring the outcome instead gives $P_0 A P_0+P_1 A P_1$. Both maps contract Hermitian operator norm by block diagonality. Resets and the unconditioned channels also contract it.
+
+\paragraph{A truncation error bound.}
+Retain the $K$ largest Pauli coefficients by absolute value in each updated operator. Let $\tau_H,\tau_D$ be the sums of the absolute discarded coefficients \emph{in that update}, and let $h,d$ bound the current operator-norm errors. With $\kappa_j\ge\|N_j-T_j\|_{\infty\to\infty}$ on Hermitian inputs, valid new radii are
+\[
+ h'=h+\tau_H,\qquad d'=d+\kappa_j h+\tau_D.
+\]
+Subtract the approximate updates from the exact ones and use contractivity. Every discarded Pauli has norm one. A local depolarization of strength $p$ permits $\kappa_j=2p$ by writing the channel as a mixture of identity and conditional depolarization. A retained readout sign permits $\kappa_j=2e$. Thus the ideal truncation error enters the difference only through a subsequent noise difference. At zero noise $d=0$ throughout, even when $H$ is heavily truncated. The final parity shift belongs to $[\langle\widetilde D\rangle-d,\langle\widetilde D\rangle+d]\cap[-2,2]$. For a zero-state input only diagonal Pauli terms of $\widetilde D$ contribute. The procedure does not contract $H$ into an ideal target value.
+
+\paragraph{From a parity certificate to a risk certificate.}
+Write $[l_i,u_i]$ for the shift interval of a factor in a reconstructed fragment product. Its ideal and noisy means $(a_i,b_i)$ lie in the polygon
+\[
+ S_i=\{(a,b)\in[-1,1]^2:l_i\le b-a\le u_i\}.
+\]
+The minimum and maximum of $\prod_i b_i-\prod_i a_i$ over $\prod_i S_i$ are attained at products of vertices. Indeed the objective is affine in each \emph{pair} with the other pairs fixed, so its extremizers can be moved to vertices one coordinate pair at a time. This gives the sharp interval for one product given just these constraints. Shared physical parameters between settings may narrow the actual range. Combine product intervals with the signed quasiprobability coefficients to get a target bias interval $[L,U]$. For the current independent, disjoint fragment estimator its target risk obeys
+\[
+ \max(0,L,-U)^2\ \le\ R\ \le\
+ \max(|L|,|U|)^2+\sum_r c_r^2/\min_{i\in I_r} n_i .
+\]
+The sum is the first study's variance envelope after the actual integer allocation. The selector minimizes the mean upper bound over targets. When one upper bound is strictly below another lower bound it also certifies an ordering under the model. Computing both sides distinguishes a conservative choice from an actual proof of superiority. A polygon has at most six vertices, so direct vertex enumeration costs at most $6^{|I_r|}$ per product. We do not claim efficient scaling in the number of fragments per product.
+
+\paragraph{Test on fixed and fresh circuits.}
+We used the earlier eight four-qubit circuits and eight new instances (seeds 817301--817308, two per family), each under the same two hotspot placements on a line. All nine ordered pairs of target strategies were feasible in every condition. Each candidate uses the original 12,000-shot coefficient ledger; the simulation computes its population risk for that ledger. Budgets, seeds and caps were specified before inspecting the new outcomes. Selection used compiled operations and the supplied noise map. A separate signed-density evaluator supplied fragment and target labels after choices were fixed for each condition.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Selection at 12,000 shots & Archived root risk & New-seed root risk\\
+\midrule
+Direct first & 0.041468 & 0.040807\\
+Joint CX-exposure envelope & 0.045860 & 0.045113\\
+Paired difference, $K=8$ & 0.034374 & 0.031703\\
+Paired difference, $K=32$ & 0.031799 & 0.028866\\
+Paired difference, $K=256$ & 0.031799 & 0.028866\\
+Hindsight candidate minimum & 0.031512 & 0.028866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across both cohorts all 288 candidate pairs' target bias and risk intervals passed the floating-point validation for each cap. At $K=32$ the selected pair attained the hindsight minimum in 15 of 16 archived and 16 of 16 new conditions. On new seeds it improved on direct execution in six conditions and tied in ten. The interval separation test certified 40 strict pairwise comparisons on the archive and 68 on the new set, counting ordered strategy labels within conditions. Matching the hindsight winner is an evaluation outcome, even when several candidate risk intervals overlap. Analytical certificates assume exact arithmetic and a correct channel model. The software checks violations with a $5\times10^{-10}$ tolerance. A computer-assisted proof in floating-point arithmetic would require outward rounding. Four qubits have only 256 Pauli strings. Classical model access is consequential here.
+
+\paragraph{Six-qubit transfer.}
+We fixed six new seeds (921404--921409), comprising four modular and two spin instances, on the validation ring with its original synthetic noise profile. At $K=32$ we compared direct/direct with structured-cut/direct. Three structured cuts exceeded the original expansion cap (one modular and both spin instances). In the three cases with a genuine choice, direct execution had lower population MSE each time. Its three values were 0.001962, 0.005053 and 0.002403; the competing values were 0.008090, 0.007539 and 0.009994. The selector chose direct in all six cases, tying direct-first at root risk 0.058720. The largest individual parity-shift interval width across the six cases was 0.405, illustrating how quickly cap-induced uncertainty can grow. This restricted pool supplies no evidence of an incremental six-qubit win. The design, failed candidates, risk bounds and wall times are in \texttt{c1\_transfer.json}; regenerate them with \texttt{c1\_transfer.py}.
+
+\paragraph{Conjecture C1 and a discriminating test.}
+At a fixed classical propagation cap and fixed total shots, a positive paired improvement over the joint CX-exposure selector will persist on new six- and eight-qubit direct-feasible circuits whose approximate backward observables stay sparse. A test should freeze $K$, include all seeds in the primary comparison, record the discarded mass before scoring, and report the predeclared sparse and dense strata separately. Repeat after perturbing calibrated rates within independently validated intervals. Wide certificates, excessive propagation cost, or nonpositive improvement falsify the useful-range hypothesis on that cohort. A practical refinement would shrink the polygons using independently charged pilot bounds on noisy fragment means. Doing so changes their confidence interpretation and requires simultaneous coverage. The implementation exposes a planning-only adapter, \texttt{plan\_with\_bias\_certificate}. Reproduce the two cohorts with the project interpreter and \texttt{research/extension/c1\_pauli.py}.

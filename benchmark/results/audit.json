@@ -1,0 +1,199 @@
+{
+  "validation": {
+    "input_manifest_sha256": "04a06bd555134f1848788235b9c2f8851707795935ee626644b6f6cb92ac3385",
+    "case_digests": {
+      "validation-qaoa-direct-feasible-0": {
+        "record_file_sha256": "4ca4a58b974b6d667bc5d96d049b8ab5ca5f08ee823ca39392a2ca7ff4e3fe76",
+        "plan_summary_sha256": "1fd303efef8de422025124ef3ed0c6ec5d5a18d71ee326db2db5aa74c48b8e66"
+      },
+      "validation-qaoa-width-constrained-0": {
+        "record_file_sha256": "29a1ef176a30d883e98fedd3731679586b662aa937e8125af18dfedc03e1a03f",
+        "plan_summary_sha256": "3fb47d57b3621d8b769edd499ea55b38de94b5040a133524d85ed65b60c73a8d"
+      },
+      "validation-spin-direct-feasible-0": {
+        "record_file_sha256": "f1d66aad5fc84cba9b9c305bd2279edcead892df0a3cb4bd44bd1bfd727cc188",
+        "plan_summary_sha256": "38b4bd9f4f05078de78e26ec999890453cc005d54ee2edd9c4a121eade334bea"
+      },
+      "validation-spin-width-constrained-0": {
+        "record_file_sha256": "ae6f1a842f00316d8455bf2c5549d9828f4fcd2e5c65e4485bac1e261136ed2a",
+        "plan_summary_sha256": "6b59eaafdd88729b36329a8e4a7d101daf5e10602a7ac2c0fb87f21dd3acd719"
+      },
+      "validation-variational-direct-feasible-0": {
+        "record_file_sha256": "1a3c5e72fa5b46e3e421e35ed9ddad4573b30a58b4f89096ac3e0b80be96852a",
+        "plan_summary_sha256": "47c44d8f8da6f19d08ff687b25bd2729ac86bd46f4622892bfc3896ae20338d3"
+      },
+      "validation-variational-width-constrained-0": {
+        "record_file_sha256": "76f3d9b1660aa8c499e01e2a2f531b864388b803169d713b12526bd4f822494e",
+        "plan_summary_sha256": "23b6ba618676da709bd08165235dae74d6551fcd56614e1785d0542734899c14"
+      },
+      "validation-modular-direct-feasible-0": {
+        "record_file_sha256": "0609d53c4583543f11b95063824c68705642b0d0bdd8e35816f910a4dfabfa35",
+        "plan_summary_sha256": "66e0490c387cde4be7c2a193047efa02c4de5f23a02f1b5788caeeead3a3b0f1"
+      },
+      "validation-modular-width-constrained-0": {
+        "record_file_sha256": "0ed5add4be4e39252bfb3ff12e7641d8e157e7f42aba1c1219e0697644ba4ded",
+        "plan_summary_sha256": "f606288ecb7081cc063cd7931a73e015c2d423923429396b79e6c61855385051"
+      },
+      "validation-product-zero": {
+        "record_file_sha256": "f4daddee28004789cf66ffc396a4384fd9defd60fc2c263de852442c17051fa8",
+        "plan_summary_sha256": "7a1dfbe882b1c5ba03b86c0c7dc1cf98334fa31b0d781ae2edc2240526b1674a"
+      },
+      "validation-product-alternating": {
+        "record_file_sha256": "2b0d00477016fc814be8c8d355ed8d0367f591dbbd78269a0d776496aab59ff7",
+        "plan_summary_sha256": "7a1dfbe882b1c5ba03b86c0c7dc1cf98334fa31b0d781ae2edc2240526b1674a"
+      }
+    },
+    "all_rows": 200,
+    "per_policy_equivalent_shots_sum_across_methods": 2400000,
+    "aer_shots_actually_sampled_after_replaying_identical_bundles": 660000,
+    "observed_sampling_variation_on_fixed_cases": {
+      "starter": {
+        "common_complete_cases": 10,
+        "paired_per_repetition_macro_rmse_edge_minus_control": [
+          0.0192932949718293,
+          0.016774996512768835,
+          0.025936800060200847,
+          -0.002970407607417423,
+          -0.004385449116996565
+        ],
+        "min": -0.004385449116996565,
+        "max": 0.025936800060200847
+      },
+      "workbook_average": {
+        "common_complete_cases": 10,
+        "paired_per_repetition_macro_rmse_edge_minus_control": [
+          0.0192932949718293,
+          0.016774996512768835,
+          0.025936800060200847,
+          -0.002970407607417423,
+          -0.004385449116996565
+        ],
+        "min": -0.004385449116996565,
+        "max": 0.025936800060200847
+      },
+      "calibrated_mean": {
+        "common_complete_cases": 10,
+        "paired_per_repetition_macro_rmse_edge_minus_control": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "noise-sweep": {
+    "input_manifest_sha256": "f0b5085806b2bd214bf19b3d831227a754469f3439227b22e9540d4ad2c56950",
+    "case_digests": {
+      "diagnostic-qaoa-cx0.002": {
+        "record_file_sha256": "8a28af7d96f241938983983a5e45979b2b1ab5d973b8db758798dd11404dbf30",
+        "plan_summary_sha256": "0e29eb02e28497b468a8be6b3bb53c4f2cd71a893dfdaa5ac4a7ee12433e119e"
+      },
+      "diagnostic-qaoa-cx0.006": {
+        "record_file_sha256": "6ec09dd87a7a1526170c76511576f1d0cf9a2f6d67f5f78a68dca86206827d9e",
+        "plan_summary_sha256": "0e29eb02e28497b468a8be6b3bb53c4f2cd71a893dfdaa5ac4a7ee12433e119e"
+      },
+      "diagnostic-qaoa-cx0.012": {
+        "record_file_sha256": "5b826882b385250eee1884813b74d35ef595776750bd41e755a776d3937ed515",
+        "plan_summary_sha256": "0e29eb02e28497b468a8be6b3bb53c4f2cd71a893dfdaa5ac4a7ee12433e119e"
+      },
+      "diagnostic-qaoa-cx0.024": {
+        "record_file_sha256": "c8973a9cdd00254ef9cf63294b3bfbd99306c6f14fd2dbb437460b897563289d",
+        "plan_summary_sha256": "0e29eb02e28497b468a8be6b3bb53c4f2cd71a893dfdaa5ac4a7ee12433e119e"
+      },
+      "diagnostic-spin-cx0.002": {
+        "record_file_sha256": "2ec3a63b34ad57d1585ee90db4c55154036f9610d3156a99ffdeb226691a7982",
+        "plan_summary_sha256": "fbba954230b4f8ec308b435925faac19d3015df8bc481a699ee2fe875f0b3b8a"
+      },
+      "diagnostic-spin-cx0.006": {
+        "record_file_sha256": "0473d0e0f7946167a1fa629437e25ebca6c997b777242657fc7a5fc90b7bab17",
+        "plan_summary_sha256": "d5aba8133619f024ed4bd791d75b653032c7ace45368a262ef9464d8b204e541"
+      },
+      "diagnostic-spin-cx0.012": {
+        "record_file_sha256": "865b21ca8cefb9e60ca7ae8e7b472741f1b5c595569cbd63bcdbeb8bf4a83b08",
+        "plan_summary_sha256": "d5aba8133619f024ed4bd791d75b653032c7ace45368a262ef9464d8b204e541"
+      },
+      "diagnostic-spin-cx0.024": {
+        "record_file_sha256": "dcb9cb1d82c30b8d010492c4d5ae02526510a70519b3500f472b6782c2c68233",
+        "plan_summary_sha256": "d5aba8133619f024ed4bd791d75b653032c7ace45368a262ef9464d8b204e541"
+      },
+      "diagnostic-variational-cx0.002": {
+        "record_file_sha256": "c285388b3ca5fbdc5456bb402486e5dcea292a4eb04abbde135552ef93a2bf25",
+        "plan_summary_sha256": "3aad84e43d0b77fe7733b1f77cdd62711de583c5209b4170beca596e7ede30df"
+      },
+      "diagnostic-variational-cx0.006": {
+        "record_file_sha256": "2464bca7ae29934452c31d4e180c6f13fab272d0409215a7793e1cf8ded8f87f",
+        "plan_summary_sha256": "3aad84e43d0b77fe7733b1f77cdd62711de583c5209b4170beca596e7ede30df"
+      },
+      "diagnostic-variational-cx0.012": {
+        "record_file_sha256": "693c9fccca81b2d21ad76dccf15f3ece9922b4f583b9b1119d6c2a5afc90f98d",
+        "plan_summary_sha256": "c2db91e8b4883682c38006f02a2dd097cdfd92a2efcad0d155d6d82d4c9a655f"
+      },
+      "diagnostic-variational-cx0.024": {
+        "record_file_sha256": "70b5faa209d09cf8295a74639d63d32d07fd385ceac2b91c03966d134928ee6b",
+        "plan_summary_sha256": "c2db91e8b4883682c38006f02a2dd097cdfd92a2efcad0d155d6d82d4c9a655f"
+      },
+      "diagnostic-modular-cx0.002": {
+        "record_file_sha256": "f34280bc6451dfe7aac3e4f8743b7c5ddd27af36cc4cad81e96cdab8371980ea",
+        "plan_summary_sha256": "88ffa851bf0548a7b05a1c5374631a57c2eab8f8e25ffb180651f0df6511d3eb"
+      },
+      "diagnostic-modular-cx0.006": {
+        "record_file_sha256": "07466c6d856b78e9026f37da7e5736293fdc6099bc94cd440ffa23df09a319ad",
+        "plan_summary_sha256": "d3b46a098b2aab514e2d4d3cf1b853040e67b36694c0acfba166848a4dcf174f"
+      },
+      "diagnostic-modular-cx0.012": {
+        "record_file_sha256": "feb1e9e79968da6c6f0049a6b2116a358212e937719f966d2d06bd3b20c93ec7",
+        "plan_summary_sha256": "d3b46a098b2aab514e2d4d3cf1b853040e67b36694c0acfba166848a4dcf174f"
+      },
+      "diagnostic-modular-cx0.024": {
+        "record_file_sha256": "421090ba2d8a5be0e8f93425962463eb49bdfea9404fbd9ec40511876ca45eaf",
+        "plan_summary_sha256": "d3b46a098b2aab514e2d4d3cf1b853040e67b36694c0acfba166848a4dcf174f"
+      }
+    },
+    "all_rows": 320,
+    "per_policy_equivalent_shots_sum_across_methods": 3840000,
+    "aer_shots_actually_sampled_after_replaying_identical_bundles": 1740000,
+    "observed_sampling_variation_on_fixed_cases": {
+      "starter": {
+        "common_complete_cases": 16,
+        "paired_per_repetition_macro_rmse_edge_minus_control": [
+          -0.001238882869767706,
+          -0.0011130235013242923,
+          0.0010725073571678893,
+          0.003195735092078763,
+          0.009859281178437616
+        ],
+        "min": -0.001238882869767706,
+        "max": 0.009859281178437616
+      },
+      "workbook_average": {
+        "common_complete_cases": 16,
+        "paired_per_repetition_macro_rmse_edge_minus_control": [
+          0.0001912530606476108,
+          5.761939218104986e-05,
+          0.00029430940573264494,
+          0.0022226568970817387,
+          0.0027895403874202904
+        ],
+        "min": 5.761939218104986e-05,
+        "max": 0.0027895403874202904
+      },
+      "calibrated_mean": {
+        "common_complete_cases": 16,
+        "paired_per_repetition_macro_rmse_edge_minus_control": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "interpretation": "Differences across five paired seeds concern these same fixed circuits. Their minimum and maximum are descriptive, not a confidence interval. Each per-repeat RMSE takes a square root before repeats are combined, so their mean need not equal the official pooled macro RMSE difference."
+}

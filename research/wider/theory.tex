@@ -1,0 +1,56 @@
+\section{What information can certify a cut at a fixed budget?}\label{sec:wider-theory}
+
+\paragraph{Exact condition.}
+Let $y_t$ be an ideal expectation, $c_t,d_t$ the means of the cut and shared-direct estimators, and $v_{C,t},v_{D,t}$ their sampling variances at their actual ledgers. Use fixed nonnegative target weights $w_t$ summing to one and put $s_t=c_t-d_t$. For $T=\sum_t w_t(v_{C,t}-v_{D,t})$, the cut-minus-direct risk difference is
+\begin{equation}
+ G(y)=T+\sum_t w_ts_t(c_t+d_t-2y_t).
+ \label{eq:wider-gap}
+\end{equation}
+Subtract the two squared biases and use the difference of squares. A cut wins precisely when $2\sum_t w_ts_t(y_t-d_t)>T+\sum_t w_ts_t^2$. Thus the change in the measured mean must point far enough toward the ideal to pay both its squared displacement and any additional sampling variance. Moving closer to the reference is insufficient by itself.
+
+\paragraph{Sharp sensitivity to the ideal reference.}
+Suppose an independent calculation encloses the reference in $|y_t-y_t^0|\le r_t$. The exact range of $G$ over this rectangle is
+\begin{equation}
+ G(y^0)\ \pm\ 2\sum_t w_t|s_t|r_t .
+ \label{eq:wider-ref}
+\end{equation}
+Indeed each coordinate enters affinely. To maximize the gap, take $y_t=y_t^0-r_t\operatorname{sgn}(s_t)$, and reverse the signs to minimize it. For a common radius and nonzero displacement, the nearest possible tie has radius $r_* = |G(y^0)|/(2\sum_t w_t|s_t|)$. Equal cut and direct means eliminate all reference dependence. Known joint physical constraints can narrow the feasible reference set.
+
+\paragraph{Uncertain model moments.}
+When the means themselves have simultaneous bounds, write $C_t,D_t,Y_t$ for their three closed intervals (cut, direct and ideal). For an interval $I$, define $a(I,y)=\min_{u\in I}(u-y)^2$ and $b(I,y)=\max_{u\in I}(u-y)^2$. If $T\in[T_-,T_+]$, an upper gap bound is
+\[
+ T_+ + \sum_t w_t \max_{z\in\{\inf Y_t,\sup Y_t\}}
+                          \big\{b(C_t,z)-a(D_t,z)\big\}.
+\]
+The lower bound uses $T_-$ and the minimum of $a(C_t,z)-b(D_t,z)$ at the same two endpoints. For fixed cut and direct means the squared-bias difference is affine in $z$. Maximizing over both means makes a convex function of $z$, so endpoints suffice for its maximum. Minimizing gives a concave function and the lower result. For fixed $z$ the nearest point is its projection onto the interval and a farthest point is an endpoint. The bounds are sharp over independently varying interval inputs and remain valid for constrained inputs inside the rectangle. A negative upper bound certifies a cut. Simultaneous bounds on model moments or calibrated reference intervals must have a stated source if used for deployment.
+
+\paragraph{Sensitivity of the observed decisions.}
+Retrospectively center Eq.~\eqref{eq:wider-ref} at each simulator ideal, keeping the compiled noisy means and ledger fixed. Below, each width has 12 model wins on polarized circuits with a hot bridge and 48 other profiles. A retained sign is strict throughout the entire reference box. The perturbation may have a different sign for each target.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Conditions & Count & Minimum $r_*$ & Median $r_*$ & Retained at $r=.05$\\\midrule
+6 qubits, winning cuts & 12 & .03257 & .05450 & 6/12\\
+8 qubits, winning cuts & 12 & .03802 & .06051 & 7/12\\
+6 qubits, other profiles & 48 & .04164 & .22023 & 47/48\\
+8 qubits, other profiles & 48 & .06442 & .22438 & 48/48\\
+\bottomrule\end{tabular}
+\end{center}
+All 120 observed signs persist at $r=.025$. For the three archived feasible workbook comparisons the radii are only .01246 (original instance), .00847 (seed 814303) and .00795 (seed 814304), so each would lose its sign guarantee before reaching .025. On the fresh modular panel, the graph-matched cut retains its sign at .025 in 15/24 feasible six-qubit and 7/10 feasible eight-qubit cases. The workbook cut does so in 5/7 feasible six-qubit cases. The modular counts condition on feasibility. All these envelopes measure sensitivity to the ideal label while holding the physical measurement law fixed. Several profiles use the same circuit seed. Lean verifies the rational scalar identity, interval equivalence, a two-target corner with opposite displacements, and the pilot-cost identities below. A second exact check enumerates 256 rational input rectangles and recovers their sharp extrema.
+
+\paragraph{Evaluating a future ledger from a charged pilot.}
+For a fixed prospective class ledger $N$ and known reference $y$, the exact MSE of a distinct-index polynomial estimator is itself a polynomial in the physical sign means. If the estimator has per-stream degree $d_g$, its second moment has per-stream degree at most $2d_g$. To see this, multiply two reconstructions, group equal shot indices, and use independence across distinct shots. For several parity masks on one bitstring, any product on a shared index is the parity of the XOR of its masks. Subtracting $2y_t\mathbb E\widehat y_t$ and adding $y_t^2$ preserves the degree bound. Therefore the prospective risk or a difference of two risks has an unbiased pilot estimator. Replace each monomial by its distinct-index pilot average in its stream, using at least $2d_g$ pilot shots as a sufficient condition. Its coefficients still correspond to the proposed future ledger. This argument assumes stationary record laws and estimators frozen before the pilot. A single pilot can evaluate a prespecified set of future ledgers.
+
+Unbiasedness per candidate does not justify choosing the most optimistic estimate. For a fixed scalar gap polynomial with coefficients $a_\alpha$, let $L_g=\sum_\alpha |a_\alpha|d_{\alpha g}$, with $d_{\alpha g}$ the number of factors from stream $g$. Changing one pilot bitstring of $m_g$ records changes the estimator by at most $2L_g/m_g$. The fraction of distinct-index tuples that include that record is $d_{\alpha g}/m_g$. The \href{https://doi.org/10.1017/CBO9781107359949.008}{bounded-differences inequality} gives the simultaneous upper radius $\sqrt{2\log(K/\alpha)\sum_g L_g^2/m_g}$ for $K$ frozen gap tests with overall error probability at most $\alpha$. Shared pilots between candidates preserve the union bound. For an externally bounded reference, include the finitely many reference corners among the tests. This gives a computable but potentially loose screen. Device drift after the pilots needs its own allowance.
+
+\paragraph{When is it worth buying the pilot?}
+Let a router spend $P$ shots out of $B$, discard them in the reported estimates, and use independent remaining shots on a fixed cut or fixed direct ledger. If the switch probability is $q$ and the shared-direct one-shot variance averaged across targets is $\sigma_D^2$, conditioning on the pilot yields
+\[
+ R_{\rm router}-R_D(B)=
+ \frac{\sigma_D^2 P}{B(B-P)} + q\,[R_C(B-P)-R_D(B-P)] .
+\]
+The first term is the exact cost of shrinking the direct ledger. It remains even when the selector declines to cut. If the pilot changes the main-stage ledger itself, average the corresponding conditional risks instead.
+
+For a solvable two-fragment example, take independent fragment means $.6,.6$, direct mean $.33$ and ideal $.4$. Spend eight pilots on each of these three streams, leaving 11,976 of 12,000 shots. The product candidate takes 5,988 shots per fragment. If $Q_n(\mu)=n^{-1}+(1-n^{-1})\mu^2$, its second moment is $Q_{5988}(.6)^2$, while the direct second moment is $Q_{11976}(.33)$. Evaluate their MSE gap with the distinct-index power estimators. Summing exactly over all $9^3=729$ pilot count triples gives expectation $-0.00329744$ and standard deviation $0.20224$. The raw sign rule switches with probability 0.3632 and achieves risk 0.003777. The 95\% bounded-differences upper rule never switches and achieves 0.00497441, just above full-budget direct at 0.00497426. This example quantifies the information loss even though the prospective risk estimate is exactly unbiased. It is a probability model for three physical sign streams, separate from the circuit panels.
+
+\paragraph{A width-specific interpretation of safety.}
+A rule calibrated on pooled widths controls harm averaged over the widths of \emph{switched} circuits. A stratum with low switch coverage can have a higher conditional harm rate. To certify three frozen rules separately on two widths with familywise error probability $.05$, use six simultaneous one-sided binomial upper bounds on independent calibration circuits. With zero observed harmful switches, a bound for $m$ switched circuits is $1-(.05/6)^{1/m}$. A 25\% harm limit requires at least 17 switched circuits at that width, and a 5\% limit requires 94. Repeated placements on the same seed share one circuit label. The deterministic sensitivity results above do not supply these circuit counts.

@@ -1,0 +1,30 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,xcolor}
+\usepackage[top=23mm,bottom=23mm,left=26mm,right=26mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{193E49}
+\definecolor{link}{HTML}{126A70}
+\hypersetup{colorlinks=true,urlcolor=link}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\topic}[1]{\par\vspace{3.2mm}{\sffamily\bfseries\color{ink}#1}\par\vspace{.9mm}}
+\begin{document}
+{\sffamily\small\color{ink} WQCC Planner\enspace /\enspace PAPER NOTE\hfill Variance by interaction order}\par
+\vspace{2mm}{\color{ink}\hrule}\vspace{7mm}
+{\raggedright\sffamily\bfseries\fontsize{21}{24}\selectfont\color{ink}The Jackknife Estimate of Variance\par}
+\vspace{3mm}{\small Bradley Efron and Charles Stein\par\textit{Annals of Statistics 9(3), 586--596 (1981).}\par}
+\vspace{4mm}{\itshape Which parts of a nonlinear estimator inflate a jackknife variance estimate?\par}
+\topic{Contribution}Efron and Stein explain the upward bias of a natural delete-one variance estimate. Their finite-sample result compares an estimate computed from $n$ independent, identically distributed observations with the variance of a symmetric statistic on $n-1$ observations. Interaction terms of order two and above account for the excess.
+\topic{Method}Write $T_{-i}$ for the statistic after deleting observation $i$ and $\bar T_-$ for their mean. Theorem~1 implies
+\[
+  \mathbb{E}\!\left[\sum_{i=1}^n(T_{-i}-\bar T_-)^2\right]
+  \;\ge\; \operatorname{Var}(T_{-1}).
+\]
+The proof uses an orthogonal decomposition indexed by subsets of independent inputs. Recursively subtract lower-order conditional expectations to isolate each interaction. An order-$j$ variance component enters the expected delete-one sum with multiplier $j$. Scaling the sum by $(n-1)/n$ changes the sample size being targeted and requires a separate comparison.
+\topic{Application to WQCC}For a polynomial in independent fragment data, the decomposition separates individual shot fluctuations from joint effects. If several reconstruction terms use the same data, combine their coefficients for each interaction before squaring. This accounts for cancellations in a scalar target. The components describe sampling variance conditional on the chosen execution model. Device bias contributes separately to mean squared error.
+\topic{Where to look}Section~2, the Decomposition Lemma, Theorem~1 and Comment~2. Section~4 treats the sample-size adjustment.
+\par\vspace{2mm}{\small \href{https://doi.org/10.1214/aos/1176345462}{1981 journal article}\quad\textbar\quad\href{https://pdodds.w3.uvm.edu/files/papers/others/1981/efron1981a.pdf}{Journal scan}}
+\end{document}

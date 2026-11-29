@@ -1,0 +1,21 @@
+.venv/
+.venv-iqm/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+
+# Local IQM credentials
+.env
+.env.*
+!.env.example
+
+# Local copies of citations and raw IQM job evidence
+/references/pdf/
+/references/extension/*.pdf
+/references/extension/journal/
+/research/wider/reading/mcdiarmid1998-concentration.pdf
+/research/wider/reading/neyman1934.pdf
+/research/wider/review3/reading/1810.05651.pdf
+/research/wider/review3/reading/2311.10661.pdf
+iqm-evidence/

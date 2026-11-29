@@ -1,0 +1,40 @@
+{
+  "seeds": [
+    1962401,
+    1962402,
+    1962403,
+    1962404,
+    1962405,
+    1962406,
+    1962407,
+    1962408,
+    1962409,
+    1962410,
+    1962411,
+    1962412
+  ],
+  "per_family": 3,
+  "cap": 32,
+  "budget": 12000,
+  "panel": [
+    "left",
+    "center"
+  ],
+  "families": [
+    "qaoa",
+    "spin",
+    "variational",
+    "modular"
+  ],
+  "action_names": [
+    "direct|direct",
+    "structured_cut|direct"
+  ],
+  "cap_rule": "strictly smaller upper risk, direct on ties",
+  "stochastic_rule": "the previously calibrated C3 selection, with no refitting",
+  "hybrid": "Use the C3-approved cut only if C1 at cap 32 also prefers it over direct.",
+  "primary": "Equal-weight population MSE on a new balanced descriptive panel.",
+  "calibrated": "center_spin_modular",
+  "model_sha256": "f18ba9bb80a70610147d40e048b7c136a807c7487c42182462e5f4b3fc1e2fe7",
+  "calibration_sha256": "38dec3c56f75588abe34c1a092ed5446ab940f8b05b1457003bae907175a5b49"
+}

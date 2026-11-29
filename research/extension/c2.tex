@@ -1,0 +1,50 @@
+\section{C2. Exact reuse across cut recipes changes a budget crossover}
+\label{sec:extension-reuse}
+
+\paragraph{Prior work and the proposed change.}
+ShotQC models circuit reconstruction as a multilinear function of configuration probabilities. Its fourth preprint version allocates shots using first-order covariance propagation (Eqs.~25--29) and refines the estimates with staged measurements. Hoeffding established distinct-index unbiased statistics. Kuntz, Crucinio and Johansen proved minimum-variance properties of product-form Monte Carlo, and Song obtained cross-degree variance formulas for complete statistics of trace polynomials from classical shadows. We apply these results to a different design variable: the integer sample size assigned to each \emph{physically identical compiled parity experiment} across signed gate-cut recipes. The proposed combination includes repeated powers, unequal stream sizes, all covariance orders, and a fixed-budget comparison against shared direct measurement. The contribution here is the design criterion and its WQCC tests; symmetrization and reuse have established precedents.
+\href{https://arxiv.org/abs/2412.17704v4}{Chen et al.} $\cdot$
+\href{https://doi.org/10.1214/aoms/1177730196}{Hoeffding} $\cdot$
+\href{https://doi.org/10.1007/s11222-021-10069-9}{Kuntz et al.} $\cdot$
+\href{https://arxiv.org/abs/2608.22962v1}{Song}.
+
+\paragraph{An exact finite-shot identity.}
+Let $g$ identify the native circuit including physical wires, angles, classical destinations and parity mask. In a stationary setting its independent shots have common sign mean $\mu_g$. Distinct streams are independent. Write the vector of noisy expectations as $F(\mu)=\sum_\alpha c_\alpha\mu^\alpha$, with vector coefficients. If a class occurs $a$ times in a monomial, replace $\mu_g^a$ by the average product over all size-$a$ subsets of its $N_g$ distinct shots. Require $N_g\ge a$ and set the degree-zero factor to one. For example, the unbiased squared-mean estimate from a class with sign sum $S_g$ is $(S_g^2-N_g)/[N_g(N_g-1)]$. Multiply across classes and sum the signed terms to give $\widehat F$.
+
+Unbiasedness follows because each selected subset has distinct shots. If an existing ledger independently samples each occurrence, pool all counts of each class but keep its total budget. Conditional on a class count of positive signs, all permutations of its raw signs are equally likely. Averaging the old estimator over those permutations yields $\widehat F$. The law of total covariance then gives a positive-semidefinite reduction in covariance at the \emph{same} shot totals. A varying calibration or incompatible parity mask violates the pooling premise.
+
+For a multi-index $\beta$, write $D_\beta=\partial^\beta F(\mu)/\beta!$. The full covariance has the finite expansion
+\begin{equation}
+ \operatorname{Cov}(\widehat F)=\sum_{\beta\ne0}D_\beta D_\beta^\mathsf T
+ \prod_{g:\,\beta_g>0}\frac{(1-\mu_g^2)^{\beta_g}}{\binom{N_g}{\beta_g}} .
+ \label{eq:c2cov}
+\end{equation}
+To see this, expand every sampled sign as $\mu_g+(X-\mu_g)$. Collect the centered subset averages of each degree. A pair of products has zero expectation unless its selected shot subsets agree in every class, since any unpaired centered sign has expectation zero. Equal subsets give exactly the summand in Eq.~\eqref{eq:c2cov}. This proof includes covariances between different recipes. Enumeration over a two-class test with a repeated class and two correlated outputs checks both the mean and the full matrix. On the archived circuit each individual monomial uses a class at most once; reuse occurs \emph{between} recipes.
+
+\paragraph{A design that needs no true means.}
+For equal target weights minimize the average diagonal of Eq.~\eqref{eq:c2cov}, integrated under independent Jeffreys priors for the Bernoulli sign probabilities. This prior is an explicit design choice. It may be replaced by a posterior after pilot counts. The nuisance squared bias of a fixed estimator is independent of a predetermined main-stage ledger. The resulting objective is a nonnegative weighted sum of $\prod_g\binom{N_g}{\beta_g}^{-1}$. In the real relaxation each inverse binomial is log-convex for $N_g>\beta_g-1$, since its log is a constant minus $\sum_{j=0}^{\beta_g-1}\log(N_g-j)$. The products and the sum are convex. We compute a feasible rounded ledger and a global lower bound by minimizing its supporting affine plane over the budget simplex with shot floors. No circuit expectation enters the zero-pilot ledger. On the archived 12,000-shot instance the prior-variance objective is within $0.008\%$ of this lower bound. This certificate concerns the design objective. Its realized risk is evaluated separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}\toprule
+Archived six-qubit modular estimator, 12,000 total shots & Mean target MSE\\\midrule
+Cut, original disjoint estimator and coefficient ledger & 0.012565\\
+Cut, same ledger after pooling equivalent main records & 0.005841\\
+Cut, pooled records and prior allocation, zero pilot shots & 0.004412\\
+Cut, pooled records and posterior allocation, 1,288 pilot shots & 0.004046\\
+Cut, posterior allocation and a spending-weighted pilot estimate & 0.004386\\
+Cut, pooled feasible allocation using true means (diagnostic) & 0.003621\\
+Direct, one all-$Z$ setting shared across both targets & 0.004823\\
+\bottomrule\end{tabular}
+\end{center}
+
+\paragraph{Why the earlier limit changes.}
+The prior draft found that even ideal allocation could only reach MSE 0.007999 for the cut \emph{with disjoint fragment records}. The 654 rows represent 161 physically identical classes. At the original ledger, pooling reduces MSE to 0.005841. Reallocating across classes takes the cut below the shared direct control on this instance. Equal shots per class give 0.007742, so the inferential and allocation changes both matter. The true-means row is an evaluator-only comparison; its feasible MSE differs from the relaxed lower bound by less than $7.5\times10^{-8}$.
+
+\paragraph{Can adaptive pilots themselves enter the final estimate?}
+Let $P$ be the unbiased class polynomial evaluated on the pilots and $M$ the same polynomial on independent new shots, whose numbers depend on the pilots. Conditioning on all pilot records gives $\mathbb E[M\mid\mathrm{pilot}]=F(\mu)$, hence $\operatorname{Cov}(P,M)=0$. Every \emph{fixed} weight $w$ gives an unbiased $wP+(1-w)M$, with covariance $w^2\operatorname{Cov}(P)+(1-w)^2\mathbb E[\operatorname{Cov}(M\mid\mathrm{pilot})]$. Choosing $w$ from those pilot outcomes needs a separate argument. In the table eight pilots per class consume 1,288 shots; only the other 10,712 can inform $M$. Across 128 pilot draws, the posterior design using $M$ alone gives mean MSE $0.004046\pm0.000007$ (one Monte Carlo standard error over pilot randomness). Giving $P$ its spending fraction $w=1288/12000$ increases MSE despite preserving unbiasedness. The result identifies the cost of a noisy pilot-only estimate. The conditional main-stage variance was integrated analytically.
+
+\paragraph{Fresh test and remaining conjecture.}
+Four new six-qubit modular seeds (814301--814304) were fixed before generating the circuits. Width, topology, relabeling, noise and shot budget match the archived instance. Apply the zero-pilot pooled rule to the same structured-cut primary and direct magnetization pair; fall back to shared direct when expansion exceeds the original caps. The first two seeds require 7,776 and 1,296 QPD recipes and are infeasible. At seed 814303 the cut loses, 0.006445 versus 0.006126. At seed 814304 it wins, 0.003846 versus 0.004140. Across all four, mean MSE is 0.005393 with fallback versus 0.005386 for always-direct. Thus the archived reversal replicates on one new circuit; these four do not establish an average policy gain.
+
+\emph{Refined conjecture.} Among feasible cuts with many equivalent settings, a selector that estimates the remaining squared-bias gain after accounting for Eq.~\eqref{eq:c2cov} can beat shared direct on an independently sampled suite at fixed coverage. Freeze the estimator, cut generator, pilot fraction and selector threshold. Block measurement times, include a repeated calibration sentinel, and split a stream if its parity distribution shifts appreciably across blocks. Evaluate on fresh circuit seeds, report the fraction that pass the expansion cap, and score every fallback. Compare against pooled estimation on the old ledger as well as the one-setting direct control. A nonnegative out-of-sample paired MSE difference fails the proposed advantage. With several masks measured on a shared bitstring, extending Eq.~\eqref{eq:c2cov} requires within-stream mixed moments of those masks.

@@ -1,0 +1,8 @@
+{
+  "selection": "At each width use the numerically first new generator seed with a feasible graph-matched primary cut, selected by feasibility alone.",
+  "budget": 12000,
+  "replicates": 1,
+  "direct_seed": 533197,
+  "cut_seed": 711391,
+  "estimates": "Log raw all-Z outcome counts for direct and positive-sign counts and integer ledger for each compiled cut stream. The two plans each receive 12000 native circuit executions. The same simulator seed schedule is offset by width for reproducibility."
+}

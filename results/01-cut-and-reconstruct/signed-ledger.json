@@ -1,0 +1,86 @@
+[
+  {
+    "experiment index": 0,
+    "recipe (1-based)": 1,
+    "fragment": "0",
+    "physical width": 2,
+    "physical shots": 2795
+  },
+  {
+    "experiment index": 1,
+    "recipe (1-based)": 2,
+    "fragment": "0",
+    "physical width": 2,
+    "physical shots": 751
+  },
+  {
+    "experiment index": 2,
+    "recipe (1-based)": 3,
+    "fragment": "0",
+    "physical width": 2,
+    "physical shots": 751
+  },
+  {
+    "experiment index": 3,
+    "recipe (1-based)": 4,
+    "fragment": "0",
+    "physical width": 2,
+    "physical shots": 751
+  },
+  {
+    "experiment index": 4,
+    "recipe (1-based)": 5,
+    "fragment": "0",
+    "physical width": 2,
+    "physical shots": 751
+  },
+  {
+    "experiment index": 5,
+    "recipe (1-based)": 6,
+    "fragment": "0",
+    "physical width": 2,
+    "physical shots": 203
+  },
+  {
+    "experiment index": 6,
+    "recipe (1-based)": 1,
+    "fragment": "1",
+    "physical width": 2,
+    "physical shots": 2795
+  },
+  {
+    "experiment index": 7,
+    "recipe (1-based)": 2,
+    "fragment": "1",
+    "physical width": 2,
+    "physical shots": 750
+  },
+  {
+    "experiment index": 8,
+    "recipe (1-based)": 3,
+    "fragment": "1",
+    "physical width": 2,
+    "physical shots": 750
+  },
+  {
+    "experiment index": 9,
+    "recipe (1-based)": 4,
+    "fragment": "1",
+    "physical width": 2,
+    "physical shots": 750
+  },
+  {
+    "experiment index": 10,
+    "recipe (1-based)": 5,
+    "fragment": "1",
+    "physical width": 2,
+    "physical shots": 750
+  },
+  {
+    "experiment index": 11,
+    "recipe (1-based)": 6,
+    "fragment": "1",
+    "physical width": 2,
+    "physical shots": 203
+  }
+]

@@ -1,0 +1,55 @@
+% Standalone English reading note. Compile with pdflatex.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[margin=25mm,top=22mm,bottom=22mm]{geometry}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{192E37}
+\definecolor{accent}{HTML}{176664}
+\definecolor{muted}{HTML}{465C63}
+\hypersetup{pdftitle={Reading note - Predicting Many Properties of a Quantum System from Very Few Measurements},pdfauthor={WQCC Planner reading notes}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.4em}
+\newcommand{\notesection}[1]{\par\vspace{12pt}{\sffamily\bfseries\color{accent}#1\par}\vspace{3pt}}
+\begin{document}
+\color{ink}
+{\sffamily\small\color{muted}WQCC Planner\enspace/\enspace Literature notes\hfill 2020\par}
+\vspace{11pt}
+{\sffamily\bfseries\fontsize{22}{25}\selectfont\raggedright Predicting Many Properties of a Quantum System from Very Few Measurements\par}
+\vspace{7pt}
+{\small\raggedright Hsin-Yuan Huang, Richard Kueng, John Preskill\par}
+\vspace{7pt}
+{\color{accent}\rule{\linewidth}{0.6pt}\par}
+\vspace{4pt}
+{\itshape\raggedright How can one measurement record answer several observable queries?\par}
+
+\notesection{Contribution}
+Huang, Kueng and Preskill introduce classical shadows, a compact randomized measurement
+record from which many properties of the same state can be estimated. For $M$ target
+observables the number of samples depends logarithmically on $M$ at fixed accuracy and
+failure probability. The prefactor depends on the observables and the measurement
+ensemble. It can grow rapidly for observables with large support.
+
+\notesection{Method}
+For each fresh state preparation the protocol draws a random measurement basis, measures
+the state, and records the basis and outcome. Applying the inverse of the average
+measurement channel yields an unbiased classical snapshot. The trace of an observable
+against a snapshot estimates that observable. A median of independent block averages
+gives simultaneous high-probability guarantees. The paper analyzes global Clifford and
+local random Pauli measurements. Which ensemble is efficient depends on the shadow norm
+of the requested properties.
+
+\notesection{Relevance to the WQCC experiment}
+For WQCC's two diagonal observables, a direct computational-basis shot already supplies
+both the endpoint parity and the site magnetizations. It is a natural baseline for any
+future randomized measurement comparison. Applying a shadow estimator to cut data would
+also require propagating the cut coefficients, signs, and fragment sampling costs into
+its uncertainty.
+
+\notesection{Source}
+{\small\raggedright Algorithm 1, Theorem 1 and Supplementary Information, Sec. 1.\par
+\href{https://arxiv.org/abs/2002.08953v2}{arXiv:2002.08953v2}\enspace$\cdot$\enspace\href{https://doi.org/10.1038/s41567-020-0932-7}{Published article}\par}
+\end{document}

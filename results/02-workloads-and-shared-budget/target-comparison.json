@@ -1,0 +1,24 @@
+[
+  {
+    "target": "endpoint_ZZ",
+    "estimate": 0.445494424658227,
+    "ideal_reference": 0.4635752775599819,
+    "absolute_error": 0.01808085290175493,
+    "shots": 5962,
+    "sampling_interval": [
+      0.30940984879533895,
+      0.5955374618775496
+    ]
+  },
+  {
+    "target": "mean_Z",
+    "estimate": 0.6575027839171812,
+    "ideal_reference": 0.66987796984271,
+    "absolute_error": 0.012375185925528775,
+    "shots": 6038,
+    "sampling_interval": [
+      0.34487373570162183,
+      0.8794921048260455
+    ]
+  }
+]

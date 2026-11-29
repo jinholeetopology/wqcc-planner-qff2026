@@ -1,0 +1,418 @@
+[
+  {
+    "group": "official",
+    "title": "Simulating Large Quantum Circuits on a Small Quantum Computer",
+    "authors": [
+      "Peng, Tianyi",
+      "Harrow, Aram",
+      "Ozols, Maris",
+      "Wu, Xiaodi"
+    ],
+    "first_submitted": "2019-03-29",
+    "arxiv_id": "1904.00102",
+    "pdf_version": "1904.00102v2",
+    "landing_page": "https://arxiv.org/abs/1904.00102v2",
+    "pdf_url": "https://arxiv.org/pdf/1904.00102v2",
+    "publisher_doi": "10.1103/PhysRevLett.125.150504",
+    "local_file": "pdf/1904.00102.pdf",
+    "pages": 20,
+    "bytes": 728962,
+    "sha256": "a8aafb35e8bbe3ea8bd3ad969204ee817a1e14114f30e1aed31e1723ee822466",
+    "note_ko": "작은 장치에서 큰 회로를 모사할 때 회로의 분할 구조가 계산 비용에 미치는 영향을 분석한다."
+  },
+  {
+    "group": "official",
+    "title": "Constructing a virtual two-qubit gate by sampling single-qubit operations",
+    "authors": [
+      "Mitarai, Kosuke",
+      "Fujii, Keisuke"
+    ],
+    "first_submitted": "2019-09-17",
+    "arxiv_id": "1909.07534",
+    "pdf_version": "1909.07534v2",
+    "landing_page": "https://arxiv.org/abs/1909.07534v2",
+    "pdf_url": "https://arxiv.org/pdf/1909.07534v2",
+    "publisher_doi": "10.1088/1367-2630/abd7bc",
+    "local_file": "pdf/1909.07534.pdf",
+    "pages": 13,
+    "bytes": 570668,
+    "sha256": "2b1ef3abd5d60ea1838b96653378bb7d35856912cdf7e8b7ed6e218181472d9c",
+    "note_ko": "두 큐비트 게이트를 부호가 있는 국소 연산들의 합으로 대체한다. 1번 노트북에서 절단 조각의 측정 평균을 결합하는 근거다."
+  },
+  {
+    "group": "official",
+    "title": "Cutting circuits with multiple two-qubit unitaries",
+    "authors": [
+      "Schmitt, Lukas",
+      "Piveteau, Christophe",
+      "Sutter, David"
+    ],
+    "first_submitted": "2023-12-18",
+    "arxiv_id": "2312.11638",
+    "pdf_version": "2312.11638v4",
+    "landing_page": "https://arxiv.org/abs/2312.11638v4",
+    "pdf_url": "https://arxiv.org/pdf/2312.11638v4",
+    "publisher_doi": "10.22331/q-2025-02-18-1634",
+    "local_file": "pdf/2312.11638.pdf",
+    "pages": 24,
+    "bytes": 815806,
+    "sha256": "0b4533df47db5a857f263fc0ac6332bf64ca48884b9ef75373f81bcbd890a0ec",
+    "note_ko": "두 큐비트 게이트 여러 개를 함께 분해할 때 가능한 최소 샘플링 비용을 분석한다. 절단 수와 복원 비용이 어떤 관계인지 살필 때 유용하다."
+  },
+  {
+    "group": "official",
+    "title": "Optimal wire cutting with classical communication",
+    "authors": [
+      "Brenner, Lukas",
+      "Piveteau, Christophe",
+      "Sutter, David"
+    ],
+    "first_submitted": "2023-02-07",
+    "arxiv_id": "2302.03366",
+    "pdf_version": "2302.03366v1",
+    "landing_page": "https://arxiv.org/abs/2302.03366v1",
+    "pdf_url": "https://arxiv.org/pdf/2302.03366v1",
+    "publisher_doi": "10.1109/TIT.2025.3601047",
+    "local_file": "pdf/2302.03366.pdf",
+    "pages": 17,
+    "bytes": 285366,
+    "sha256": "9193ad42241bde82b76c4629977792cb5ddaa187f40a939594541ba55372c729",
+    "note_ko": "고전 통신 허용 여부에 따라 와이어 절단의 최적 오버헤드가 달라짐을 보인다. WQCC의 게이트 절단과 비교할 이론적 기준이다."
+  },
+  {
+    "group": "official",
+    "title": "Doubly optimal parallel wire cutting without ancilla qubits",
+    "authors": [
+      "Harada, Hiroyuki",
+      "Wada, Kaito",
+      "Yamamoto, Naoki"
+    ],
+    "first_submitted": "2023-03-13",
+    "arxiv_id": "2303.07340",
+    "pdf_version": "2303.07340v2",
+    "landing_page": "https://arxiv.org/abs/2303.07340v2",
+    "pdf_url": "https://arxiv.org/pdf/2303.07340v2",
+    "publisher_doi": "10.1103/PRXQuantum.5.040308",
+    "local_file": "pdf/2303.07340.pdf",
+    "pages": 33,
+    "bytes": 1251225,
+    "sha256": "07c5a663686b3612c40fd2492253ec4662003c46ba41058955c74dc000cf020c",
+    "note_ko": "보조 큐비트 없는 병렬 와이어 절단에서 측정 오버헤드와 분해 채널 수를 함께 다룬다. 측정 설정 개수와 샷 수를 구별할 때 참고할 수 있다."
+  },
+  {
+    "group": "official",
+    "title": "Enhanced Quantum Circuit Cutting Framework for Sampling Overhead Reduction",
+    "authors": [
+      "Chen, Po-Hung",
+      "Chiou, Dah-Wei",
+      "Chen, Bo-Hung",
+      "Jiang, Jie-Hong Roland"
+    ],
+    "first_submitted": "2024-12-23",
+    "arxiv_id": "2412.17704",
+    "pdf_version": "2412.17704v3",
+    "landing_page": "https://arxiv.org/abs/2412.17704v3",
+    "pdf_url": "https://arxiv.org/pdf/2412.17704v3",
+    "publisher_doi": null,
+    "local_file": "pdf/2412.17704.pdf",
+    "pages": 29,
+    "bytes": 1020431,
+    "sha256": "cc5d6adfbce1facdfee7b23fbec4de9a7164320cde3e598002ef6d7ca9f1bcc5",
+    "note_ko": "ShotQC는 최종 추정량의 분산에 기여하는 정도에 따라 조각별 샷을 적응적으로 배분하고 절단 매개변수를 최적화한다. 후속 실험에서 비교할 배분 방법이다."
+  },
+  {
+    "group": "official",
+    "title": "A Quantum Approximate Optimization Algorithm",
+    "authors": [
+      "Farhi, Edward",
+      "Goldstone, Jeffrey",
+      "Gutmann, Sam"
+    ],
+    "first_submitted": "2014-11-14",
+    "arxiv_id": "1411.4028",
+    "pdf_version": "1411.4028v1",
+    "landing_page": "https://arxiv.org/abs/1411.4028v1",
+    "pdf_url": "https://arxiv.org/pdf/1411.4028v1",
+    "publisher_doi": null,
+    "local_file": "pdf/1411.4028.pdf",
+    "pages": 16,
+    "bytes": 163872,
+    "sha256": "0b8f8649ffa0ae294d74a5d67a2198754283aa397771cc5b8c72161f3d1bb0a3",
+    "note_ko": "QAOA 원 논문이다. WQCC의 그래프 회로에서 각도를 고정한 뒤 측정하는 비용함수의 배경을 제공한다."
+  },
+  {
+    "group": "official",
+    "title": "A variational eigenvalue solver on a quantum processor",
+    "authors": [
+      "Peruzzo, Alberto",
+      "McClean, Jarrod",
+      "Shadbolt, Peter",
+      "Yung, Man-Hong",
+      "Zhou, Xiao-Qi",
+      "Love, Peter J.",
+      "Aspuru-Guzik, Alán",
+      "O'Brien, Jeremy L."
+    ],
+    "first_submitted": "2013-04-10",
+    "arxiv_id": "1304.3061",
+    "pdf_version": "1304.3061v1",
+    "landing_page": "https://arxiv.org/abs/1304.3061v1",
+    "pdf_url": "https://arxiv.org/pdf/1304.3061v1",
+    "publisher_doi": "10.1038/ncomms5213",
+    "local_file": "pdf/1304.3061.pdf",
+    "pages": 10,
+    "bytes": 880492,
+    "sha256": "9a931faa3adedab5bb3a28440354ff8ba796ee62dd0086956afaac6c3e270694",
+    "note_ko": "VQE의 양자 측정과 고전 최적화 절차를 제시한다. WQCC가 다루는 고정된 상태의 에너지 추정 단계에 해당하는 배경이다."
+  },
+  {
+    "group": "related",
+    "title": "Noise-aware selection of circuit cutting strategies under hardware noise non-uniformity",
+    "authors": [
+      "Pal, Debarthi",
+      "Majumdar, Ritajit",
+      "Seshadri, Padmanabha Venkatagiri",
+      "Ray, Anupama",
+      "Simmhan, Yogesh"
+    ],
+    "first_submitted": "2026-04-27",
+    "arxiv_id": "2604.24422",
+    "pdf_version": "2604.24422v1",
+    "landing_page": "https://arxiv.org/abs/2604.24422v1",
+    "pdf_url": "https://arxiv.org/pdf/2604.24422v1",
+    "publisher_doi": null,
+    "local_file": "pdf/2604.24422.pdf",
+    "pages": 11,
+    "bytes": 1912986,
+    "sha256": "999b147bac0c70c2a958f85d4b3104bcb10efb9967265c64bb6b8b8dd104c4e5",
+    "note_ko": "저오류 큐비트·커플러가 모인 영역에 맞춰 절단에 적용할 장치 제약을 선택한다. 물리적 위치별 잡음을 고려한다는 점에서 가장 가까운 선행연구다."
+  },
+  {
+    "group": "related",
+    "title": "MAESTROCUT: Dynamic, Noise-Adaptive, and Secure Quantum Circuit Cutting on Near-Term Hardware",
+    "authors": [
+      "Punch, Samuel",
+      "Guha, Krishnendu"
+    ],
+    "first_submitted": "2025-08-31",
+    "arxiv_id": "2509.00811",
+    "pdf_version": "2509.00811v1",
+    "landing_page": "https://arxiv.org/abs/2509.00811v1",
+    "pdf_url": "https://arxiv.org/pdf/2509.00811v1",
+    "publisher_doi": null,
+    "local_file": "pdf/2509.00811.pdf",
+    "pages": 14,
+    "bytes": 1041382,
+    "sha256": "eb37268ca54c5c574f26311ec12e75d588c16b892192d474094f79feba85375f",
+    "note_ko": "MaestroCut은 드리프트와 분산 추정에 맞춰 회로를 다시 분할하고 샷을 재배분하는 방법을 제안한다. 고정 예산에서 정적 규칙과 적응형 규칙을 비교할 근거다."
+  },
+  {
+    "group": "related",
+    "title": "Noise-Adaptive Compiler Mappings for Noisy Intermediate-Scale Quantum Computers",
+    "authors": [
+      "Murali, Prakash",
+      "Baker, Jonathan M.",
+      "Abhari, Ali Javadi",
+      "Chong, Frederic T.",
+      "Martonosi, Margaret"
+    ],
+    "first_submitted": "2019-01-30",
+    "arxiv_id": "1901.11054",
+    "pdf_version": "1901.11054v1",
+    "landing_page": "https://arxiv.org/abs/1901.11054v1",
+    "pdf_url": "https://arxiv.org/pdf/1901.11054v1",
+    "publisher_doi": null,
+    "local_file": "pdf/1901.11054.pdf",
+    "pages": 14,
+    "bytes": 1532940,
+    "sha256": "3a5bfa4a3180a2ca10d1d05eb40dace9408ef670b72045c3758f1295a0bb95f8",
+    "note_ko": "장치 보정값을 이용해 큐비트 배치와 라우팅을 선택하고 IBM 장비에서 평가한다. 물리 연결별 오류를 사용하는 직접 실행 대조군을 설계할 때 참고할 수 있다."
+  },
+  {
+    "group": "related",
+    "title": "CutQC: Using Small Quantum Computers for Large Quantum Circuit Evaluations",
+    "authors": [
+      "Tang, Wei",
+      "Tomesh, Teague",
+      "Suchara, Martin",
+      "Larson, Jeffrey",
+      "Martonosi, Margaret"
+    ],
+    "first_submitted": "2020-12-03",
+    "arxiv_id": "2012.02333",
+    "pdf_version": "2012.02333v3",
+    "landing_page": "https://arxiv.org/abs/2012.02333v3",
+    "pdf_url": "https://arxiv.org/pdf/2012.02333v3",
+    "publisher_doi": "10.1145/3445814.3446758",
+    "local_file": "pdf/2012.02333.pdf",
+    "pages": 14,
+    "bytes": 850270,
+    "sha256": "38690db2d4f36224c803d17754a9323dfca317e0f70ecdc6ee11cd39c502456d",
+    "note_ko": "CutQC는 절단점을 선택하고 부분회로 출력에서 전체 결과를 복원한다. 자동 분할과 고전적 복원 비용을 다룬 시스템 선행연구다."
+  },
+  {
+    "group": "related",
+    "title": "Quantum Circuit Cutting with Maximum Likelihood Tomography",
+    "authors": [
+      "Perlin, Michael A.",
+      "Saleem, Zain H.",
+      "Suchara, Martin",
+      "Osborn, James C."
+    ],
+    "first_submitted": "2020-05-22",
+    "arxiv_id": "2005.12702",
+    "pdf_version": "2005.12702v4",
+    "landing_page": "https://arxiv.org/abs/2005.12702v4",
+    "pdf_url": "https://arxiv.org/pdf/2005.12702v4",
+    "publisher_doi": "10.1038/s41534-021-00390-6",
+    "local_file": "pdf/2005.12702.pdf",
+    "pages": 17,
+    "bytes": 770370,
+    "sha256": "efd7460b346ed54cc3ae7bb3730bba4ca6df54429505c7ffe5f3ef2da477ffb9",
+    "note_ko": "조각 측정 데이터에서 최대우도 단층촬영으로 물리적으로 가능한 출력 분포를 복원한다. 유한 샷에서 추정기의 선택이 결과에 미치는 영향을 다룬다."
+  },
+  {
+    "group": "related",
+    "title": "Fast quantum circuit cutting with randomized measurements",
+    "authors": [
+      "Lowe, Angus",
+      "Medvidović, Matija",
+      "Hayes, Anthony",
+      "O'Riordan, Lee J.",
+      "Bromley, Thomas R.",
+      "Arrazola, Juan Miguel",
+      "Killoran, Nathan"
+    ],
+    "first_submitted": "2022-07-29",
+    "arxiv_id": "2207.14734",
+    "pdf_version": "2207.14734v2",
+    "landing_page": "https://arxiv.org/abs/2207.14734v2",
+    "pdf_url": "https://arxiv.org/pdf/2207.14734v2",
+    "publisher_doi": "10.22331/q-2023-03-02-934",
+    "local_file": "pdf/2207.14734.pdf",
+    "pages": 25,
+    "bytes": 1041543,
+    "sha256": "d64bbc47d0f4e73bf2d4425b5f428293ad7307adc5bf8d564197dc8775bf3fff",
+    "note_ko": "무작위 측정·상태 준비 채널을 사용해 회로를 절단한다. 와이어 절단에서 측정 방법에 따른 표본 복잡도를 비교할 수 있다."
+  },
+  {
+    "group": "related",
+    "title": "Circuit knitting with classical communication",
+    "authors": [
+      "Piveteau, Christophe",
+      "Sutter, David"
+    ],
+    "first_submitted": "2022-04-29",
+    "arxiv_id": "2205.00016",
+    "pdf_version": "2205.00016v3",
+    "landing_page": "https://arxiv.org/abs/2205.00016v3",
+    "pdf_url": "https://arxiv.org/pdf/2205.00016v3",
+    "publisher_doi": "10.1109/TIT.2023.3310797",
+    "local_file": "pdf/2205.00016.pdf",
+    "pages": 20,
+    "bytes": 345943,
+    "sha256": "29757d4cc112e84460cdf4ee70b73c9536731fc15bfe76f4ad73dc27ceb432ca",
+    "note_ko": "부분회로 사이에 고전 통신을 허용하는 조건에서 비국소 게이트의 준확률 분해 비용을 분석한다."
+  },
+  {
+    "group": "related",
+    "title": "Evaluating Quantum Wire Cutting for QAOA: Performance Benchmarks in Ideal and Noisy Environments",
+    "authors": [
+      "Meulen, Michel",
+      "Neumann, Niels M. P.",
+      "Verbree, Jasper"
+    ],
+    "first_submitted": "2026-02-03",
+    "arxiv_id": "2602.03482",
+    "pdf_version": "2602.03482v1",
+    "landing_page": "https://arxiv.org/abs/2602.03482v1",
+    "pdf_url": "https://arxiv.org/pdf/2602.03482v1",
+    "publisher_doi": null,
+    "local_file": "pdf/2602.03482.pdf",
+    "pages": 10,
+    "bytes": 2775424,
+    "sha256": "ec028ce78a050ff6fe11c849afceb780e09abb7dfdc7df49acec8c74ab1a7829",
+    "note_ko": "QAOA 와이어 절단을 이상·잡음 시뮬레이션에서 비교한다. 절단 후 조각이 많아지는 조건에서 정확도가 악화되는 사례를 다룬다."
+  },
+  {
+    "group": "related",
+    "title": "Circuit cutting with classical side information",
+    "authors": [
+      "Piveteau, Christophe",
+      "Schmitt, Lukas",
+      "Sutter, David"
+    ],
+    "first_submitted": "2025-03-28",
+    "arxiv_id": "2503.22384",
+    "pdf_version": "2503.22384v1",
+    "landing_page": "https://arxiv.org/abs/2503.22384v1",
+    "pdf_url": "https://arxiv.org/pdf/2503.22384v1",
+    "publisher_doi": "10.1103/38mx-36k6",
+    "local_file": "pdf/2503.22384.pdf",
+    "pages": 25,
+    "bytes": 376898,
+    "sha256": "079e480bf6ccf31a80b6ca1a35062b472544e60939b1abf1af343c3369127a0d",
+    "note_ko": "부분회로의 중간 측정에서 얻은 고전 정보를 복원에 쓸 때 샘플링 비용이 줄어드는 조건을 분석한다."
+  },
+  {
+    "group": "related",
+    "title": "Optimized Circuit Cutting for QAOA Sampling Tasks",
+    "authors": [
+      "Wagner, Friedrich",
+      "Ufrecht, Christian",
+      "Braun, Martin",
+      "Scherer, Daniel D."
+    ],
+    "first_submitted": "2025-07-09",
+    "arxiv_id": "2507.06649",
+    "pdf_version": "2507.06649v1",
+    "landing_page": "https://arxiv.org/abs/2507.06649v1",
+    "pdf_url": "https://arxiv.org/pdf/2507.06649v1",
+    "publisher_doi": null,
+    "local_file": "pdf/2507.06649.pdf",
+    "pages": 4,
+    "bytes": 233856,
+    "sha256": "8f156f776e8f0be188678697c6298f1c3b549d50e36da178d60f5ed59671e151",
+    "note_ko": "학습된 QAOA 회로에서 해 비트열을 샘플링하는 과제에 절단을 적용한다. 하드웨어 잡음 감소와 샘플 분포 변화 사이의 절충을 다룬다."
+  },
+  {
+    "group": "related",
+    "title": "Deterministic improvements of quantum measurements with grouping of compatible operators, non-local transformations, and covariance estimates",
+    "authors": [
+      "Yen, Tzu-Ching",
+      "Ganeshram, Aadithya",
+      "Izmaylov, Artur F."
+    ],
+    "first_submitted": "2022-01-05",
+    "arxiv_id": "2201.01471",
+    "pdf_version": "2201.01471v3",
+    "landing_page": "https://arxiv.org/abs/2201.01471v3",
+    "pdf_url": "https://arxiv.org/pdf/2201.01471v3",
+    "publisher_doi": null,
+    "local_file": "pdf/2201.01471.pdf",
+    "pages": 9,
+    "bytes": 562092,
+    "sha256": "0766765eddad2f82d51cbcdfb8405b40abab48483cb02144cd5ecdb25ce5607e",
+    "note_ko": "호환되는 Pauli 항의 그룹화와 공분산 추정으로 필요한 측정량을 줄이는 방법을 비교한다. 같은 샷으로 여러 항을 측정할 때의 배분·분산 분석과 연결된다."
+  },
+  {
+    "group": "related",
+    "title": "Predicting Many Properties of a Quantum System from Very Few Measurements",
+    "authors": [
+      "Huang, Hsin-Yuan",
+      "Kueng, Richard",
+      "Preskill, John"
+    ],
+    "first_submitted": "2020-02-18",
+    "arxiv_id": "2002.08953",
+    "pdf_version": "2002.08953v2",
+    "landing_page": "https://arxiv.org/abs/2002.08953v2",
+    "pdf_url": "https://arxiv.org/pdf/2002.08953v2",
+    "publisher_doi": "10.1038/s41567-020-0932-7",
+    "local_file": "pdf/2002.08953.pdf",
+    "pages": 40,
+    "bytes": 2686535,
+    "sha256": "7d0b0d0896354d6261fa36f3e4b5ed79c5b0334c966310d5d516e53671e0eef5",
+    "note_ko": "고전 그림자(classical shadows)를 통해 한 측정 기록 집합에서 여러 관측량을 추정한다. 서로 다른 목표가 측정 샷을 공유하는 방법을 검토할 출발점이다."
+  }
+]

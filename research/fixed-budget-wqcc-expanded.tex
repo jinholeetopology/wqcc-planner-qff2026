@@ -1,0 +1,1076 @@
+% Self-contained English research manuscript. Compile with latexmk -pdf.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,tabularx,array}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[a4paper,inner=24mm,outer=24mm,top=24mm,bottom=24mm,headsep=7mm]{geometry}
+\usepackage{fancyhdr,needspace,titlesec,enumitem,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{172E3C}
+\definecolor{teal}{HTML}{12645F}
+\usepackage[unicode,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={When does circuit cutting pay? Observable bias, record reuse, and calibrated switching},pdfauthor={WQCC Planner research notes},bookmarksnumbered=true}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\sffamily WQCC Planner}\fancyhead[R]{\small\sffamily Circuit cutting under a shared shot budget}
+\fancyfoot[R]{\small\sffamily\thepage}\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\titleformat{\section}{\Large\sffamily\bfseries\color{teal}}{\thesection}{.55em}{}
+\titleformat{\paragraph}[runin]{\bfseries}{}{0pt}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{teal}}{\thesubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.1em}{.45em}
+\titlespacing*{\paragraph}{0pt}{.46em}{.5em}
+\setlist{nosep,leftmargin=1.6em}
+\newcommand{\file}[1]{\nolinkurl{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\src}[2]{\href{#1}{#2}}
+\begin{document}
+\color{ink}
+{\small\sffamily WQCC PLANNER\quad /\quad BEYOND TRACK\hfill 29 NOVEMBER 2026\par}
+\vspace{6mm}
+{\fontsize{29}{32}\selectfont\sffamily\bfseries When does circuit cutting pay?\par}
+\smallskip
+{\Large\sffamily Observable bias, record reuse, and calibrated switching\par}
+\vspace{4mm}
+A circuit cut pays when its reduction in squared bias exceeds the extra variance of estimating every requested observable. At a total budget of 12,000 physical shots, the partition and the state preparation can each reverse the result. We test this in the original workbook's modular generator and in a controlled family with a single removable noisy link. All noise models are synthetic.
+
+\paragraph{Why the earlier six-qubit average failed to improve.}
+Two of four cuts exceeded the recipe cap. Of the two executable cuts, both reduced squared bias. One increased MSE by .000318, largely because fewer shots were left to estimate magnetization. The other reduced MSE by .000293. Their contributions almost canceled. A graph-based partition tested on 24 new circuits per width lowered average MSE by 21.8\% at six qubits and 13.7\% at eight, counting direct fallbacks. On 40 independently drawn circuits per width the same rule lowered MSE by 34.5\% and 10.8\%, respectively. It still lost on 11 feasible six-qubit circuits and one feasible eight-qubit circuit in the confirmation. On 256 further seeds per width, a 256-shot routing pilot failed to improve on graph matching after charging those shots to the same budget. The eight-qubit count-only lower bound also exceeded the graph risk on the test panel (Sec.~\ref{sec:wide-open}).
+
+At six and eight qubits, joint magnetization lowered mean MSE by 3.97\% and 0.94\% versus separate readout. The no-pilot joint policy beat shared direct by 31.92\% and 19.50\%. On 512 fresh six-qubit circuits, mixing 8\% of the direct endpoint parity into the fragment estimate saved another 0.385\%. Sections~\ref{sec:review-control}--\ref{sec:review-transfer} give the controls and limits of transfer.
+
+\medskip\textbf{Where the new results are}\par\smallskip
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.28\linewidth}X@{}}
+\toprule
+Question & Finding and location\\\midrule
+Can the cut be executed? & For the one-layer eight-qubit workbook generator, fixed pairs pass the cut cap with probability $4/945$. Choosing pairs from the interaction graph raises this to $4/9$. Sec.~\ref{sec:native-transfer}.\\[4pt]
+When does a noisy link justify cutting? & On polarized bridge circuits the critical two-qubit depolarizing strength was .0223--.0291 at six qubits and .0229--.0285 at eight. Tilted preparations stayed below the required bias benefit through noise strength .120. Sec.~\ref{sec:wide-bridge}.\\[4pt]
+Can the choice be made before shots? & A cap-limited Pauli calculation sometimes certifies either action. A simpler rule using the preparation and hotspot harmed none of 40 new seed clusters per width on its switched profiles. Secs.~\ref{sec:wide-cert} and~\ref{sec:wide-confirm}.\\[4pt]
+How durable are the conclusions? & We bound sensitivity to an uncertain reference, quantify the cost of a pilot, and prove how integer allocation can create disconnected winning budgets. Secs.~\ref{sec:wider-theory} and~\ref{sec:wide-budget}.\\
+\bottomrule
+\end{tabularx}
+\paragraph{Reading the study.}
+Sections~\ref{sec:design} through~\ref{sec:window} develop the original estimators and four-qubit comparisons. Section~\ref{sec:agenda} tests the conjectures at greater width. Circuit-generator probabilities, population MSE in the declared noise model, and finite-shot Aer replays measure different quantities. The literature comparison is scoped to the cited primary works.
+\clearpage
+\section{What a fixed-budget comparison measures}\label{sec:design}
+A physical shot executes one compiled circuit once and returns a classical record. The planner estimates a primary observable and mean magnetization, $Z_{\mathrm{avg}}$, on the same input circuit. For plan $p$, target $t$, ideal value $y_t$, and noisy expectation $m_{p,t}$, the risk at budget $B$ is
+\[
+ R_p(B)=\tfrac12\sum_{t=1}^2\left[(m_{p,t}-y_t)^2+
+                  \Var(\widehat y_{p,t})\right].
+\]
+The estimators in this formula are unbiased for their noisy target. All comparisons charge preparation, fragment measurements and any pilots to the stated budget. Root risk across a cohort means the square root of the mean of the case MSEs. A sampled RMSE from repeated runs is a distinct quantity. The true noisy means and $y_t$ enter retrospective scoring. Deployable selectors use only the inputs described in each experiment.
+
+\paragraph{The workbook baseline.}
+For target $t$ the unpooled reconstruction uses a signed sum $c_0+\sum_r c_r\prod_{i\in I_r}\overline X_i$. Each occurrence has its own $n_i$ independent signs of mean $\mu_i$, including cut and observable parity bits. For this baseline only, all the $I_r$ use disjoint physical samples. Its exact variance and sharp distribution-free envelope follow from multiplying independent second moments and maximizing the multilinear expression over $\mu_i^2\in[0,1]$,
+\begin{equation}\label{eq:independent}
+ \Var(\widehat y_t)=\sum_r c_r^2\!\left[\prod_{i\in I_r}\left(\mu_i^2+\frac{1-\mu_i^2}{n_i}\right)
+                        -\prod_{i\in I_r}\mu_i^2\right]
+ \ \le\ \sum_r\frac{c_r^2}{\min_{i\in I_r}n_i}.
+\end{equation}
+For one product the maximum is attained by setting one minimum-shot factor's squared mean to zero and the others to one. The same assignment can be made separately for disjoint products. In the archived modular case the original cut/direct pair spent 11,700 and 300 shots on the two targets. Compared with measuring both directly, cutting reduced the primary bias and increased its variance by a factor of 133. Scanning integer budgets through the original allocator gave a first cut win at 57,199 shots for that candidate pair. Replacing the estimator changes that comparison.
+
+\paragraph{Candidates, maps and controls.}
+The four-qubit experiments use a fixed line with a strong CX depolarizing parameter 0.056 and two weaker links of 0.003. The strong link is on the left or at the center. The two layouts have the same mean error. Circuit families are QAOA, spin dynamics, variational energy and modular circuits. A nine-candidate experiment considers direct, automatic and structured cuts for each target. A two-action experiment allows only direct/direct or structured-cut/direct. A single plan can be realized by several strategy labels. C1 and C3 use disjoint records with the same integer coefficient allocator on both sides. C2 also permits the strongest matched shared-record direct control in its test, one all-$Z$ readout of a common circuit for both targets. Reported six-qubit experiments use the original ring profile, whose per-edge rates can differ from the four-qubit line.
+
+\paragraph{Experimental units.}
+Noise profiles of one circuit are paired. For the initial experiments the circuit counts are eight archival and eight new four-qubit circuits for C1, six new six-qubit circuits for its transfer, four new six-qubit modular circuits for C2, 48 calibration and 24 test circuits for C3, and 12 further four-qubit circuits shared by C1 and C3. The six-qubit C1 and C2 panels use different seeds, estimators and controls. The common panel compares C1 and C3 on identical circuits, candidate sets and budgets. Local design files preserve seed lists and choices.
+
+\Needspace{7\baselineskip}
+\section{C1. A bias certificate for non-Clifford cut plans}
+\label{sec:extension-pauli}
+
+\paragraph{Prior work and the design question.}
+Rudolph et al.\ describe sparse backward propagation of Pauli observables, including truncation strategies. Gonz\'alez-Garc\'ia, Cirac and Trivedi identify conditions for efficient noisy Pauli-path simulation and give examples where path truncation fails. Eddins, Tran and Rall bound the effect of individual error channels on a target observable to allocate probabilistic error cancellation. A subsequent study by Eddins et al.\ propagates inverse noise channels into an observable to be measured. Kyaw, D\'iez-Valle and Saxena connect a learned small-circuit mitigator with cut reconstruction and discuss coefficient-amplified uncertainty. These results motivate a different operational question. Can the signed \emph{change} in each measured parity, without either marginal expectation as input, certify the risk of a specific finite-shot cut plan? Our construction combines a coupled truncation bound with a product optimization over admissible pairs of parity means. This combination is the proposed contribution relative to the cited methods.
+\href{https://arxiv.org/abs/2505.21606v2}{Rudolph et al.} $\cdot$
+\href{https://arxiv.org/abs/2407.16068v2}{Gonz\'alez-Garc\'ia et al.} $\cdot$
+\href{https://arxiv.org/abs/2409.04401v1}{Eddins, Tran and Rall} $\cdot$
+\href{https://arxiv.org/abs/2606.20441v1}{Eddins et al.} $\cdot$
+\href{https://arxiv.org/abs/2611.28261v1}{Kyaw et al.}
+
+\paragraph{Coupled propagation of a signed difference.}
+Process one compiled measurement setting in reverse order. Let $T_j$ and $N_j$ be its ideal and calibrated noisy adjoint maps at instruction $j$. The terminal observable is the identity when all selected measurement signs are incorporated by their instruments. Initialize $H=I$ and $D=0$. For each preceding instruction the exact update is
+\[
+ H'=T_jH,\qquad D'=N_jD+(N_j-T_j)H.
+\]
+By induction, $H$ is the ideal suffix observable and $H+D$ the noisy one. Only $D$ is contracted with the known preparation to estimate the shift $\delta=\mu^{\rm noisy}-\mu^{\rm ideal}$. Intermediate cut signs must enter these maps. A retained $Z$ measurement propagates $A$ as $P_0 A P_0-P_1 A P_1$, multiplied by $1-2e$ for symmetric readout error $e$. Ignoring the outcome instead gives $P_0 A P_0+P_1 A P_1$. Both maps contract Hermitian operator norm by block diagonality. Resets and the unconditioned channels also contract it.
+
+\paragraph{A truncation error bound.}
+Retain the $K$ largest Pauli coefficients by absolute value in each updated operator. Let $\tau_H,\tau_D$ be the sums of the absolute discarded coefficients \emph{in that update}, and let $h,d$ bound the current operator-norm errors. With $\kappa_j\ge\|N_j-T_j\|_{\infty\to\infty}$ on Hermitian inputs, valid new radii are
+\[
+ h'=h+\tau_H,\qquad d'=d+\kappa_j h+\tau_D.
+\]
+Subtract the approximate updates from the exact ones and use contractivity. Every discarded Pauli has norm one. A local depolarization of strength $p$ permits $\kappa_j=2p$ by writing the channel as a mixture of identity and conditional depolarization. A retained readout sign permits $\kappa_j=2e$. Thus the ideal truncation error enters the difference only through a subsequent noise difference. At zero noise $d=0$ throughout, even when $H$ is heavily truncated. The final parity shift belongs to $[\langle\widetilde D\rangle-d,\langle\widetilde D\rangle+d]\cap[-2,2]$. For a zero-state input only diagonal Pauli terms of $\widetilde D$ contribute. The procedure does not contract $H$ into an ideal target value.
+
+\paragraph{From a parity certificate to a risk certificate.}
+Write $[l_i,u_i]$ for the shift interval of a factor in a reconstructed fragment product. Its ideal and noisy means $(a_i,b_i)$ lie in the polygon
+\[
+ S_i=\{(a,b)\in[-1,1]^2:l_i\le b-a\le u_i\}.
+\]
+The minimum and maximum of $\prod_i b_i-\prod_i a_i$ over $\prod_i S_i$ are attained at products of vertices. Indeed the objective is affine in each \emph{pair} with the other pairs fixed, so its extremizers can be moved to vertices one coordinate pair at a time. This gives the sharp interval for one product given just these constraints. Shared physical parameters between settings may narrow the actual range. Assume the noiseless compiled reconstruction is exact for the logical target. Combine the product intervals with their signed quasiprobability coefficients to get a target bias interval $[L,U]$. For the current independent, disjoint fragment estimator its target risk obeys
+\[
+ \max(0,L,-U)^2\ \le\ R\ \le\
+ \max(|L|,|U|)^2+\sum_r c_r^2/\min_{i\in I_r} n_i .
+\]
+The sum is the variance envelope in Eq.~\eqref{eq:independent} after the actual integer allocation. The selector minimizes the mean upper bound over targets. When one upper bound is strictly below another lower bound it also certifies an ordering under the model. Computing both sides distinguishes a conservative choice from an actual proof of superiority. A polygon has at most six vertices, so direct vertex enumeration costs at most $6^{|I_r|}$ per product. We do not claim efficient scaling in the number of fragments per product.
+
+\paragraph{Test on fixed and fresh circuits.}
+We used the earlier eight four-qubit circuits and eight new instances (seeds 817301--817308, two per family), each under the same two hotspot placements on a line. All nine ordered pairs of target strategies were feasible in every condition. For each candidate the simulation computes population risk at its original 12,000-shot coefficient ledger. Budgets, seeds and caps were specified before inspecting the new outcomes. Selection used compiled operations and the supplied noise map. A separate signed-density evaluator supplied fragment and target labels after choices were fixed for each condition.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Selection at 12,000 shots & Archived root risk & New-seed root risk\\
+\midrule
+Direct first & 0.041468 & 0.040807\\
+Joint CX-exposure envelope & 0.045860 & 0.045113\\
+Paired difference, $K=8$ & 0.034374 & 0.031703\\
+Paired difference, $K=32$ & 0.031799 & 0.028866\\
+Paired difference, $K=256$ & 0.031799 & 0.028866\\
+Hindsight candidate minimum & 0.031512 & 0.028866\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across both cohorts all 288 candidate pairs' target bias and risk intervals passed the floating-point validation for each cap. At $K=32$ the selected pair attained the hindsight minimum in 15 of 16 archived and 16 of 16 new conditions. On new seeds it improved on direct execution in six conditions and tied in ten. The interval separation test certified 40 strict pairwise comparisons on the archive and 68 on the new set, counting ordered strategy labels within conditions. Matching the hindsight winner is an evaluation outcome, even when several candidate risk intervals overlap. Analytical certificates assume exact arithmetic and a correct channel model. The software checks violations with a $5\times10^{-10}$ tolerance. A computer-assisted proof in floating-point arithmetic would require outward rounding. Four qubits have only 256 Pauli strings. Classical model access is consequential here.
+
+\paragraph{Six-qubit transfer.}
+We fixed six new seeds (921404--921409), comprising four modular and two spin instances, on the validation ring with its original synthetic noise profile. At $K=32$ we compared direct/direct with structured-cut/direct. Three structured cuts exceeded the original expansion cap (one modular and both spin instances). In the three cases with a genuine choice, direct execution had lower population MSE each time. Its three values were 0.001962, 0.005053 and 0.002403, and the competing values were 0.008090, 0.007539 and 0.009994. The selector chose direct in all six cases, tying direct-first at root risk 0.058720. The largest individual parity-shift interval width across the six cases was 0.405, illustrating how quickly cap-induced uncertainty can grow. This restricted pool supplies no evidence of an incremental six-qubit win. The design, failed candidates, risk bounds and wall times are in \texttt{c1\_transfer.json}. Regenerate them with \texttt{c1\_transfer.py}.
+
+\paragraph{Conjecture C1 and a discriminating test.}
+At a fixed classical propagation cap and fixed total shots, a positive paired improvement over the joint CX-exposure selector will persist on new six- and eight-qubit direct-feasible circuits whose approximate backward observables stay sparse. A test should freeze $K$, include all seeds in the primary comparison, record the discarded mass before scoring, and report the predeclared sparse and dense strata separately. Repeat after perturbing calibrated rates within independently validated intervals. Wide certificates, excessive propagation cost, or nonpositive improvement falsify the useful-range hypothesis on that cohort. A practical refinement would shrink the polygons using independently charged pilot bounds on noisy fragment means. Doing so changes their confidence interpretation and requires simultaneous coverage. The implementation exposes a planning-only adapter, \texttt{plan\_with\_bias\_certificate}. Reproduce the two cohorts with the project interpreter and \texttt{research/extension/c1\_pauli.py}.
+
+\Needspace{7\baselineskip}
+\section{C2. Exact reuse across cut recipes changes a budget crossover}
+\label{sec:extension-reuse}
+
+\paragraph{Prior work and the proposed change.}
+ShotQC models circuit reconstruction as a multilinear function of configuration probabilities. Its fourth preprint version allocates shots using first-order covariance propagation (Eqs.~25--29) and refines the estimates with staged measurements. Hoeffding established distinct-index unbiased statistics. Kuntz, Crucinio and Johansen proved minimum-variance properties of product-form Monte Carlo, and Song obtained cross-degree variance formulas for complete statistics of trace polynomials from classical shadows. We apply these results to the choice of integer sample size for each \emph{physically identical compiled parity experiment} across signed gate-cut recipes. The proposed combination includes repeated powers, unequal stream sizes, all covariance orders, and a fixed-budget comparison against shared direct measurement. The contribution here is the design criterion and its WQCC tests. Symmetrization and reuse have established precedents.
+\href{https://arxiv.org/abs/2412.17704v4}{Chen et al.} $\cdot$
+\href{https://doi.org/10.1214/aoms/1177730196}{Hoeffding} $\cdot$
+\href{https://doi.org/10.1007/s11222-021-10069-9}{Kuntz et al.} $\cdot$
+\href{https://arxiv.org/abs/2608.22962v1}{Song}.
+
+\paragraph{An exact finite-shot identity.}
+Let $g$ identify the native circuit including physical wires, angles, classical destinations and parity mask. In a stationary setting its independent shots have common sign mean $\mu_g$. Distinct streams are independent. Write the vector of noisy expectations as $F(\mu)=\sum_\alpha c_\alpha\mu^\alpha$, with vector coefficients. If a class occurs $a$ times in a monomial, replace $\mu_g^a$ by the average product over all size-$a$ subsets of its $N_g$ distinct shots. Require $N_g\ge a$ and set the degree-zero factor to one. For example, the unbiased squared-mean estimate from a class with sign sum $S_g$ is $(S_g^2-N_g)/[N_g(N_g-1)]$. Multiply across classes and sum the signed terms to give $\widehat F$.
+
+Unbiasedness follows because each selected subset has distinct shots. If an existing ledger independently samples each occurrence, pool all counts of each class but keep its total budget. Conditional on a class count of positive signs, all permutations of its raw signs are equally likely. Averaging the old estimator over those permutations yields $\widehat F$. The law of total covariance then gives a positive-semidefinite reduction in covariance at the \emph{same} shot totals. A varying calibration or incompatible parity mask violates the pooling premise.
+
+For a multi-index $\beta$, write $D_\beta=\partial^\beta F(\mu)/\beta!$. The full covariance has the finite expansion
+\begin{equation}
+ \operatorname{Cov}(\widehat F)=\sum_{\beta\ne0}D_\beta D_\beta^\mathsf T
+ \prod_{g:\,\beta_g>0}\frac{(1-\mu_g^2)^{\beta_g}}{\binom{N_g}{\beta_g}} .
+ \label{eq:c2cov}
+\end{equation}
+To see this, expand every sampled sign as $\mu_g+(X-\mu_g)$. Collect the centered subset averages of each degree. A pair of products has zero expectation unless its selected shot subsets agree in every class, since any unpaired centered sign has expectation zero. Equal subsets give exactly the summand in Eq.~\eqref{eq:c2cov}. This proof includes covariances between different recipes. Enumeration over a two-class test with a repeated class and two correlated outputs checks both the mean and the full matrix. On the archived circuit each individual monomial uses a class at most once. Reuse occurs \emph{between} recipes.
+
+\paragraph{A design that needs no true means.}
+For equal target weights minimize the average diagonal of Eq.~\eqref{eq:c2cov}, integrated under independent Jeffreys priors for the Bernoulli sign probabilities. This prior is an explicit design choice. It may be replaced by a posterior after pilot counts. The nuisance squared bias of a fixed estimator is independent of a predetermined main-stage ledger. The resulting objective is a nonnegative weighted sum of $\prod_g\binom{N_g}{\beta_g}^{-1}$. In the real relaxation each inverse binomial is log-convex for $N_g>\beta_g-1$, since its log is a constant minus $\sum_{j=0}^{\beta_g-1}\log(N_g-j)$. The products and the sum are convex. We compute a feasible rounded ledger and a global lower bound by minimizing its supporting affine plane over the budget simplex with shot floors. No circuit expectation enters the zero-pilot ledger. On the archived 12,000-shot instance the prior-variance objective is within $0.008\%$ of this lower bound. This certificate concerns the design objective. Its realized risk is evaluated separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lr@{}}\toprule
+Archived six-qubit modular estimator, 12,000 total shots & Mean target MSE\\\midrule
+Cut, original disjoint estimator and coefficient ledger & 0.012565\\
+Cut, same ledger after pooling equivalent main records & 0.005841\\
+Cut, pooled records and prior allocation, zero pilot shots & 0.004412\\
+Cut, pooled records and posterior allocation, 1,288 pilot shots & 0.004046\\
+Cut, posterior allocation and a spending-weighted pilot estimate & 0.004386\\
+Cut, pooled feasible allocation using true means (diagnostic) & 0.003621\\
+Direct, one all-$Z$ setting shared across both targets & 0.004823\\
+\bottomrule\end{tabular}
+\end{center}
+
+\paragraph{Why the earlier limit changes.}
+The prior draft found that even ideal allocation could only reach MSE 0.007999 for the cut \emph{with disjoint fragment records}. The 654 rows represent 161 physically identical classes. At the original ledger, pooling reduces MSE to 0.005841. Reallocating across classes takes the cut below the shared direct control on this instance. Equal shots per class give 0.007742, so the inferential and allocation changes both matter. The true-means row is an evaluator-only comparison. Its feasible MSE differs from the relaxed lower bound by less than $7.5\times10^{-8}$.
+
+\paragraph{Can adaptive pilots themselves enter the final estimate?}
+Let $P$ be the unbiased class polynomial evaluated on the pilots and $M$ the same polynomial on independent new shots, whose numbers depend on the pilots. Conditioning on all pilot records gives $\mathbb E[M\mid\mathrm{pilot}]=F(\mu)$, hence $\operatorname{Cov}(P,M)=0$. Every \emph{fixed} weight $w$ gives an unbiased $wP+(1-w)M$, with covariance $w^2\operatorname{Cov}(P)+(1-w)^2\mathbb E[\operatorname{Cov}(M\mid\mathrm{pilot})]$. Choosing $w$ from those pilot outcomes needs a separate argument. In the table eight pilots per class consume 1,288 shots, leaving the other 10,712 to inform $M$. Across 128 pilot draws, the posterior design using $M$ alone gives mean MSE $0.004046\pm0.000007$ (one Monte Carlo standard error over pilot randomness). Giving $P$ its spending fraction $w=1288/12000$ increases MSE despite preserving unbiasedness. The result identifies the cost of a noisy pilot-only estimate. The conditional main-stage variance was integrated analytically.
+
+\paragraph{Fresh test and remaining conjecture.}
+Four new six-qubit modular seeds (814301--814304) were fixed before generating the circuits. Width, topology, relabeling, noise and shot budget match the archived instance. Apply the zero-pilot pooled rule to the same structured-cut primary and direct magnetization pair and fall back to shared direct when expansion exceeds the original caps. The first two seeds require 7,776 and 1,296 QPD recipes and are infeasible. At seed 814303 the cut loses, 0.006445 versus 0.006126. At seed 814304 it wins, 0.003846 versus 0.004140. Across all four, mean MSE is 0.005393 with fallback versus 0.005386 for always-direct. Thus the archived reversal replicates on one new circuit. These four have a slightly higher average MSE under the policy.
+
+\emph{Refined conjecture.} Among feasible cuts with many equivalent settings, a selector that estimates the remaining squared-bias gain after accounting for Eq.~\eqref{eq:c2cov} can beat shared direct on an independently sampled suite at fixed coverage. Freeze the estimator, cut generator, pilot fraction and selector threshold. Block measurement times, include a repeated calibration sentinel, and split a stream if its parity distribution shifts appreciably across blocks. Evaluate on fresh circuit seeds, report the fraction that pass the expansion cap, and score every fallback. Compare against pooled estimation on the old ledger as well as the one-setting direct control. A nonnegative out-of-sample paired MSE difference fails the proposed advantage. The next section derives the covariance when several masks share a bitstring.
+
+\Needspace{7\baselineskip}
+\section{Several parity masks from a single bitstring stream}
+\label{sec:mixed}
+The previously reported cut MSE of 0.004412 used a separate stream for each distinct native-circuit and mask pair. One can go further. A compiled experiment may record enough classical bits to evaluate several observables and cut signs. Fix the entire native circuit and its measurement destinations, and let $Y_a(z)=(-1)^{\operatorname{popcount}(a\,\&\,z)}$ be parity mask $a$ on one outcome $z$. Write $m_a=\mathbb E Y_a$ and $m_0=1$. The identity $Y_aY_b=Y_{a\oplus b}$ supplies each same-shot mixed moment from one parity expectation. A change in how the device is measured generally defines a different stream.
+
+For a word $A=(a_1,\ldots,a_d)$ define $U_A$ by averaging $\prod_i Y_{a_i}(z_{s_i})$ over all \emph{ordered distinct} assignments of shots $s_i$ among $N$ iid records. Its expectation is $\prod_i m_{a_i}$, even when mask labels repeat. Write $(N)_r=N!/(N-r)!$ for $r\le N$, set it to zero for $r>N$, and take $(N)_0=1$. For a second word $B=(b_1,\ldots,b_e)$ assume $N\ge\max(d,e)$. Let $\mathcal M_k$ be the partial matchings of $k$ positions from $A$ with $k$ positions from $B$. No position appears twice in a matching. Then
+\[
+\mathbb E[U_A U_B]=
+\sum_{k=0}^{\min(d,e)}
+ \frac{(N)_{d+e-k}}{(N)_d(N)_e}
+ \sum_{M\in\mathcal M_k}
+ \prod_{(i,j)\in M}m_{a_i\oplus b_j}
+ \prod_{i\notin\operatorname{dom}M}m_{a_i}
+ \prod_{j\notin\operatorname{ran}M}m_{b_j}.
+\]
+Indeed, two injective assignments induce a unique matching through their shared shot indices. Each fixed matching with $k$ pairs leaves $d+e-k$ distinct labeled positions and hence $(N)_{d+e-k}$ assignments. Independence factors the expectation over those positions. The inner sum already enumerates choices of the matched positions and their bijection. No extra factorial is needed. Factor this expression across independent physical experiments, sum it against each pair of signed reconstruction coefficients, and subtract the product of target means to obtain the full covariance matrix. Counting matchings can become expensive for high-degree words. Sparse low-degree cuts and cached XOR moments keep the calculation small.
+
+An exact rational check enumerated all 256 raw datasets for two streams, two signed polynomial outputs and degrees up to three within a stream. The example includes repeated and different masks, a constant, and a mixed covariance of $2017/450000$. The matching formula reproduced every mean and matrix entry. For the archived six-qubit all-$Z$ direct setting, evaluating 26 distinct parity masks recovered the two sample variances $6.56091\times10^{-5}$ and $1.43212\times10^{-5}$ and their covariance $1.93640\times10^{-5}$ at 12,000 shots. The largest discrepancy from the archived matrix was $6.1\times10^{-17}$. With outcome-dependent allocation this calculation applies conditionally to independent new records. Including the records that chose their own sample size requires an additional argument.
+
+\paragraph{Positive coefficients even when parities within a record are correlated.}
+The matching formula gives an exact covariance for any fixed feasible ledger. To see how it varies with sample size, center each factor $Y_a=m_a+(Y_a-m_a)$ before averaging. Collect terms with $b_g$ centered positions from stream $g$, symmetrize those positions, and multiply by the means of all unselected factors. This gives a vector kernel $h_{\boldsymbol b}$ independent of $N_g$. The distinct-index average of each such kernel appears once in the expansion of $\widehat F-\E\widehat F$, with the combinatorial multiplicities from selecting positions included in $h_{\boldsymbol b}$. Every kernel is centered in each record separately. Two kernel evaluations are orthogonal unless they use exactly the same subset within every stream, because an unpaired record then has conditional mean zero. Therefore
+\[
+ \operatorname{Cov}(\widehat F)=
+ \sum_{\boldsymbol b\ne0}\frac{G_{\boldsymbol b}}{\prod_g\binom{N_g}{b_g}},
+ \qquad G_{\boldsymbol b}=\E[h_{\boldsymbol b}h_{\boldsymbol b}^{\mathsf T}]\succeq0 .
+\]
+Each $G_{\boldsymbol b}$ is fixed by the measurement law and the polynomial. Its off-diagonal entries may be negative. A rational two-output, three-mask example with repeated factors gives the degree-two cross-entry $-701/25000$. Direct evaluation with the matching formula agrees with this expansion at each of the ten shot counts from 3 to 12, including the off-diagonal covariance. This is the usual centered-kernel decomposition specialized to the compiled-record estimator. Its positive matrix coefficients let the fixed-ledger budget argument in Sec.~\ref{sec:agenda} carry over to mixed masks.
+
+\Needspace{7\baselineskip}
+\section{C3. Calibrating the decision to cut against direct execution}\label{sec:extension-c3}
+
+A planner can switch to a cut plan when a defective coupler separates modules and retain direct execution elsewhere. The question is how much evidence supports that switch on a new circuit. We propose counting a circuit as harmed if \emph{any} calibration map on which the rule switches increases the fixed-budget mean squared error (MSE). This treats the circuit as the statistical unit and tests the two maps as a matched intervention.
+
+\paragraph{Prior work and the proposed difference.}
+\href{https://doi.org/10.1007/s42979-021-00508-9}{Ayral et al. (2021)} studied how gate errors, readout errors and decoherence affect the success probability of fragmented circuits. \href{https://arxiv.org/abs/2604.24422v1}{Pal et al. (2026)} use low-noise connected components to select constraints for cut finding. Our experiment holds the candidate circuits fixed and compares expectation-value MSE after their final integer allocations. \href{https://arxiv.org/abs/1705.08500}{Geifman and El-Yaniv (2017)} control classification error among accepted predictions. \href{https://arxiv.org/abs/2110.01052v5}{Angelopoulos et al. (2022 preprint)} formulate calibration as multiple testing. \href{https://www.mdpi.com/2571-905x/9/5/109}{Dong, Hao and Shinnou (2026)} use one-sided binomial bounds with fixed-sequence testing for acceptance-conditioned errors. We adapt those statistical ideas to a harmful change in a two-observable plan on any switched map of the same circuit. Direct execution supplies both the fallback action and the comparison outcome.
+
+\paragraph{Finite-sample statement.}
+Let the independent draws be circuits $C_i$, each with its entire fixed panel of $H$ calibration maps. Fix $K$ candidate switch rules independently of the calibration draws. For rule $g$, let $S_g(C)$ indicate a switch on at least one map, and define
+\[
+ D_g(C)=\max_{h:\,g(C,h)=1}\{R_{\rm cut}(C,h)-R_{\rm direct}(C,h)\},
+ \qquad q_g=\Pr\{D_g(C)>\tau\mid S_g(C)=1\}.
+\]
+Here $R$ averages the two target MSEs at the specified physical budget. Only switched circuits enter this conditional probability. Let $M_g$ count switched calibration circuits and $J_g$ count those with $D_g>\tau$. Conditional on $M_g$, the latter has law $\mathrm{Binomial}(M_g,q_g)$ for identically distributed independent circuit draws. This uses no independence assumption between maps within a circuit.
+
+Use the one-sided \href{https://doi.org/10.1093/biomet/26.4.404}{Clopper--Pearson bound}
+\[
+ U_g=\mathrm{Beta}^{-1}_{1-\delta/K}(J_g+1,M_g-J_g)
+\]
+when $J_g<M_g$, and $U_g=1$ otherwise. A union bound gives simultaneous coverage of every $q_g$ with positive switch probability, at confidence $1-\delta$. Select the eligible rule ($U_g\le\alpha$) that switched on the most calibration maps. If none qualify, run direct. Thus any selected nontrivial rule controls the probability of harming a switched circuit on at least one switched map under the specified circuit law. The magnitude of harm and the conditional risk for a particular family require separate evidence. With zero harms, $U_g=1-(\delta/K)^{1/M_g}$. At $K=3$, $\delta=0.05$, certifying a 25\% limit requires 15 switched circuits even with a perfect calibration record. A 5\% limit requires 80.
+
+\paragraph{When a frequency bound also implies a mean gain.}
+Recalibrate with threshold $\tau=-a$, where $a>0$ is a minimum worthwhile gain, and suppose every switched gap has a prevalidated upper bound $b\ge0$. With equal map weights, a successful switched circuit lowers its map-averaged MSE by at least $a/H$. A failed circuit can increase it by at most $b$. Consequently a certified $q_g\le\alpha$ gives
+\[
+ \mathbb{E}\,[R_g-R_{\rm direct}\mid S_g=1]\le
+ -(1-\alpha)a/H+\alpha b.
+\]
+This expression is negative if $\alpha<a/(a+Hb)$. The factors $H$ and $b$ matter because rare but large losses can outweigh many small wins. The experiment below uses $\tau=10^{-12}$ for numerical ties. Its mean improvement is measured on the holdout.
+
+\paragraph{Fresh calibration and independent test.}
+We drew 48 calibration circuits and 24 test circuits with independent random streams. Each draw chooses a family uniformly from QAOA, spin dynamics, variational energy and modular circuits, then generates a fresh four-qubit seed. Every draw uses the same four-site line twice, moving the CX depolarizing rate 0.056 from the left to the center edge. The other two edges have rate 0.003. Both actions spend 12,000 shots across both targets. A switch uses the workbook's structured partition for the primary target and direct measurement for magnetization. The fallback measures both targets directly. The risk labels come from the synthetic channel and the exact independent-product finite-shot moment formula. A switch rule sees only the map and circuit family.
+
+The earlier eight development circuits motivated three rules. They allow cutting under both maps, only on a center hotspot, or only on a center hotspot for spin and modular circuits. The program writes the design before scoring, selects with $\alpha=0.25$ and $\delta=0.05$, and evaluates test circuits after selection. Each test root risk is the square root of averaged population MSE across the 24 circuits and their two maps.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}\hline
+Switch rule & Calibration $J/M$ & $U_g$ & Test switches$^*$ & Test root risk\\ \hline
+Direct fallback & --- & --- & 0 & 0.044922\\
+Both maps & 48/48 & 1.0000 & 48 & 0.049444\\
+Center map & 15/48 & 0.4747 & 24 & 0.036998\\
+Center, spin or modular & 0/24 & 0.1568 & 15 & \textbf{0.036573}\\ \hline
+\end{tabular}
+\end{center}
+{\small $^*$Number of switched profiles among 48 test profiles. The selected rule switched on 15 distinct test circuits with zero observed harms.}
+
+Only the last rule qualified. Its held-out mean MSE fell by 0.00068046, about 33.7\% relative to direct. The center-only rule lowered held-out mean loss despite failing the calibration criterion. The two outcomes illustrate the difference between controlling harmful switches and minimizing average MSE. The results apply to the frozen synthetic generator, these two actions and this hotspot panel.
+
+\paragraph{Conjecture C3 and a discriminating experiment.}
+An observable-sensitive switch score, calibrated on entire circuits, can retain the same harmful-switch limit while covering more useful cuts than the family-and-hotspot rule. Fit the score on separate development seeds with the compiled cut boundary, backward Pauli support, per-map exposure contrast and post-allocation fragment variance bound as features. Freeze its thresholds and calibrate them with independent circuit clusters. Compare held-out switch coverage, $J/M$, mean paired MSE difference and worst-profile excess. Increased coverage accompanied by a positive mean difference would undermine the accuracy claim even if calibration succeeds. Calibrate separately on predeclared physical regimes when their frequency or noise distribution changes.
+
+On hardware, true MSE labels cost data. On tractable calibration circuits, use independent execution blocks to bound each plan's MSE around a known ideal reference. Mark a switch as harmful whenever its upper gap bound exceeds $\tau$, including unresolved comparisons. A simultaneous label-error budget $\eta$ ensures these conservative flags dominate the unknown true failures with probability at least $1-\eta$. Monotonicity of $U_g$ and a union bound yield confidence at least $1-\delta-\eta$. Log both calibration shots and deployment shots separately. If the device drifts between those phases, repeat calibration on independent time blocks. A single device trajectory cannot by itself justify an independent-circuit deployment guarantee.
+
+\smallskip\noindent\textit{Reproduction.} Run \texttt{research/extension/c3\_switch.py} with the project Python environment. The adjacent \texttt{c3\_design.json} and \texttt{c3\_results.json} contain the seeds, frozen rules, circuit-level labels and holdout table.
+
+\Needspace{7\baselineskip}
+\section{Comparing and combining the rules on the same circuits}\label{sec:joint}
+C1 ranks plans using a physical channel model. C3 learns when a predetermined cut is acceptable under a circuit sampling law. To compare them directly, we fixed 12 further four-qubit seeds, three per family (1962401--1962412), and applied both rules to the two hotspot placements. The C1 cap was 32. Its two-action version switched only when the cut had a strictly lower upper risk than direct. The C3 rule was fixed by its previous calibration. Each decision was evaluated against the same independently computed population moments and 12,000-shot coefficient ledger.
+\begin{center}
+\small\begin{tabular}{@{}lrrr@{}}\toprule
+Policy or comparator & Available actions & Switched profiles / 24 & Root risk\\\midrule
+Direct & 1 & 0 & 0.045465\\
+Calibrated family-and-map rule (C3) & 2 & 6 & 0.039437\\
+Require both C1 and C3 to switch & 2 & 6 & 0.039437\\
+Signed-bias upper bound (C1) & 2 & 9 & 0.037797\\
+Hindsight minimum with the same two actions & 2 & 9 & 0.037797\\
+Signed-bias upper bound (C1) & 9 & 9 & 0.033964\\
+Hindsight minimum with all nine actions & 9 & 12 & 0.033651\\
+\bottomrule\end{tabular}
+\end{center}
+Switches count strategy changes across the 24 profiles. Profiles within a circuit share its seed. No tested policy increased model MSE over direct in any profile here (tolerance $10^{-12}$). The two-action C1 rule realized three additional beneficial switches, all on QAOA circuits. The nine-action comparison also changes the feasible strategy set. This balanced panel is a descriptive transfer test of rules fixed elsewhere. The confidence interpretation for C3 comes from its independent calibration population.
+
+\paragraph{An additional filter can concentrate failures.}
+Let $S$ be the circuits on which a calibrated rule switches at least once, and $S'\subseteq S$ those on which an additional guard keeps at least one such switch. Assume the guard can veto individual switches and retains the original cut action on every surviving profile. A retained harmful event $J'$ implies the original harmful event $J$. For $r=\Pr(S'\mid S)>0$,
+\[
+ \Pr(J')\le \Pr(J),\qquad
+ \Pr(J'\mid S')\le \min\{1,\Pr(J\mid S)/r\}.
+\]
+The second relation follows by dividing by $\Pr(S')=r\Pr(S)$. It can be attained if the extra filter retains exactly the harmful circuits. A C3 certificate for a parent rule can therefore weaken after intersecting it with C1. Calibrate the intersection itself on independent circuits, or jointly bound $r$ from below and the parent harm rate from above. The two equal rows in the table do not provide new coverage for the hybrid.
+
+\paragraph{How much does knowing the bad link matter?}
+We replayed the two C1 cohorts with the correct or the opposite hotspot label supplied to the frozen selector, keeping the physical map used for scoring fixed. A third rule minimized the maximum upper risk over the two possible maps and received no hotspot label.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Cohort (root risk) & Direct & Correct label & Swapped label & Two-map minimax\\\midrule
+Eight archived circuits & .041468 & .031799 & .049738 & .039549\\
+Eight new C1 circuits & .040807 & .028866 & .050325 & .039361\\
+\bottomrule\end{tabular}
+\end{center}
+If each label is independently swapped with probability $s$ uniformly across this finite panel, the expected MSE is $(1-s)R_{\rm correct}+sR_{\rm swapped}$. It reaches the direct risk at $s=0.4843$ and 0.4896 respectively. These are exact mixture calculations up to rounding on the two observed cohorts. They quantify this retrospective stress test. The actual frequency and structure of calibration drift on hardware require measurement.
+
+\paragraph{A bridge from a noise interval to a reusable-record risk bound.}
+C1's bias interval also applies to an unbiased C2 polynomial with the same noisy estimand. Its disjoint variance term requires replacement. Write $F_t(\mu)=\sum_\alpha c_{t\alpha}\mu^\alpha$ after combining equal signed monomials, and set $L_{tg}=\sum_\alpha|c_{t\alpha}|\alpha_g$. Replacing one sign $X$ by an independent $X'$ in class $g$ changes $\widehat F_t$ by at most $L_{tg}|X-X'|/N_g$. Only the fraction $\alpha_g/N_g$ of a distinct-index average contains that record, and the other signs have unit absolute value. The independent-replacement variance inequality of \src{https://doi.org/10.1214/aos/1176345462}{Efron and Stein} and $\E[(X-X')^2]/2=1-\mu_g^2$ give
+\[
+ \Var(\widehat F_t)\le\sum_g (1-\mu_g^2)L_{tg}^2/N_g
+                    \le\sum_g L_{tg}^2/N_g .
+\]
+One can add the latter to the upper squared bias certified by C1 without supplying any true means. Let $A_g=\tfrac12\sum_tL_{tg}^2$. Starting at the degree-safe shot floors, assign each available shot to the largest $A_g/[N_g(N_g+1)]$. These are decreasing marginal improvements for a separable objective, so the resulting integer ledger minimizes the mean-free variance bound. This is an exact guarantee for a deliberately conservative objective.
+
+On the archived cut the optimal such upper bound was 0.058424, whereas true mean target variance was 0.002748 and MSE was 0.005663. The C2 Jeffreys ledger had a looser bound of 0.078140 yet a smaller true variance of 0.001498 and MSE of 0.004412. The shared direct control gave 0.004823. A valid combined bound is available, but this example rules out treating its optimum as a reliable ranking of achieved errors. Useful tighter bounds must preserve signed cancellations or use independently charged information about parity means.
+
+\Needspace{7\baselineskip}
+\section{When a cut wins only at intermediate budgets}\label{sec:window}
+\src{https://doi.org/10.1080/01621459.1960.10483369}{Goodman's exact variance of products} supplies the statistical starting point. \src{https://doi.org/10.1109/TQE.2026.3675340}{Bisicchia et al.} compare policies for distributing shots of fragments across QPUs. Here the comparison holds compiled circuits, noise and the proportions of each plan's ledger fixed. The question concerns the number of changes of winner as total budget varies.
+
+\paragraph{Theorem (one winning interval for a fixed pair).}
+Take a fixed disjoint-record product estimator $C$ and a direct estimator $D$ built from fixed linear statistics. Give them the same initial total shot budget, with counts $n_i^C$ and $n_i^D$ respectively. Replicate every count by the same integer $k\ge1$. Assume independent fresh records, fixed channels and fixed coefficients. The positive integer multipliers at which $R_C<R_D$ are consecutive, possibly none or unbounded above.
+
+\emph{Proof.} Put $x=1/k$. Equation~\eqref{eq:independent} shows that $R_C$ is its constant squared bias plus a polynomial in $x$ with nonnegative sampling coefficients. Every nonconstant coefficient is a sum of products of $\mu_i^2$ and $(1-\mu_i^2)/n_i^C$ with nonnegative prefactors. A direct linear estimate from independent batches has variance proportional to $x$ and a fixed squared bias. This also holds when compatible observables share a fixed direct batch. Taking nonnegative target averages preserves the form
+\[
+ \Delta(x)=R_C-R_D=a+bx+\sum_{j=2}^d c_j x^j,\qquad c_j\ge0 .
+\]
+Thus $\Delta$ is convex for $x\ge0$. Its strict negative sublevel set is an interval, and reciprocation preserves interval connectivity on positive reals. Intersect with positive integer $k$. When $a<0$, any wins extend to arbitrarily large $k$. When $a>0$, a nonempty bounded window is possible. The minimum over several cuts corresponds to a union of their winning intervals. Rerunning an integer allocator or changing the estimator at each budget requires a separate analysis.\hfill$\square$
+
+\paragraph{A realizable two-crossing example.}
+Prepare each qubit separately with $R_y(\theta)|0\rangle$, where $\cos\theta=1/4$, and measure $Z\otimes Z$. A diagonal controlled-$Z$ can be inserted before the measurement without changing its joint sign probabilities. The ideal mean is $y=1/16$. The direct estimator averages $B$ clean joint parities. The product estimator measures the two single-qubit means with $B/2$ shots each on two independent placements where readout flips a bit with probability $1/50$. Each measured local mean is $m=6/25$. Both estimators represent the same noise-free observable. The route-dependent noise is part of this construction. Putting $u=m^2$ gives
+\[
+ R_D=(1-y^2)/B,\quad R_C=(u-y)^2+\{u+2(1-u)/B\}^2-u^2 .
+\]
+The sign of $R_C-R_D$ is the sign of
+$2401B^2-77896479B+355247104$ for $B>0$. For \emph{every} even $B\ge4$, strict superiority of this product estimator holds exactly when $6\le B\le32{,}438$. The initial product-variance term is quadratic in $1/B$. At large budgets the product estimator's nonzero squared bias dominates. Lean checks the risk identity and both directions of the full integer equivalence. The proof about general convex sublevel sets above is analytical.
+
+\begin{center}
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=.84\linewidth,height=4.6cm,xmin=4,xmax=90000,ymin=0,ymax=2.55,
+ xtick={10,100,1000,10000,100000},xticklabels={10,100,{1,000},{10,000},{100,000}},
+ xlabel={Total physical shots $B$},ylabel={MSE ratio $R_C/R_D$},
+ axis lines=left,grid=major,grid style={gray!19},tick label style={font=\footnotesize},label style={font=\small}]
+\addplot[gray,dashed,thick] coordinates {(4,1)(90000,1)};
+\addplot[teal,very thick,domain=.60206:4.95424,samples=170,variable=\t] ({10^\t},{1+(0.00002401*10^\t-.77896479+3.55247104/10^\t)/.99609375});
+\addplot[only marks,mark=*,teal] coordinates {(4.56114,1)(32438.787,1)};
+\end{semilogxaxis}
+\end{tikzpicture}
+
+{\small Below the dashed line the product estimate has lower MSE. The curve extends the risk formula to real budgets. The experiment uses even integers.}
+\end{center}
+This witness concerns the two stated estimators. Because the ideal $Z$ outcomes here are independent, a direct controller with access to both individual clean signs could instead multiply their full-record marginal means. Its variance would be $\{(1/4)^2+[1-(1/4)^2]/B\}^2-(1/4)^4$, and its bias would be zero. The example shows why the direct estimator and recorded data must be specified when claiming a crossover.
+
+\paragraph{How common was a double reversal in the original benchmark?}
+On the eight archived four-qubit circuits with two maps, nine strategy pairs give 128 comparisons after omitting direct/direct itself. For each pair we replayed multipliers $1$ through $100$ of its own 12,000-shot ledger and validated the $k=1$ risk against the archive. Forty-eight comparisons tied throughout, 46 always favored direct, 20 always favored the candidate, and 14 changed once from direct to the candidate. None exhibited two changes on this grid. Ties use $10^{-12}$ on MSE. Several automatic strategies compiled identically to direct. The counts describe comparisons on eight circuits.
+
+\Needspace{7\baselineskip}
+\section{When cutting pays at six and eight qubits}\label{sec:agenda}
+We give both actions 12,000 physical executions total for the two observables. The first panel asks how often a partition is executable and whether it improves MSE in the original modular generator. The second moves a single noisy link while fixing the circuit, layout and shot allocation. Separate confirmations use 40 independently drawn seeds per width for each family. Neither the graph-pairing rule nor the controlled switching rule was refitted on these seeds. These comparisons use explicit direct controls that share all compatible records. We report infeasibilities and unresolved numerical certificates as direct fallbacks whenever direct is available.
+
+
+\subsection{Why the six-qubit result changed, and a natural eight-qubit test}
+\label{sec:native-transfer}
+The original experiment compared a structured cut of endpoint $ZZ$ plus a direct magnetization estimate with a single direct all-$Z$ setting shared by both targets. The cut pooled identical signed measurements and allocated its 12,000 shots by minimizing a Jeffreys-prior variance objective. A fallback used the shared direct action when the cut exceeded the workbook caps. For any feasible case define $G$ as the average squared-bias reduction from cutting and $P$ as the average extra sampling variance. The cut-minus-direct MSE gap is exactly $P-G$. These two quantities use population moments for diagnosis, after all partitions and shot allocations are fixed.
+
+\paragraph{What actually failed to replicate.}
+The three feasible historical cases in the table all used 216 QPD recipes and three crossing gates. The two old transfer failures at seeds 814301 and 814302 required 7,776 and 1,296 recipes, respectively. Both therefore contributed a zero paired gap through the fallback.
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Historical six-qubit case & Bias gain $G$ & Variance cost $P$ & Cut minus direct MSE\\\midrule
+Original example (368359774) & .0018690 & .0014584 & $-.0004107$\\
+Transfer 814303 & .0026287 & .0029471 & $+.0003184$\\
+Transfer 814304 & .0015997 & .0013064 & $-.0002934$\\\bottomrule
+\end{tabular}\end{center}
+The loss at 814303 occurred despite the largest bias reduction of these three cases. For endpoint $ZZ$ alone, its squared bias fell by .0052574 while its variance rose by .0052790. Magnetization retained its direct mean but acquired .0006152 extra variance when the cut estimator competed for the shared budget. This accounts for about 97\% of the summed excess MSE in that case. At 814304 the primary gain after charging its variance was .0009952, enough to pay the .0004084 magnetization penalty. The two feasible gaps nearly canceled. The four-seed mean gap was $+.00000626$. Failures diluted the average difference by a factor of two, while its sign arose from the two feasible cases.
+
+\paragraph{A geometry-only change to the workbook.}
+We fixed 24 new seeds per width for the original weighted modular-v2 generator. There are two equally sized modules, one circuit layer, uniformly relabeled wires and a ring with the original calibration. Each candidate receives 12,000 shots total for both observables. We compared the workbook's fixed contiguous pairs with a second partition chosen before simulation. Among all pairings, maximize the number of two-qubit operations internal to the pairs. Keep the original pairs when tied for best, otherwise take the lexicographically first maximizing pairing. For the primary cut we consistently relabel its circuit \emph{and its observable} to use the selected blocks. Qiskit compiles the resulting fragments normally. The secondary magnetization circuit and the shared direct control are the same for both policies. The ring uses $p_{ab}=.015[1+.1(a+b)]$ for a native CX on sites $a,b$. Adding physical sites changes the range of these rates, so cross-width differences mix graph, depth and calibration effects. This policy changes both the partition and the fragment layouts produced by compilation. It uses no true target value, error label or pilot. We retained every infeasible result as a direct fallback.
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Qubits & Partition & Feasible & Wins/losses & Direct MSE & Policy MSE & Difference\\\midrule
+6 & Workbook pairs & 7/24 & 5/2 & .004930 & .004636 & $-.000294$\\
+6 & Graph pairing & 24/24 & 18/6 & .004930 & .003857 & $-.001073$\\
+8 & Workbook pairs & 0/24 & 0/0 & .006932 & .006932 & $.000000$\\
+8 & Graph pairing & 10/24 & 9/1 & .006932 & .005982 & $-.000950$\\\bottomrule
+\end{tabular}\end{center}
+The MSE columns use population risk at the stated finite budget. For graph pairing the paired standard errors of the full-cohort differences are .000256 at width six and .000340 at width eight, computed from variation across the 24 seed-level gaps in each panel. Wins and losses count strict outcomes among feasible cases. With graph pairing, every feasible case had both $G>0$ and $P>0$. The six-qubit wins averaged $G=.002663$ and $P=.001112$, and the six losses averaged $.000929$ and $.001293$. At eight qubits the nine wins averaged $.003280$ and $.000744$, while the sole loss gave $.000745$ and $.000775$. Cutting reduced bias even in the losing cases. Its magnitude relative to the cost of estimating \emph{both} targets determined the sign. Among six-qubit graph pairings, 7/10 two-crossing cuts and 11/14 three-crossing cuts won. Fewer crossing gates alone did not rank their MSE on this cohort.
+
+Leaving out any one new seed preserves the sign of the mean graph-pairing improvement. The leave-one-out MSE differences span $[-.001150,-.000970]$ at six qubits and $[-.000992,-.000720]$ at eight.
+
+A raw Aer check used the first graph-feasible seed at each width (17639001 and 17648001), one realization per arm. The direct simulator used 12,000 all-$Z$ records and the cut simulator used the full 12,000-shot class ledger. Reconstructed primary and magnetization values were $(.3730,.6395)$ and $(.3558,.6720)$ for direct and cut at width six. They were $(.2263,.4267)$ and $(.2544,.4281)$ at width eight. The table uses integrated risk. A single sampled outcome cannot determine a case's expected error.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.78\linewidth,height=5.35cm,xmin=0,xmax=3.3,ymin=0,ymax=7.3,
+ xlabel={Extra sampling variance ($\times 10^{-3}$)},ylabel={Squared bias saved ($\times 10^{-3}$)},
+ xtick={0,1,2,3},ytick={0,2,4,6},tick label style={font=\footnotesize},label style={font=\small},
+ grid=major,grid style={gray!18},legend style={at={(.97,.97)},anchor=north east,draw=none,font=\footnotesize},
+ legend cell align=left]
+\addplot[gray,thick,dashed,forget plot] coordinates {(0,0)(3.3,3.3)};
+\addplot[teal,only marks,mark=*,mark size=1.65pt] coordinates {(0.64725,0.70799) (1.02107,2.50733) (0.51863,0.74713) (1.52771,4.07555) (2.20534,3.86234) (1.61378,1.00106) (0.63447,3.67575) (1.22202,1.13377) (1.14182,1.72255) (2.08047,3.33822) (1.02591,0.30914) (0.97804,3.19129) (1.04495,3.58447) (0.80171,2.79470) (0.85371,4.28398) (1.44001,2.11497) (1.70518,1.53692) (1.06828,2.98942) (1.34933,1.28012) (0.58809,0.85628) (1.16843,3.92468) (0.99888,1.97718) (0.83913,0.31058) (1.29774,1.58872)};
+\addlegendentry{6q graph pairs}
+\addplot[BurntOrange,only marks,mark=triangle*,mark size=2.4pt] coordinates {(0.54415,1.52735) (0.98624,5.22403) (1.02989,2.25269) (0.88944,2.59425) (0.61181,0.74032) (1.08407,4.06239) (0.77465,0.74457) (0.45376,3.42751) (0.52910,2.87858) (0.56703,6.81128)};
+\addlegendentry{8q graph pairs}
+\addplot[black,only marks,mark=o,mark size=2.9pt,thick] coordinates {(1.45836,1.86902) (2.94708,2.62869) (1.30638,1.59975)};
+\addlegendentry{Earlier 6q cases}
+\end{axis}\end{tikzpicture}
+
+{\small Each mark is an executable cut. Above the dashed equality line it beats shared direct measurement. The archived transfer loss lies below the line despite a substantial bias reduction.}
+\end{center}
+
+\paragraph{Independent confirmation on 80 further modular circuits.}
+After the first 24 cases per width, we froze both partition policies and drew 40 additional uniform generator seeds per width from two separate pseudorandom streams. No circuit overlaps either earlier panel. The table includes every fallback at the full direct MSE. The difference is policy minus direct, and its standard error uses the 40 paired circuit-level differences.
+\begin{center}\small
+\begin{tabular}{@{}llrrrrr@{}}\toprule
+Qubits & Policy & Feasible & Wins/losses & Direct MSE & Policy MSE & Difference $\pm$ SE\\\midrule
+6 & Workbook & 14/40 & 11/3 & .006144 & .005610 & $-.000534\pm.000232$\\
+6 & Graph pairing & 40/40 & 29/11 & .006144 & .004025 & $-.002119\pm.000534$\\
+8 & Workbook & 0/40 & 0/0 & .008661 & .008661 & $0\pm0$\\
+8 & Graph pairing & 17/40 & 16/1 & .008661 & .007722 & $-.000939\pm.000295$\\\bottomrule
+\end{tabular}\end{center}
+Graph pairing lowered mean MSE by 34.5\% and 10.8\% at six and eight qubits. Its first-panel mean differences were $-.001073$ and $-.000950$, respectively. The direction replicated at both widths, with a larger six-qubit gain on the new draws. To quantify four-case variability under the original six-qubit workbook policy, we enumerated all 91,390 distinct four-seed subsets of these 40 cases. Cutting had higher mean MSE in 12,177 subsets (13.3\%). Another 14,950 (16.4\%) tied because every case fell back to direct. The remaining 64,263 favored the cut. These fractions describe the observed panel and help explain why the earlier four-seed comparison could miss the average gain.
+
+\paragraph{Why random relabeling suppresses eligible cuts.}
+For this one-layer generator, the two-qubit interaction graph is a tree. Every gate joining different two-qubit blocks has six nonzero QPD coefficients in the workbook basis. This holds for CX and for the generated controlled rotations, whose nonzero angles lie strictly inside the six-term range. If $k$ gates cross, the exact expansion contains $6^k$ recipes. The 256-recipe cap therefore admits exactly $k\le3$. In this range the overhead is at most $9^3$, and at these widths the recipe rows, magnetization settings and two-shot floors fit the remaining workbook limits and 12,000-shot budget.
+
+For a uniformly relabeled six-vertex tree $T$, contiguous pairing selects one of 15 perfect vertex pairings uniformly. Write $m_j(T)$ for the number of $j$-edge matchings using tree edges. With five two-qubit gates we need at least two paired tree edges internally. Each two-edge matching completes to one vertex pairing. A pairing containing three tree edges has been counted three times. Hence the eligible fraction given $T$ is $(m_2-2m_3)/15$. The two modules are three-vertex paths. The new bridge adds the sum of the degrees of its two uniform endpoints to $\sum_v\binom{\deg v}{2}$. Thus $\mathbb E m_2=\binom52-(2+2\cdot4/3)=16/3$. A perfect matching must use the bridge and leave an edge in each module, so both endpoints must be leaves and $\mathbb E m_3=4/9$. Fixed pairing is eligible with probability $8/27$. An optimized pairing is always eligible because one internal edge from each module already gives a matching of size two.
+
+For eight qubits, four internal tree edges are required out of seven, hence the pairing must be a perfect matching of the tree. A tree has at most one such matching, as a symmetric difference of two perfect matchings contains a cycle. The bridge between even-size modules cannot belong to a perfect matching. Both four-vertex modules must therefore be paths. The last vertex added to a three-vertex path chooses a leaf with probability $2/3$, so this occurs in both independent modules with probability $4/9$. Uniform pairing then chooses the unique feasible matching with probability $1/105$. Eligibility is $4/945$ for the workbook partition and $4/9$ for an optimized one. An exact enumeration over equiprobable parent choices, bridge endpoints and pairings verifies the two widths using 540 and 60,480 configurations. These are generator-law feasibility probabilities. They do not require noise or accuracy measurements. For a connected even-width graph, contracting all pairs still leaves a connected graph on $n/2$ blocks. Hence at least $n/2-1$ gates cross. The same caps prohibit every pair partition at $n\ge10$ when all crossing gates have six nonzero coefficients.
+
+\paragraph{Remaining conjecture.}
+Maximizing internal interactions addresses feasibility. We conjecture that, within the graph-feasible population, an independent observable-sensitive bias estimate combined with the exact shared-record variance can reduce the remaining harmful switches. A test should fix the graph partition and its tie rules, compare both actions with the same two-target budget, and hold out new circuit seeds and device calibrations. An oracle using $G>P$ may quantify the available improvement during scoring. A selector for deployment must estimate that inequality without the ideal target used to define $G$.
+
+
+\subsection{One removable link in a controlled six- and eight-qubit circuit}
+\label{sec:wide-bridge}
+The original generator changes the number and placement of cut gates together with the circuit. To separate feasibility from physical advantage, we constructed a second family with a known two-module partition and exactly one central CX. Both the logical workload and the competing estimators differ from the original modular panel. This experiment tests a mechanism and supplies a setting in which failures of that mechanism can also be observed.
+
+\paragraph{Design and information available before execution.}
+At each width $w\in\{6,8\}$, six new seeds (621901--621906) specify the qubit rotations of a line circuit. Split the line into two equal modules. Apply independent $R_y$ preparations, a forward CX ladder in the left module, a reverse ladder in the right, the left-to-right central CX, and a forward ladder in the right. End with $R_y$ analysis rotations in $[-0.12,0.12]$. The two preparation regimes use the same latent uniform draws, mapped to $[0.15,0.50]$ radians (polarized) and $[0.90,1.35]$ (tilted). Each seed therefore supplies two related non-Clifford circuits. The direct circuit measures endpoint $Z_0Z_{w-1}$ and mean $Z$ in one 12,000-shot all-$Z$ record stream.
+
+For the cut arm, decompose the central CX into the six exact Qiskit quasiprobability recipes for both targets, following the \href{https://qiskit.github.io/qiskit-addon-cutting/tutorials/01_gate_cutting_to_reduce_circuit_width}{version 0.10.0 gate-cut construction}. Pin all native operations to their original physical sites on the line, including those inside fragments. At six qubits the 84 recipe rows reduce to 40 distinct compiled-circuit and parity-mask classes. At eight qubits the corresponding counts are 108 and 50. The no-pilot Jeffreys design allocates exactly 12,000 integer shots across those classes before any exact means are computed. Every candidate was feasible. The five synthetic maps consist of a low uniform CX depolarizing strength $0.003$ and a single hotspot of strength 0.056 or 0.120 at the central or leftmost internal edge. Moving a hotspot preserves the multiset of edge strengths. The strength 0.120 is a stress condition. These rates are Qiskit depolarizing parameters. For an isolated two-qubit channel $(1-p)\rho+pI/4$ the corresponding average infidelity is $3p/4$. A device specification would require a channel mapping before using these thresholds. Single-qubit and readout error parameters on site $q$ are $0.0005(1+0.1q)$ and $0.005(1+0.1q)$, with no idle error.
+
+\paragraph{Which condition changed the winner?}
+We integrated squared bias and exact fixed-ledger sampling variance under each simulated channel. The table reports MSE averaged equally over the two targets and six circuit seeds. Entries use units of $10^{-3}$ to show the low-signal cases. Corresponding two-map comparisons use the same circuit, ledger, device-wide mean CX rate and finite-shot estimators.
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Preparation & CX map & 6q direct & 6q cut & 8q direct & 8q cut\\\midrule
+Polarized & Uniform low & 1.091 & 2.234 & 1.721 & 3.031\\
+ & Bridge 0.056 & 4.257 & 2.234 & 5.445 & 3.031\\
+ & Internal 0.056 & 5.126 & 6.619 & 6.560 & 8.274\\
+ & Bridge 0.120 & 10.889 & 2.234 & 12.747 & 3.031\\
+ & Internal 0.120 & 14.176 & 16.038 & 16.797 & 18.934\\[2pt]
+Tilted & Uniform low & 0.059 & 0.464 & 0.059 & 0.521\\
+ & Bridge 0.056 & 0.065 & 0.464 & 0.064 & 0.521\\
+ & Internal 0.056 & 0.089 & 0.491 & 0.103 & 0.557\\
+ & Bridge 0.120 & 0.078 & 0.464 & 0.074 & 0.521\\
+ & Internal 0.120 & 0.168 & 0.565 & 0.215 & 0.660\\
+\bottomrule\end{tabular}
+\end{center}
+The bridge cut won on all 12 polarized hot-bridge profiles at each width (six seeds, two strengths). It lost on the other 48 profiles at each width. For a polarized six-qubit circuit with a central strength of 0.056, the mean squared-bias reduction was 0.002801 and the added variance was 0.000778. Eight qubits gave 0.003204 versus 0.000791. In the tilted preparation the bias reductions at the same strength fell to 0.000006 and 0.000005, whereas extra variance stayed at 0.000405 and 0.000461. The same noisy gate can therefore justify different choices for circuits with different sensitivity to that gate.
+
+A rule frozen in the experimental design cuts only when the bridge is hot and the preparation is polarized. It switches in 24/120 profiles and lowers panel MSE from 0.003989 to 0.002849. A map-only rule switches in 48 profiles and yields 0.002933. Always cutting yields 0.003544 and increases MSE in 96 profiles. These comparisons weight the designed profiles equally. The 120 profiles come from paired maps and rotations on six seeds at each width. They do not supply 120 independent draws of a device or workload.
+
+\paragraph{A model-exact threshold for a single removed channel.}
+Let $p$ vary only on the central edge, with all other CX strengths held at 0.003. The compiled direct circuit uses the central channel exactly once and neither cut fragment uses it. The terminal direct distribution is affine in $p$, because the depolarizing channel is affine and all other maps are fixed and linear. For target $t$, let $m_t(p)$ and $s_t(p)$ denote the direct single-record first and second moments, both affine even for mean $Z$ read from a common bitstring. Given ideal value $y_t$, its $B$-shot MSE is
+\[
+ (m_t(p)-y_t)^2+[s_t(p)-m_t(p)^2]/B .
+\]
+The cut risk is constant in $p$. Hence direct minus cut risk is a convex quadratic with leading coefficient $(1-1/B)\,\mathrm{mean}_t\{m_t'(p)^2\}$. If direct is better at zero and a derivative is nonzero, that quadratic has one positive root. The cut wins above the root inside the admissible interval. An always-inferior cut is possible if the crossing exceeds the largest admissible $p$.
+
+In a secondary analysis we recovered the two direct moment slopes using $p=0.003$ and $0.056$ and checked their predictions at $0.120$ to within $4.9\times10^{-15}$. All 24 circuits had strict direct superiority at $p=0$. Across the polarized seeds the critical strengths were 0.02232--0.02906 at six qubits and 0.02288--0.02852 at eight. No tilted circuit crossed on $[0,0.120]$. The root-mean-square direct mean slopes over targets and seeds were 0.613 and 0.612 for polarized six- and eight-qubit circuits, versus 0.026 and 0.020 for tilted circuits. These are diagnostic thresholds for the declared stationary channel and candidate pair. Their calculation uses simulated population moments. The frozen switching rule uses the circuit preparation range and the supplied noise map only.
+
+For every test circuit the ideal cut reconstruction agreed with a full statevector to $1.34\times10^{-15}$ or better. A direct signed-density check on the two predeclared central-hotspot cases reproduced the independent Aer endpoint mean to $1.8\times10^{-15}$. Population risk accounts for all possible measurement records at each arm's finite physical budget.
+
+\paragraph{Actual finite-shot replay.}
+After the population analysis, we ran five independent Aer repetitions of both arms in all 120 profiles. Each arm received 12,000 physical shots per repetition, for 600 paired runs and 14.4 million shots in total. Mean empirical squared loss was $0.003980$ for direct, $0.003548$ for always cutting, $0.002966$ for the map-only rule and $0.002883$ for the frozen hot-and-polarized rule. Monte Carlo standard errors over the five full-panel repetitions were $0.000031$, $0.000080$, $0.000039$ and $0.000044$, respectively. A rule uses the direct or cut observations already obtained for its case. All policy comparisons share those observations. Repetition error quantifies shot randomness on fixed circuits. The deposited file contains the direct bitstring counts and per-class cut sign counts for each run.
+
+\paragraph{When devices can hold only a half circuit.}
+The modules also permit a feasible cut-versus-cut comparison. Relabel each fragment to a separate three- or four-qubit line device with the same site-specific gate and readout channels as its sites in the full line. The relabeling preserves every parity law. Both targets now fit the two small devices, and a full direct execution exceeds the individual width ceiling. At 12,000 shots the prior allocation beat equal allocation across the same parity classes in 34/60 six-qubit profiles and 48/60 eight-qubit profiles. Mean MSE fell from 0.003460 to 0.003181 and from 0.004370 to 0.003908 respectively. Both estimates have the same noisy bias. We also ran each allocation once at each width on the compact devices, including all 12,000 physical shots per allocation. This secondary comparison evaluates the variance contribution available to a planner that must cut.
+
+
+\subsection{What information can certify a cut at a fixed budget?}\label{sec:wider-theory}
+
+\paragraph{Exact condition.}
+Let $y_t$ be an ideal expectation, $c_t,d_t$ the means of the cut and shared-direct estimators, and $v_{C,t},v_{D,t}$ their sampling variances at their actual ledgers. Use fixed nonnegative target weights $w_t$ summing to one and put $s_t=c_t-d_t$. For $T=\sum_t w_t(v_{C,t}-v_{D,t})$, the cut-minus-direct risk difference is
+\begin{equation}
+ \Delta(y)=T+\sum_t w_ts_t(c_t+d_t-2y_t).
+ \label{eq:wider-gap}
+\end{equation}
+Subtract the two squared biases and use the difference of squares. A cut wins precisely when $2\sum_t w_ts_t(y_t-d_t)>T+\sum_t w_ts_t^2$. Thus the change in the measured mean must point far enough toward the ideal to pay both its squared displacement and any additional sampling variance. Moving closer to the reference is insufficient by itself.
+
+\paragraph{Sharp sensitivity to the ideal reference.}
+Suppose an independent calculation encloses the reference in $|y_t-y_t^0|\le r_t$. The exact range of $\Delta$ over this rectangle is
+\begin{equation}
+ \Delta(y^0)\ \pm\ 2\sum_t w_t|s_t|r_t .
+ \label{eq:wider-ref}
+\end{equation}
+Indeed each coordinate enters affinely. To maximize the gap, take $y_t=y_t^0-r_t\operatorname{sgn}(s_t)$, and reverse the signs to minimize it. For a common radius and nonzero displacement, the nearest possible tie has radius $r_* = |\Delta(y^0)|/(2\sum_t w_t|s_t|)$. Equal cut and direct means eliminate all reference dependence. Known joint physical constraints can narrow the feasible reference set.
+
+\paragraph{Uncertain model moments.}
+When the means themselves have simultaneous bounds, write $C_t,D_t,Y_t$ for their three closed intervals (cut, direct and ideal). For an interval $I$, define $a(I,y)=\min_{u\in I}(u-y)^2$ and $b(I,y)=\max_{u\in I}(u-y)^2$. If $T\in[T_-,T_+]$, an upper gap bound is
+\[
+ T_+ + \sum_t w_t \max_{z\in\{\inf Y_t,\sup Y_t\}}
+                          \big\{b(C_t,z)-a(D_t,z)\big\}.
+\]
+The lower bound uses $T_-$ and the minimum of $a(C_t,z)-b(D_t,z)$ at the same two endpoints. For fixed cut and direct means the squared-bias difference is affine in $z$. Maximizing over both means makes a convex function of $z$, so endpoints suffice for its maximum. Minimizing gives a concave function and the lower result. For fixed $z$ the nearest point is its projection onto the interval and a farthest point is an endpoint. The bounds are sharp over independently varying interval inputs and remain valid for constrained inputs inside the rectangle. A negative upper bound certifies a cut. Simultaneous bounds on model moments or calibrated reference intervals must have a stated source if used for deployment.
+
+\paragraph{Sensitivity of the observed decisions.}
+Retrospectively center Eq.~\eqref{eq:wider-ref} at each simulator ideal, keeping the compiled noisy means and ledger fixed. Below, each width has 12 model wins on polarized circuits with a hot bridge and 48 other profiles. A retained sign is strict throughout the entire reference box. The perturbation may have a different sign for each target.
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Conditions & Count & Minimum $r_*$ & Median $r_*$ & Retained at $r=.05$\\\midrule
+6 qubits, winning cuts & 12 & .03257 & .05450 & 6/12\\
+8 qubits, winning cuts & 12 & .03802 & .06051 & 7/12\\
+6 qubits, other profiles & 48 & .04164 & .22023 & 47/48\\
+8 qubits, other profiles & 48 & .06442 & .22438 & 48/48\\
+\bottomrule\end{tabular}
+\end{center}
+All 120 observed signs persist at $r=.025$. For the three archived feasible workbook comparisons the radii are only .01246 (original instance), .00847 (seed 814303) and .00795 (seed 814304), so each would lose its sign guarantee before reaching .025. On the fresh modular panel, the graph-matched cut retains its sign at .025 in 15/24 feasible six-qubit and 7/10 feasible eight-qubit cases. The workbook cut does so in 5/7 feasible six-qubit cases. The modular counts condition on feasibility. All these envelopes measure sensitivity to the ideal label while holding the physical measurement law fixed. Several profiles use the same circuit seed. Lean verifies the rational scalar identity, interval equivalence, a two-target corner with opposite displacements, and the pilot-cost identities below. A second exact check enumerates 256 rational input rectangles and recovers their sharp extrema.
+
+\paragraph{Evaluating a future ledger from a charged pilot.}
+For a fixed prospective class ledger $N$ and known reference $y$, the exact MSE of a distinct-index polynomial estimator is itself a polynomial in the physical sign means. If the estimator has per-stream degree $d_g$, its second moment has per-stream degree at most $2d_g$. To see this, multiply two reconstructions, group equal shot indices, and use independence across distinct shots. For several parity masks on one bitstring, any product on a shared index is the parity of the XOR of its masks. Subtracting $2y_t\mathbb E\widehat y_t$ and adding $y_t^2$ preserves the degree bound. Therefore the prospective risk or a difference of two risks has an unbiased pilot estimator. Replace each monomial by its distinct-index pilot average in its stream, using at least $2d_g$ pilot shots as a sufficient condition. Its coefficients still correspond to the proposed future ledger. This argument assumes stationary record laws and estimators frozen before the pilot. A single pilot can evaluate a prespecified set of future ledgers.
+
+Unbiasedness per candidate does not justify choosing the most optimistic estimate. For a fixed scalar gap polynomial with coefficients $a_\alpha$, let $L_g=\sum_\alpha |a_\alpha|d_{\alpha g}$, with $d_{\alpha g}$ the number of factors from stream $g$. Changing one pilot bitstring of $m_g$ records changes the estimator by at most $2L_g/m_g$. The fraction of distinct-index tuples that include that record is $d_{\alpha g}/m_g$. The \href{https://doi.org/10.1017/CBO9781107359949.008}{bounded-differences inequality} (also given in \href{https://www.math.cmu.edu/~ctsourak/T797003/Readings/concentration/mcdiamird-conc-survey.pdf}{McDiarmid 1998, Sec.~3.1}) gives the simultaneous upper radius $\sqrt{2\log(K/\alpha)\sum_g L_g^2/m_g}$ for $K$ frozen gap tests with overall error probability at most $\alpha$. Shared pilots between candidates preserve the union bound. For an externally bounded reference, include the finitely many reference corners among the tests. This gives a computable but potentially loose screen. Device drift after the pilots needs its own allowance.
+
+\paragraph{When is it worth buying the pilot?}
+Let a router spend $P$ shots out of $B$, discard them in the reported estimates, and use independent remaining shots on a fixed cut or fixed direct ledger. If the switch probability is $q$ and the shared-direct one-shot variance averaged across targets is $\sigma_D^2$, conditioning on the pilot yields
+\[
+ R_{\rm router}-R_D(B)=
+ \frac{\sigma_D^2 P}{B(B-P)} + q\,[R_C(B-P)-R_D(B-P)] .
+\]
+The first term is the exact cost of shrinking the direct ledger. It remains even when the selector declines to cut. If the pilot changes the main-stage ledger itself, average the corresponding conditional risks instead.
+
+For a solvable two-fragment example, take independent fragment means $.6,.6$, direct mean $.33$ and ideal $.4$. Spend eight pilots on each of these three streams, leaving 11,976 of 12,000 shots. The product candidate takes 5,988 shots per fragment. If $Q_n(\mu)=n^{-1}+(1-n^{-1})\mu^2$, its second moment is $Q_{5988}(.6)^2$, while the direct second moment is $Q_{11976}(.33)$. Evaluate their MSE gap with the distinct-index power estimators. Summing exactly over all $9^3=729$ pilot count triples gives expectation $-0.00329744$ and standard deviation $0.20224$. The raw sign rule switches with probability 0.3632 and achieves risk 0.003777. The 95\% bounded-differences upper rule never switches and achieves 0.00497441, just above full-budget direct at 0.00497426. This example quantifies the information loss even though the prospective risk estimate is exactly unbiased. It is a probability model for three physical sign streams, separate from the circuit panels.
+
+\paragraph{A width-specific interpretation of safety.}
+A rule calibrated on pooled widths controls harm averaged over the widths of \emph{switched} circuits. A stratum with low switch coverage can have a higher conditional harm rate. To certify three frozen rules separately on two widths with familywise error probability $.05$, use six simultaneous one-sided binomial upper bounds on independent calibration circuits. With zero observed harmful switches, a bound for $m$ switched circuits is $1-(.05/6)^{1/m}$. A 25\% harm limit requires at least 17 switched circuits at that width, and a 5\% limit requires 94. Repeated placements on the same seed share one circuit label. The deterministic sensitivity results above do not supply these circuit counts.
+
+
+\subsection{Selecting a cut without the ideal target or pilot shots}\label{sec:wide-cert}
+The condition in Eq.~\eqref{eq:wider-gap} contains the ideal target. A planner can sometimes certify its sign using only its compiled measurements and the supplied channel parameters. We reuse the cut polynomial and the final integer class counts from C2. On both arms, propagate each measured parity backwards through the noisy adjoint, keeping the largest $K$ Pauli coefficients at each step. The sum of discarded absolute coefficients bounds the final operator error because every adjoint, including the signed measurement instrument, contracts the Hermitian operator norm. Contract the retained \emph{noisy} observable with the prepared zero state. On direct target masks also apply the coupled signed-difference recurrence of Sec.~\ref{sec:extension-pauli}. This gives a separate interval for direct noise bias without contracting an ideal target. A classical cap limits Pauli terms per observable at each step. It does not consume any of the 12,000 shots.
+
+\paragraph{Certificate for the actual pooled estimator.}
+For each target suppress its index and let $m_C,m_D$ be noisy means, $b_D=m_D-y$ the direct bias, and $s=m_C-m_D$. Evaluate the cut polynomial at the intervals for the noisy class means. For its variance use Eq.~\eqref{eq:c2cov} with the chosen $N_g$. Combine coefficients of identical monomials in each derivative before doing interval arithmetic. On the direct arm the one-shot variable has the form $f(z)=\sum_i a_iY_i(z)$. Compute its second moment from the XOR masks in $f^2$, subtract the interval for $[\E f]^2$, and divide by 12,000. The squared-bias difference is $s^2+2b_Ds$. For each endpoint $b$ of the interval for $b_D$, evaluate $s^2+2bs$ at both displacement endpoints and at the projection of $-b$ onto the displacement interval. These points give the sharp range over that rectangle by affinity in $b$ and convexity in $s$ for fixed $b$. Add the variance difference and average over targets. Interval enclosure still holds when the input bounds are dependent. Shared parameters can make the actual range narrower.
+
+The rule cuts only if the final upper gap is below $-10^{-10}$. A lower gap above $10^{-10}$ certifies direct. On overlap it chooses direct and records the unresolved comparison. We froze caps 8, 32 and 128 for the bridge panel with 32 as primary. We then applied the identical rule to the graph-matched native circuits as a secondary transfer analysis. The ranking code uses compiled circuits, rates, masks and counts. A separate program joins those decisions to the independently computed exact-moment labels. The model statements assume exact arithmetic and correct local channels. The numerical checks use double precision.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Panel & $K$ & Cut certified & Direct certified & Undecided & Infeasible & Policy MSE\\\midrule
+6q bridge (60) & 32 & 6 & 30 & 24 & 0 & .002810\\
+ & 128 & 12 & 48 & 0 & 0 & .002532\\
+8q bridge (60) & 32 & 0 & 0 & 60 & 0 & .004378\\
+ & 128 & 11 & 27 & 22 & 0 & .003195\\
+6q native (24) & 32 & 0 & 0 & 24 & 0 & .004930\\
+ & 128 & 4 & 2 & 18 & 0 & .004525\\
+8q native (24) & 32 & 0 & 0 & 10 & 14 & .006932\\
+ & 128 & 1 & 0 & 9 & 14 & .006881\\\bottomrule
+\end{tabular}\end{center}
+The cap-8 rule abstained on every feasible comparison in both panels. At the primary cap of 32 it certified six beneficial cuts on the six-qubit bridge panel and none at eight qubits. The larger cap certified 23 of the 24 beneficial bridge cuts across both widths. All certified directions agreed with independent evaluation. These outcomes distinguish a genuinely unprofitable cut from a profitable cut for which the calculation has insufficient resolution. On the native panel the graph-pairing policy that tried every feasible cut achieved a lower average loss than the more conservative certified policy. Its occasional losing choices are included in that comparison.
+
+
+\subsection{Independent confirmation of the switching condition}\label{sec:wide-confirm}
+The original bridge experiment fixed a simple rule before measuring its six seeds per width. To test how reliably it travels to new circuits, we locked that same rule and drew a further 40 independent generator seeds at each width. Each seed supplies the same ten paired profiles (two preparation regimes and five noise maps). The rule sees the circuit preparation and the reported noise map. It cuts precisely in the two polarized, central-hot profiles. We count an entire seed cluster as harmed if the cut raises MSE by more than $10^{-10}$ on either switched profile. This event and the width split were specified before scoring the 80 new seeds. Every decision uses the same 12,000-shot estimators as in Sec.~\ref{sec:wide-bridge}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Width & Harmed / switched seeds & Switched profiles & Direct MSE & Always cut MSE & Rule MSE\\\midrule
+6 & 0/40 & 80/400 & .003976 & .003452 & .002775\\
+8 & 0/40 & 80/400 & .003823 & .003526 & .002803\\\bottomrule
+\end{tabular}\end{center}
+Every switched profile improved, and no profile outside the rule improved under this synthetic design. The smallest switched MSE gains were .001257 and .001117 at six and eight qubits. With one frozen rule, two widths, and a per-width one-sided error probability of .025, the exact zero-failure binomial upper bound is $1-.025^{1/40}=.08810$. With at least 95\% simultaneous confidence, the probability that either switched profile harms a new seed is at most 8.81\% at each width, under the specified circuit generator and paired channel panel. All seed clusters switch on two maps, so there are 40 independent Bernoulli labels per width. Comparisons within the 400 profiles share circuit draws. The risk column averages profiles with their declared equal weights and integrates each estimator's shot noise.
+
+\paragraph{How reliable must the hotspot label be?}
+As a sensitivity analysis, swap the central and internal labels at both nonzero hotspot strengths with probability $\rho$ per seed cluster, independently of the seed. Keep the physical channels and the polarized gate fixed. Fully swapped MSE rises to .004323 and .004190 at the two widths. On these finite panels mean MSE is the linear mixture of correct- and swapped-label MSE. Its break-even $\rho$ versus direct is .776 at six and .736 at eight. A harm-frequency guarantee is more demanding. With correct-label failure upper bound $u=.08810$ and arbitrary behavior under an incorrect label, $q_{\rm mixed}\le(1-\rho)u+\rho$. Keeping that worst-case upper bound below .10 requires $\rho\le .01305$. The actual misidentification rate would need independent calibration. These different tolerances reflect the difference between minimizing average squared loss and avoiding a harmful switch.
+
+
+\subsection{Budget windows under replication and integer reallocation}\label{sec:wide-budget}
+\paragraph{Fixed replicated class totals.}
+Equation~\eqref{eq:c2cov} explains why the disjoint-ledger proof in Sec.~\ref{sec:window} cannot be copied directly to arbitrary comparisons between reusable estimators. Some physically interesting cases can nonetheless be settled. With fixed class totals $N_g=kn_g$, put $x=1/k$. A covariance summand for one output variance is a nonnegative constant times
+\[
+ \prod_g\binom{kn_g}{\beta_g}^{-1}
+ =\prod_{g:\beta_g>0}\frac{\beta_g!\,x^{\beta_g}}
+                 {\prod_{j=0}^{\beta_g-1}(n_g-jx)} .
+\]
+On the feasible positive domain with $kn_g\ge\beta_g$, each inverse factor $(n_g-jx)^{-1}$ has a nonnegative power series about zero. The product with the positive powers of $x$ is increasing and convex there. A finite positive sum preserves convexity. Subtracting a direct variance linear in $x$ again gives an interval of winning budgets, now for the scalar per-class U-statistic under fixed replication. This includes repeated parity factors. The argument uses diagonal variances in the reported loss. A fixed positive-semidefinite target weight $W$ also works. In the mixed-mask case of Sec.~\ref{sec:mixed} each scalar coefficient is $\operatorname{tr}(WG_{\boldsymbol b})\ge0$. Hence the same window conclusion holds even when distinct masks share bitstrings.
+
+On the archived six-qubit C2 circuit, the MSE gap between the pooled prior ledger and shared direct is $-0.000410661$ at $k=1$ and tends to $-0.001869018$ as $k$ increases. Convexity bounds every intermediate gap by the chord through these two model values. The pooled cut therefore wins for \emph{every integer multiple of the original 12,000-shot ledger} under the fitted stationary channel. An independent hypergeometric overlap computation recovered the same result for $k=1,\ldots,20$. At $k=20$ the risks were 0.002989 and 0.004785. For an exact one-stream toy with repeated degree two and the same local mean as in Sec.~\ref{sec:window}, reusing distinct pairs changes the even-budget winning interval to $4\le B\le32{,}440$. Enumeration of each positive-sign count through $B=16$ verified its risk formula, and rational signs at the four enclosing budgets plus convexity fix both endpoints.
+
+\paragraph{Integer reallocation can create arbitrarily many winning intervals.}
+The previous fixed-replication theorem leaves open what happens when sample counts are optimized anew at every budget. It already fails in a two-stratum example. A fair classical control selects one of two subexperiments with sign means $+d$ and $-d$, with $0<d<1$. The direct estimator averages the marginal sign. It is unbiased and has variance $1/B$. An alternative executes the conditional subexperiments separately at known equal weights. It reports half the sum of their two sample means from $n,m\ge1$ independent shots with $n+m=B$. It estimates the same target, with variance $(1-d^2)(1/n+1/m)/4$. A circuit realization measures a fair control and conditionally prepares a downstream qubit with $Z$ mean $+d$ or $-d$. Splitting at this classical link uses the known control probabilities. This example compares two fixed estimators of that observable. It also illustrates the rounding issue in classical \href{https://doi.org/10.1111/j.2397-2335.1934.tb04184.x}{stratified sampling}.
+
+For fixed total $B$ the variance is minimized by maximizing $nm$, so the optimum counts are $\lfloor B/2\rfloor$ and $\lceil B/2\rceil$. After multiplication by the positive factor $4nmB$, the cut-minus-direct variance gap is exactly
+\[
+ (n-m)^2-d^2 B^2 .
+\]
+The cut wins at every even budget. At odd budgets it loses for $B<1/d$, ties at equality and wins for $B>1/d$. By taking $d$ sufficiently small one gets arbitrarily many disconnected strict-win intervals while always using the optimal integer ledger for that arm. For $d=1/12032$, direct wins at 11,999 and 12,001 shots, while splitting wins at 12,000 and 12,002. The signs describe exact, potentially tiny differences. Lean checks the symbolic cleared-denominator identity and all four rational comparisons. Balanced integer allocation changes proportions between even and odd budgets, which identifies the assumption on which the earlier interval theorem relies.
+
+
+\subsection{Why eleven cuts lost and when a paid pilot helps}\label{sec:wide-open}
+\paragraph{Two ways to lose.}
+Reopen the 40 six-qubit graph-matched cases in Sec.~\ref{sec:native-transfer}. The 11 losses and 29 wins in this paragraph belong to the previous confirmation and serve as development data here. Let $G$ be the mean reduction in squared bias over the two targets, $V$ the mean increase in sampling variance, and $\Delta_t$ the cut-minus-direct MSE on target $t$. All 40 cuts reduced the endpoint's squared bias. Among the 11 losses, six already had $\Delta_{ZZ}>0$. The other five improved the endpoint, but the increase on magnetization exceeded that improvement. Magnetization had higher MSE in all 40 cases. The pooled share of extra variance due to the endpoint was $85.4\%$ among losses. Magnetization can reverse the decision even when it accounts for a smaller share of that variance.
+
+\begin{center}
+\small\begin{tabular}{@{}lrrrrr@{}}\toprule
+Previous six-qubit group & Mean $10^3G$ & Mean $10^3 V$ & Median $G/V$ & Mean noisy $ZZ$ & Median CX\\\midrule
+11 losses & 1.058 & 1.517 & 0.77 & .313 & 6\\
+29 wins & 4.244 & 1.148 & 2.64 & .445 & 8\\
+\bottomrule\end{tabular}
+\end{center}
+Eight losses had just two crossing gates, as did ten wins. Ten losses had at most seven compiled direct CXs, as did fourteen wins. Small measured signals in shallow compiled circuits suggested a cheap check. The conjunction of at most seven CXs and a population direct $ZZ$ mean at most .40 held for nine losses and five wins. This descriptive count uses the true noisy mean. The deployed pilot has to infer the parity from finite records. The direct and cut secondary circuits were compiled separately. The squared magnetization bias changed measurably in two of the eleven losses, and the calculations retain that difference.
+
+\begin{center}
+\small\begin{tabular}{@{}rrrrrrr@{}}\toprule
+Seed & Direct CX & Crossing gates & $10^3G$ & $10^3V$ & $10^3\Delta_{ZZ}$ & $10^3\Delta_{Z_{\rm avg}}$\\\midrule
+1235088387 & 6 & 2 & 0.707 & 1.182 & 0.560 & 0.390\\
+520596066 & 6 & 2 & 0.374 & 1.160 & 1.099 & 0.474\\
+1732134470 & 7 & 3 & 1.354 & 3.480 & 2.901 & 1.351\\
+1060311931 & 8 & 3 & 1.978 & 2.038 & -0.285 & 0.406\\
+1143232513 & 6 & 2 & 0.705 & 0.915 & -0.017 & 0.438\\
+935682947 & 7 & 3 & 0.792 & 0.859 & -0.347 & 0.481\\
+1417612481 & 6 & 2 & 1.338 & 1.520 & 0.212 & 0.151\\
+1103184431 & 6 & 2 & 1.541 & 1.636 & -0.107 & 0.297\\
+1508926991 & 6 & 2 & 0.497 & 0.895 & 0.418 & 0.377\\
+453311120 & 6 & 2 & 1.343 & 1.471 & -0.137 & 0.393\\
+466830418 & 6 & 2 & 1.010 & 1.530 & 0.665 & 0.377\\
+\bottomrule\end{tabular}
+\end{center}
+A positive entry in either of the final two columns favors direct execution on that target. Their average equals $V-G$. For instance, seed 1060311931 would have been a cut win in an endpoint-only benchmark. Seed 1732134470 had the largest variance cost and lost on both targets.
+
+
+\begin{center}
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=.81\linewidth,height=4.9cm,
+xmin=.15,xmax=.64,ymin=.32,ymax=20,ytick={.5,1,2,5,10},yticklabels={0.5,1,2,5,10},
+xlabel={Noisy direct endpoint mean},ylabel={Squared-bias gain / variance cost},
+axis line style={black!55},tick label style={font=\scriptsize},label style={font=\small},
+legend style={font=\scriptsize,draw=none,fill=white,at={(.02,.98)},anchor=north west}]
+\addplot[only marks,mark=*,mark size=1.9pt,color=teal] coordinates {(0.448793,2.129775) (0.329978,0.598019) (0.214256,0.322181) (0.307171,0.389110) (0.361421,1.138416) (0.496399,2.499305) (0.485744,1.248057) (0.591740,2.218645) (0.297611,0.769900) (0.375709,1.078947) (0.457552,1.215446) (0.327408,1.135975) (0.182045,0.921960) (0.368922,1.161261) (0.455406,1.015090) (0.579961,3.383336) (0.368284,0.880589) (0.587018,10.382732) (0.488701,0.941885) (0.362484,1.210288) (0.244768,0.555433) (0.461298,2.055180) (0.390646,0.913022) (0.359135,0.659707)};\addlegendentry{At most seven CXs}
+\addplot[only marks,mark=triangle*,mark size=2.5pt,color=BurntOrange] coordinates {(0.473890,4.388174) (0.494461,7.708510) (0.462568,7.148250) (0.260498,0.970533) (0.370103,2.640744) (0.419577,3.055038) (0.475671,5.314278) (0.531501,7.234134) (0.358635,3.526837) (0.360667,1.777597) (0.323849,2.569970) (0.350139,6.525874) (0.421530,4.078723) (0.601923,15.070194) (0.472385,3.793266) (0.423556,3.140633)};\addlegendentry{Eight or more CXs}
+\addplot[black!65,dashed,forget plot] coordinates {(.15,1)(.64,1)};
+\addplot[black!50,dotted,forget plot] coordinates {(.40,.32)(.40,20)};
+\end{semilogyaxis}
+\end{tikzpicture}
+\end{center}
+Cuts below the horizontal line lost at 12,000 shots. The vertical line is the nominal six-qubit development threshold. The overlap shows why a parity reading cannot guarantee a correct decision on a single circuit.
+
+\paragraph{An intervention on the secondary measurement.}
+Keep the endpoint estimator, its original shots and its expectation fixed. Pool the $N_M=\sum_i n_i$ shots originally assigned to the separate single-qubit magnetization settings and measure all $Z_i$ on every one of those $N_M$ records. We verified on all 40 old six-qubit circuits that these settings used disjoint streams from the endpoint and reconstructed the full-budget ledgers. Thus the intervention costs zero additional shots. If the marginal variances $s_i^2$ agree between settings, the joint average over independent records has variance bounded by
+\[
+ \frac{\Var(\sum_i Z_i)}{w^2N_M}
+ \le \frac{(\sum_i s_i)^2}{w^2N_M}
+ \le \frac{1}{w^2}\sum_i\frac{s_i^2}{n_i}.
+\]
+The first inequality bounds each covariance by the product of the standard deviations. The second is weighted Cauchy--Schwarz. Under equal average means this also bounds the MSE by the separate setting's MSE. In the actual compiler, marginal laws can change. We therefore used the joint readout's own bias and covariance, obtained from the direct arm's joint bitstrings in the model. Regrouping the 684--1,500 secondary shots lowered risk on all 40 historical circuits, from .004025 to .003882 on average. Four of the eleven losses became wins over direct execution, including four of the five cases in which magnetization reversed the endpoint result. This historical intervention is separate from the following prospective policy comparison, which holds the original estimators fixed.
+
+\paragraph{A frozen pilot that sees only parity counts.}
+The starting rule $C$ executes the graph-matched cut if feasible and otherwise uses shared direct $D$. We kept both actions, the noise map and the two-target objective fixed. A cap-32 Pauli gap certificate can first settle a feasible comparison at the full budget. If the interval contains zero (up to the $10^{-10}$ decision tolerance), inspect the number of CX gates in the compiled direct circuit. At width six, query if that number is at most seven. At width eight, query if it is at most eight. For other unresolved feasible cases keep $C$. A queried circuit follows the following procedure.
+\begin{enumerate}
+\item Execute $m=256$ shots of the direct all-$Z$ setting. Let $K$ count positive outcomes of the primary logical $ZZ$ parity, using the observable's relabeled endpoints.
+\item At six qubits use $D$ if $K\le179$. At eight use $D$ if $K\le153$. Otherwise use $C$. Neither the ideal reference nor any population moment enters this decision.
+\item Discard the 256 routing records from the estimates. Give the selected action exactly $M=11{,}744$ independent main shots across both targets. For $C$ subtract 256 from the original class ledger proportionately to counts above the common degree floor, using largest remainders and stable stream order. If no pilot was queried, the selected action receives all 12,000 shots.
+\end{enumerate}
+Both CX cutoffs were motivated by the archived feasibility and loss patterns. For threshold development, we used the earlier 24 and 40 circuits per width. The CX filter left 40 feasible development circuits at six qubits and only five at eight. During development we screened 64, 128 and 256 pilots and parity thresholds .20 through .44 by .02. The screening loss used the binomial selection probability and a first-order $m/(B-m)$ variance surcharge. We selected the six-qubit optimum and transferred its pilot size to eight, which picked the lowest tested threshold. The approximate surcharge is confined to development. At width eight even this threshold failed to pay on the development panel. We therefore froze both the primary policy, which still tests the paid pilot at both widths, and a secondary rule that disables it when the predicted paid-minus-graph gap was nonnegative. The fresh outcomes below played no role in either choice.
+
+\paragraph{A sharp threshold for recovering the cost.}
+On a queried circuit let $D_b,C_b$ be the two mean risks at total main budget $b$, set $p=(1+\mu_{ZZ,D})/2$, and write $q=\Pr\{\mathrm{Bin}(m,p)\le k\}$. The independent main stage gives the exact paid risk $qD_M+(1-q)C_M$. Set $a_D=D_M-D_B$ and $a_C=C_M-C_B$. The direct variance scales inversely with record count. Each positive term in the cut variance has denominators increasing in its class counts (Sec.~\ref{sec:extension-reuse}). The nested main ledger thus ensures $a_D,a_C\ge0$. Subtraction of $C_B$ gives the necessary and sufficient condition
+\[
+ R_{\rm paid}<C_B
+ \quad\Longleftrightarrow\quad
+ q(C_B-D_B)>q a_D+(1-q)a_C .
+\]
+If the original full-budget cut already won, the paid rule cannot improve on it on that circuit under these conditions. Any mean gain must come from avoiding genuine cut losses. For a population of queried circuits, compare with a blind rule that pays the same pilot cost and chooses direct with constant probability $\bar q=\E q$. Subtraction gives
+\[
+ R_{\rm blind}-R_{\rm paid}=\operatorname{Cov}(q,C_M-D_M).
+\]
+This identity isolates the information in the routing statistic while holding the marginal reroute frequency fixed. A blind mixture can be evaluated retrospectively with the observed panel frequency.
+
+\paragraph{When should the count rule be a threshold?}
+Within a fixed queried stratum assume $0<p<1$, independent fresh main records, and define $h(p)=\E[C_M-D_M\mid p]$. If $h$ is nonnegative below a single $p_0$ and nonpositive above it, the Bayes-optimal paid decision is direct on a lower interval of counts, up to ties. To prove this, the sign favoring direct at count $j$ is the sign of the integral of $h(p)$ against the binomial likelihood for $j$ and the prior on $p$. The likelihood for $j+1$ multiplies the likelihood for $j$ by a positive constant times $p/(1-p)$. On the positive part of $h$ this factor is bounded above by its value at $p_0$, and on the negative part it is bounded below by that value. A nonpositive integral at $j$ stays nonpositive at $j+1$. This specializes the \href{https://statistics.stanford.edu/technical-reports/theory-decision-procedures-distributions-monotone-likelihood-ratio}{monotone likelihood ratio argument of Karlin and Rubin} to the remaining-shot loss. Single crossing is an assumption on conditional risk, not an established property of these circuits. There is also an information limit. Two equally probable circuit types with the same $p$ and opposing remaining-budget gaps $+u,-v$ have identical count laws. Every count-only rule incurs regret at least $\min(u,v)/2$ relative to a type-aware decision, since its expected regret is $[(1-q)u+qv]/2$. Lean checks the rational break-even algebra and the two-point forms of the covariance and likelihood tilt steps.
+
+\paragraph{Prospective test on 512 new modular circuits.}
+We drew 256 unused generator seeds at each width and kept every seed. The primary estimand is the paired difference between the paid policy and the original graph policy over this circuit distribution. On each circuit we integrated the exact binomial pilot decision and the independent main-stage covariance over the actual integer ledger. This evaluates a 12,000-shot service on both sides. The statevector and noisy model enter only the score. The following table reports mean MSE over all 256 seeds per width.
+\begin{center}
+\small\begin{tabular}{@{}lrr@{}}\toprule
+Policy & Six qubits & Eight qubits\\\midrule
+Shared direct, full budget & 0.0056528 & 0.0088097\\
+Graph-matched cut if feasible, full budget & 0.0040089 & 0.0075053\\
+Cap-32 certificate, unresolved goes direct & 0.0056528 & 0.0088097\\
+Direct on every queried candidate, zero pilot shots & 0.0043647 & 0.0077167\\
+\textbf{Paid parity rule} & 0.0040231 & 0.0075065\\
+Paid rule only at development-profitable widths & 0.0040231 & 0.0075053\\
+Perfect main choice only where a pilot is purchased & 0.0039439 & 0.0075051\\
+\bottomrule\end{tabular}
+\end{center}
+Relative to the graph rule the paid policy raised mean MSE by 0.354\% at six qubits and 0.016\% at eight. The respective gaps, in units of $10^{-6}$ MSE, were $+14.19$ and $+1.20$. The width-specific 97.5\% paired $t$ intervals were $[-29.78,58.16]$ and $[-1.44,3.85]$. Bonferroni allocation gives approximately 95\% simultaneous coverage under independent circuit draws and the mean approximation. Resampling whole circuit seeds 19,999 times gave percentile intervals $[-28.50,59.33]$ and $[-1.91,3.29]$ in the same units. These data establish neither improvement nor a definitive increase in population risk. On 56/256 six-qubit cases the paid policy improved the integrated risk, on 107 it raised it, and on 93 it tied at tolerance $10^{-12}$. At eight the counts were 2, 22 and 232. The cap-32 certificate left every feasible case unresolved at both widths.
+
+\paragraph{Where the gain and cost went.}
+At six qubits, 163/256 circuits bought a pilot. The graph rule lost on 67 circuits, 58 of them inside the queried group. Summing the direct-return probabilities over those 58 losses gives 51.34 expected rescues. Across the remaining queried cases the same rule made 33.10 expected unnecessary returns to direct. Each width was evaluated at one pilot per queried circuit, and fractional decision counts integrate its outcome variation. Avoiding true cut losses saved $69.57\times10^{-6}$ MSE per circuit across the full panel. Giving up genuine cut wins cost $75.25\times10^{-6}$, and shorter main ledgers cost a further $8.50\times10^{-6}$. Per reroute, the mean full-budget loss of giving up a cut win (.000582) was larger than the mean gain from avoiding a cut loss (.000347). Even free pilot information used with this same routing threshold would have failed to offset the lost cut wins if both main ledgers were restored to full budget.
+
+At eight qubits, 152/256 cases were infeasible and returned to full-budget direct. Among the 104 feasible cases, 24 bought a pilot. The graph rule lost on three of the 104, two of them in the queried group. An expected 1.11 recovered losses saved $1.13\times10^{-6}$. Unnecessary rerouting cost $0.70\times10^{-6}$ and the pilot debit cost $1.64\times10^{-6}$. Even perfect information after paying the 256 shots on this fixed subset could improve the graph rule by at most $0.16\times10^{-6}$ on the eight-qubit panel. Disabling the pilot at width eight, as allowed by the development rule, reproduced the graph result exactly.
+
+Blind rerouting at the same marginal rate had mean MSE .0042011 and .0075188. The parity evidence therefore improved on blind selection by $178.01\times10^{-6}$ and $12.30\times10^{-6}$ respectively. The comparator a serving planner must beat is the full-budget graph rule. The sampled Aer pilots actually returned to direct 88 times at width six and once at width eight. Against the lower-risk \emph{remaining-budget} action the observed decisions were correct on 122/163 and 23/24 queried circuits. As an execution check, 20 prespecified paired replays (eight six-qubit and twelve eight-qubit cases) used 480,000 simulated shots, every arm including its own pilot in the 12,000-shot total when queried. The full circuit-panel estimates above integrate over all records. A single noisy estimate per replay arm has insufficient precision to resolve such small risk differences.
+
+\paragraph{What any decision using this pilot could recover.}
+Give each holdout circuit equal prior mass and keep all no-query actions and both reduced main ledgers fixed. For a queried circuit $i$ let $L_i(j)$ be the probability of $j$ positive pilot records. Conditional on a count $j$, every decision rule must pick one of the two actions or mix them. Its contribution summed over the queried stratum is at least
+\[
+ \min\!\left\{\sum_iL_i(j)D_{i,M},\;\sum_iL_i(j)C_{i,M}\right\}.
+\]
+Choosing the minimizing arm separately for each $j$ attains the bound. Sum over all $j$, add fixed no-query risks and divide by the total number of seeds. The same argument holds within each observed CX stratum. No threshold or monotonicity assumption is required.
+
+At six qubits the best count-only rule on this empirical distribution returned to direct at $K\le167$, giving MSE .0039858 versus .0040089 for full-budget graph matching. Separate count maps for six and seven CXs reduced the bound to .0039784. The frozen threshold of 179 gave up valuable cut wins. These are hindsight upper limits on achievable savings for the observed mixture. At eight qubits even the minimizing count map ($K\le147$) had MSE .00750613, higher than graph matching's .00750527. Thus, for this equally weighted eight-qubit panel and fixed query set, changing the count rule alone cannot cover its 256-shot cost. For an independent sign check, encode every filed pilot mean and MSE as its exact decimal rational, put the binomial masses on a common integer denominator and minimize the two integer weighted losses at each of the 257 counts. The optimal eight-qubit excess over graph is in $[859472,859473]\,10^{-12}$ MSE for those inputs. This certifies the numerical sign for the saved table. The underlying circuit moments were computed in double precision. A different pilot size, statistic or query set changes the bound.
+
+\paragraph{Separating pilot selection from joint magnetization readout.} After scoring the frozen test, we applied the historical joint-readout intervention to the same seeds without changing a partition, routing decision or pilot cutoff. We verified disjoint secondary streams and used the actual noisy means and covariance for all feasible circuits. With no pilot, joint magnetization lowered mean MSE from .0040089 to 0.0038524 at six qubits and from .0075053 to 0.0074396 at eight. It improved the full-budget cut in 254/256 and 89/104 feasible cases and converted 20/67 and 2/3 original losses into wins over direct. Adding the same paid router to the regrouped estimator gave 0.0039144 and 0.0074417. The incremental paid-minus-no-pilot gaps on this stronger estimator were +61.97 and +2.03 in units of $10^{-6}$ MSE. The joint setting reduced magnetization variance in every feasible case. Where MSE rose, a change in compiled magnetization bias outweighed the variance saving. This secondary comparison reuses the primary holdout and can inform a future independently frozen test.
+
+
+\paragraph{Calibration drift has a computable cost.}
+For a frozen count threshold with $0\le k<m$, differentiating the binomial CDF and canceling neighboring terms gives
+\[
+ q'(p)=-m\binom{m-1}{k}p^k(1-p)^{m-1-k}.
+\]
+Suppose only the pilot sign probability moves by at most $\epsilon$, while the main-stage laws are held fixed. Because $q$ decreases, the exact worst-case risk on a queried circuit occurs at $\max(0,p-\epsilon)$ if $D_M>C_M$, and at $\min(1,p+\epsilon)$ otherwise. This bound is attained independently on each circuit if the perturbations may have different signs. If the two main-stage risks can each deviate by at most $\eta$ from the reported values, add $\eta$ to the bound on paid risk. Comparing against a drifting baseline requires its own error allowance. On the 512-circuit panel, allowing a one-percentage-point change in pilot positive probability increased the worst paid-minus-graph gap from $14.19$ to $37.22$ in units of $10^{-6}$ MSE at six qubits, and from $1.20$ to $1.97$ at eight. At 2.5 percentage points the bounds were $75.80$ and $4.13$. These are sensitivity calculations under the stated perturbation set.
+
+\paragraph{What remains of C1--C3.}
+For C1, a useful criterion for increasing the Pauli cap is whether the maximum recoverable decision loss exceeds the remaining shot cost and the allotted classical time. Freeze the escalation rule on separate circuits and report the fraction it certifies per CPU second. For C2, Sec.~\ref{sec:joint-replication} prospectively tests joint readout and a pilot threshold fitted to that stronger baseline. A conditional second parity, chosen in advance from the circuit geometry, could help distinguish equal-$p$ types with opposite gaps. Its incremental shots must enter the ledger. For C3, interleave direct and cut on small reference circuits across IQM calibration blocks. Fit pilot-to-main parity drift on earlier blocks, hold out entire later blocks, and compare both the measured paired risk and the fraction of windows for which the drift allowance preserves a gain. The present holdout concerns a stationary simulator.
+
+
+\Needspace{7\baselineskip}
+\subsection{Independent replication of joint readout and a conservative pilot}\label{sec:joint-replication}
+
+The previous joint-readout comparison reused the circuits on which the separate-magnetization pilot had been tested. We now use that panel only for development. Three prospective contrasts address two distinct decisions. First, should the graph-matched cut measure magnetization jointly or separately at 6 and at 8 qubits? Second, once joint readout is the default at 6 qubits, should the planner buy 256 parity shots before deciding whether to return to full-width direct execution?
+
+\paragraph{Experiments fixed before drawing conclusions.}
+The new test contains 1,024 six-qubit and 256 eight-qubit circuits. Two separate random streams sampled unused generator seeds, excluding all earlier native-panel seeds. Exact gate-list fingerprints, including wire labels and rotation angles, were distinct for all 1,280 new circuits and had zero overlap with the 645 archived native circuits. We used the original one-layer modular generator, site-dependent ring noise, graph matching, compiler, QPD caps, endpoint estimator and target weights. Each policy gets $B=12{,}000$ physical measurements in total. Both widths use the following no-pilot policies.
+\begin{itemize}
+\item With \emph{separate readout} ($S$), an executable cut reconstructs the endpoint $ZZ$ with its original pooled fragment ledger and estimates magnetization from $w$ single-qubit settings with $n_i$ shots each.
+\item With \emph{joint readout} ($J$), the endpoint uses exactly the same circuits and counts. All $N=\sum_i n_i$ secondary shots measure the full-width all-$Z$ setting. Every such record supplies all $w$ single-qubit signs. We check that switching these settings leaves every primary stream intact. An infeasible cut makes both policies return to the same shared direct estimator.
+\end{itemize}
+The joint secondary circuit fits these full-width devices. Each policy also has access to a full-width direct setting, $D$, which measures both targets on every record. This comparison therefore pertains to accuracy at equal shot count on devices that can run the full circuit.
+
+\paragraph{Why the six-qubit cutoff is 162.}
+Using only the 256 six-qubit circuits of Sec.~\ref{sec:wide-open}, we evaluated each lower-tail cutoff $k=-1,0,\ldots,178$ against the \emph{joint} no-pilot rule. The training risk includes both the payment on a queried circuit and the exact binomial probabilities of its possible decisions. Even $k=-1$ still pays when queried. We minimized mean MSE over all development circuits, breaking ties toward the smaller cutoff. The minimum was $k=162$ (development gap $-3.67\times10^{-6}$ MSE), compared with the previous separate-readout cutoff of 179. We froze this value, the eligibility gate, the main-stage allocation, the seed list and all three primary contrasts before simulating the new outcomes. The six-qubit development standard deviation of the paired gap at 162 was $102.1\times10^{-6}$, so effects as small as the fitted gain can be difficult to distinguish on 1,024 circuits.
+
+On a feasible six-qubit circuit whose compiled direct action uses at most seven CXs, execute $m=256$ pilot shots of the shared direct setting. Let $K$ denote the positive count of the relabeled endpoint parity. If $K\le 162$, choose $D$. For higher counts choose $J$. This corresponds to a pilot mean $2K/256-1\le0.265625$. Both branches then spend precisely $M=11{,}744$ fresh main shots. A cut trims its original integer ledger by the same deterministic floor-preserving rule as in Sec.~\ref{sec:wide-open} and pools only its remaining secondary shots. We discard all pilot records from the reported estimates. Outside the gate, both six-qubit policies take the same full-budget action. We use no Pauli certificate to override a serving decision in this study. The eight-qubit design compares the two no-pilot policies.
+
+\Needspace{8\baselineskip}
+\paragraph{What replicated at 12,000 shots.}
+Each entry in the first table is mean MSE across all circuits of that width, assigning equal weight to endpoint $ZZ$ and average magnetization. The direct column provides a common reference. The second table measures the three paired differences in units of $10^{-6}$ MSE. A negative difference favors the first named policy.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Qubits & Seeds & Feasible & Direct & Separate & Joint & Joint with pilot\\\midrule
+6 & 1,024 & 1024 & 0.0058588 & 0.0041533 & 0.0039884 & 0.0039793\\
+8 & 256 & 118 & 0.0082657 & 0.0067172 & 0.0066539 & ---\\
+\bottomrule\end{tabular}
+\end{center}
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Contrast & Mean gap & Paired $t$ interval & Bootstrap interval & Lower / tie / higher\\\midrule
+6q, joint minus separate & -164.86 & $[-173.24, -156.48]$ & $[-173.58, -156.82]$ & 1014 / 0 / 10\\
+8q, joint minus separate & -63.32 & $[-90.66, -35.99]$ & $[-91.27, -37.09]$ & 102 / 138 / 16\\
+6q, paid minus joint & -9.12 & $[-19.94, +1.70]$ & $[-20.79, +0.82]$ & 107 / 411 / 506\\
+\bottomrule\end{tabular}
+\end{center}
+At eight qubits the 138 infeasible cuts contribute ties. Among the 118 executable cuts, joint readout reduced mean MSE by 3.53\%. Including every fallback gives the serving-policy effect on the full panel. The paired $t$ intervals use a two-sided error allowance of $.05/3$ per contrast, giving approximately 95\% simultaneous coverage under the seed sampling law. Bootstrap percentiles at the same marginal level use 19,999 resamples of whole circuit seeds. The three comparisons, sample sizes, and inclusion of direct fallbacks were fixed before scoring. We classify absolute gaps up to $10^{-12}$ as ties. The integrated risks include all possible main-stage measurements and pilot counts in the stationary simulator.
+
+\paragraph{When joint readout pays despite recompilation.}
+Write $s_i$ and $t_i$ for the single-record marginal standard deviations of $Z_i$ in the separate and joint settings. Let $\Sigma_J$ be the single-record covariance matrix under joint readout. Across independent records the magnetization variances are
+\[
+  V_S=\frac{1}{w^2}\sum_i\frac{s_i^2}{n_i},
+  \qquad V_J=\frac{\mathbf{1}^{\mathsf T}\Sigma_J\mathbf{1}}{w^2N}.
+\]
+Let $b_S$ be the separate magnetization bias and let $\delta$ be the change in its noisy expectation. Since the endpoint is unchanged, the exact two-target risk criterion is
+\begin{equation}\label{eq:joint-decision}
+  2(J_B-S_B)=\delta(2b_S+\delta)-(V_S-V_J).
+\end{equation}
+For example, if only $|b_S|\le b_0$ and $|\delta|\le d$ are known, a variance saving strictly greater than $2b_0d+d^2$ suffices for improvement. This bound is sharp for the rectangular uncertainty set on $(b_S,\delta)$, by taking both variables at the aligned extreme. It makes the bias accuracy needed of a compiler calibration explicit.
+
+Three terms explain a variance saving. Set $s_+=\sum_i s_i$ and $t_+=\sum_i t_i$. Adding and subtracting their squares gives
+\[
+\begin{split}
+ w^2 N(V_S-V_J)
+   &= \underbrace{N\sum_i s_i^2/n_i-s_+^2}_{\text{separate shot allocation}}
+      +\underbrace{t_+^2-\mathbf{1}^{\mathsf T}\Sigma_J\mathbf{1}}_{\text{joint covariance}}
+      +\underbrace{s_+^2-t_+^2}_{\text{change in marginal noise}} .
+\end{split}
+\]
+The first term equals $\sum_{i<j}n_i n_j(s_i/n_i-s_j/n_j)^2$. The second equals $2\sum_{i<j}(t_it_j-\operatorname{Cov}_J(Z_i,Z_j))$. Both are nonnegative. Recompilation can give the last term either sign. With identical marginal variances across settings and identical average means, grouping can only lower or preserve MSE. For equal counts and common nonzero marginal variance, the ratio is $V_J/V_S=[1+(w-1)\bar\rho]/w$ under unchanged marginal variances, where $\bar\rho$ is the mean joint pairwise correlation. Independent signs give a factor $1/w$. Perfectly correlated signs give equality. This specializes covariance-aware compatible-observable measurement to the fixed secondary shot budget. See \href{https://arxiv.org/abs/2201.01471}{Yen, Ganeshram and Izmaylov} for the broader grouping problem.
+
+The joint setting lowered magnetization variance on 1024/1024 feasible six-qubit cases and 118/118 eight-qubit cases. The median ratios $V_J/V_S$ among feasible cuts were 0.308 and 0.238. Bias changes outweighed the variance advantage on 10 and 16 circuits. Across all draws, with zero differences on fallbacks, the mean magnetization variance saving was 296.0 and 105.7 in units of $10^{-6}$. The associated mean squared-bias changes were -33.7 and -21.0. For example, on eight-qubit seed 487008151, joint readout saved 195.1 and added 1643.4 in magnetization variance and squared bias, respectively, in units of $10^{-6}$. Using the model magnitudes of $b_S$ and $\delta$ as the respective bounds, the sufficient condition following Eq.~\eqref{eq:joint-decision} retained 973 and 82 feasible improvements. This last calculation checks sensitivity retrospectively. The bounds would need independent calibration on hardware.
+
+\paragraph{The new break-even condition for the paid pilot.}
+For a queried circuit let $J_M$ and $D_M$ be the risks of the two independent main-stage estimators. Write $q_k=\Pr(K\le k)$ at its noisy direct parity mean. The pilot has expected risk $R_k=q_kD_M+(1-q_k)J_M$, so
+\[
+  R_k<J_B \quad\Longleftrightarrow\quad
+  q_k(J_M-D_M)>J_M-J_B .
+\]
+The right-hand cost is nonnegative because primary counts and the joint magnetization count shrink. For the joint action and $D$, the magnetization expectation is identical, so its unknown ideal value cancels from $J_M-D_M$. More precisely, if $N_M$ main shots are assigned to joint magnetization and $v_Z$ is its one-record variance, then
+\[
+  2(J_M-D_M)=\mathrm{MSE}_{J,ZZ}(M)-\mathrm{MSE}_{D,ZZ}(M)
+                +v_Z(1/N_M-1/M).
+\]
+This leaves a nonnegative magnetization penalty in the cut-versus-direct comparison. Only endpoint improvement can pay for a cut there. The reported conditional risks were checked independently against both identities.
+
+There is also a reason for a stronger cut to warrant a more conservative pilot. At fixed $m$, raising $k-1$ to $k$ changes the population routing risk by $\E[\Pr(K=k\mid i)(D_{i,M}-J_{i,M})]$, where $i$ indexes circuits, with fixed no-query contributions omitted. Replacing an older cut by a cheaper cut on every queried circuit raises each such increment. Thus the difference between the new and old objectives is nondecreasing in $k$ and the smallest minimizing threshold cannot increase. To see the last point, compare the two objectives at the old smallest minimizer and at any larger threshold. A nondecreasing objective difference cannot turn the latter into a strict improvement over the former. This assertion assumes identical pilot laws and pointwise main-stage cut improvement. The finite-panel comparisons measure actual behavior when means can change. The accompanying Lean file checks the scalar risk criterion, variance decomposition, pilot break-even identity and threshold-increment algebra over the rationals.
+
+\paragraph{Decision on the frozen pilot.} The six-qubit gate requested a pilot on 613 circuits. The graph cut with joint readout had higher risk than full-budget direct on 155 of those. Integrated over the pilot counts, the rule returned to direct 85.01 times in expectation across these circuits. Actual Aer pilot counts returned to direct 87 times. Averaged over all 1,024 circuits, correct returns saved 28.55, passing up winning cuts cost 7.07, and shorter main ledgers cost 12.36, all in units of $10^{-6}$ MSE. The simultaneous interval for the paid rule crosses zero. Its incremental benefit over joint readout remains unresolved at this precision. The paid policy had lower integrated risk on 107 seeds and higher risk on 506. A smaller number of larger improvements outweighed the many smaller losses in this sample. The end-to-end check executed 27 service runs across 11 circuits, using 324,000 simulated physical shots. We reconstructed both targets independently from the stored class counts and joint bitstrings and checked all per-run budgets. The replay sample includes both queried outcomes where available.
+
+The primary evidence concerns new circuits from the same generator, compiler and stationary channel. Different circuit families or IQM calibration blocks need their own confirmation.
+
+
+\Needspace{7\baselineskip}
+\subsection{What came from cutting and what came from reusing a bitstring?}\label{sec:review-control}
+We re-scored the 1,280 native circuits of Sec.~\ref{sec:joint-replication}. The hackathon policy uses the graph-matched cut with joint magnetization and zero pilot shots whenever feasible. An infeasible cut falls back to shared direct execution. The first row below changes only the magnetization readout. The second changes the entire policy. Each action uses 12,000 shots for both targets.
+
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}\toprule
+Mean two-target MSE & Six qubits (1,024 seeds) & Eight qubits (256 seeds)\\\midrule
+Separate cut $S$ to joint cut $J$ & .0041533 to .0039884 ($-3.97\%$) & .0067172 to .0066539 ($-0.94\%$)\\
+Shared direct $D$ to policy $J$ & .0058588 to .0039884 ($-31.92\%$) & .0082657 to .0066539 ($-19.50\%$)\\
+$J$ versus $D$, wins / losses / ties & 833 / 191 / 0 & 115 / 3 / 138\\
+\bottomrule\end{tabular}
+\end{center}
+The eight-qubit ties are direct fallbacks. On its 118 executable cuts the separate-to-joint improvement was 3.53\%. The new direct comparison and the following controls are descriptive analyses of the existing confirmation panel.
+
+\paragraph{A control using the very same measured bitstrings.}
+Suppose that $N=\sum_i n_i$ full-width records were assigned to magnetization under $J$. Fix the intended class sizes $n_i$ in the original logical-wire order. Independently of all measured values, randomly assign the $N$ record indices to disjoint groups $I_i$ of sizes $n_i$. For record $j$, let $Z_{ji}$ be its sign on logical wire $i$. The thinned estimate $T$ and the original joint estimate $J_m$ are
+\[
+ T_m=\frac{1}{w}\sum_i\frac{1}{n_i}\sum_{j\in I_i}Z_{ji},
+ \qquad J_m=\frac{1}{wN}\sum_i\sum_j Z_{ji}.
+\]
+Here $T$ and $J$ use the same endpoint reconstruction. Both magnetization estimates have the same physical readout, compiled circuit and expectation. Comparing $T$ with the separate-setting arm $S$ preserves the numbers of observations per logical wire and exposes the effect of changing measurement conditions and compilation together.
+
+For any fixed set of bitstrings, uniform assignment gives $\E[T_m\mid Z]=J_m$. Let $H_{iu}$ be the empirical covariance of columns $i,u$, with denominator $N-1$. Sampling without replacement gives group-mean variances $(1/n_i-1/N)H_{ii}$ and between-group covariances $-H_{iu}/N$, since distinct groups cannot select the same record. For every fixed reference $y$,
+\[
+ \E[(T_m-y)^2\mid Z]-(J_m-y)^2
+ =\Var(T_m\mid Z)
+ =\frac{1}{w^2}\left(\sum_i\frac{H_{ii}}{n_i}
+             -\frac{\mathbf1^\top H\mathbf1}{N}\right)\ge0.
+\]
+This conditional benefit of using all columns survives arbitrary correlations within bitstrings and across acquisition times if the random assignment is independent of the recorded data. The measurement schedule and record-retention rule must also be independent of the randomized labels. This proof does not require an ideal reference to calculate the saving. Under independent, stationary shots its expectation replaces $H$ with the population covariance. We recomputed that covariance using all logical single-wire and two-wire parity moments on each feasible compiled circuit. They reproduce the reported direct magnetization mean and joint variance.
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Change in mean two-target MSE ($10^{-6}$) & Six qubits & Eight qubits\\\midrule
+Same readout, use every bit ($J-T$) & $-147.87$ & $-52.80$\\
+Change the setting at matched per-wire counts ($T-S$) & $-16.99$ & $-10.52$\\
+Full observed change ($J-S$) & $-164.86$ & $-63.32$\\
+\bottomrule\end{tabular}
+\end{center}
+Record reuse accounts for 89.7\% and 83.4\% of the respective aggregate savings. Every executable cut in this panel had a strictly positive reuse benefit. For seed 487008151 the reuse step saved $202.57\times10^{-6}$ in magnetization variance. Changing the measurement setting had already increased its squared bias by $1643.35\times10^{-6}$ and its matched-count variance by $7.45\times10^{-6}$. The resulting net magnetization variance saving was $195.11\times10^{-6}$. The fixed-record audit used 14,681 already sampled all-$Z$ records on the nine feasible circuits in the archived Aer replay. A seeded shuffle conditional on each histogram supplies the random assignment, preserving every outcome count. No additional service shots were required. On a QPU the paired $T-S$ contrast can include simultaneous-readout crosstalk as well as changes induced by transpilation. Our synthetic readout errors are independent conditional on the measured state. For experimental evidence on correlated readout in other devices, see \href{https://arxiv.org/abs/2311.10661}{Tuziemski et al.}
+
+\paragraph{How the target weights change the decision.}
+Let $G$ be the full-budget endpoint MSE of $D$ minus that of $J$, and let $C=v_m(1/N-1/12000)$, where $v_m$ is the variance of the one-shot magnetization under shared readout. The magnetization means cancel exactly. With endpoint weight $\alpha$ and magnetization weight $1-\alpha$, the direct-to-cut benefit is $\alpha G-(1-\alpha)C$. Here each feasible case had $C>0$. Thus a circuit with $G>0$ benefits precisely for $\alpha>C/(G+C)$, while a circuit with $G\le0$ can never attain a strict improvement. An infeasible case contributes zero at every weight. Keeping all original ledgers fixed, the average benefit crosses zero at $\bar C/(\bar G+\bar C)$, which was .03011 at six qubits and .00897 at eight. These thresholds describe the sampled circuit distribution. On individual feasible circuits with $G>0$, the median thresholds were .03387 and .01104. At $\alpha=.10,.25,.50,.75,1$, the six-qubit strict win counts were $655,791,833,846,851$ and the eight-qubit counts were $111,115,115,116,116$. The original reported benchmark retains $\alpha=.50$.
+
+\Needspace{7\baselineskip}
+\subsection{Using the existing joint records for endpoint parity}\label{sec:review-blend}
+Reviewer 3 observed that each magnetization bitstring contains both bits of the logical endpoint observable. Let $\widehat c$ be the fragment reconstruction, $\widehat d_N$ the mean endpoint parity in the $N$ existing joint records, and $\widehat m$ the unchanged magnetization estimate. The new endpoint estimator is $(1-\lambda)\widehat c+\lambda\widehat d_N$. The processing uses the logical observable mask carried through compilation. The two candidate estimators share a single serving ledger of 12,000 shots, with no pilot.
+
+\paragraph{Finite-budget criterion.} Let $z$ be the ideal endpoint, $c,d$ the two noisy means, $v_c,v_d$ the two endpoint variances, and $\gamma=\operatorname{Cov}(\widehat c,\widehat d_N)$. For independent all-$Z$ records, $v_d=(1-d^2)/N$. Define $h=v_c-(c-z)(d-c)$ and $a=v_c+v_d+(d-c)^2$. Expanding the squared endpoint bias and variance gives the following change in the equally weighted two-target MSE.
+\[\Delta_\lambda=-\lambda h+\tfrac12\lambda^2a+\lambda(1-\lambda)\gamma.\]
+The fragment and full-width streams are independent under the stationary model, so $\gamma=0$. Correlation between $\widehat d_N$ and $\widehat m$ is allowed, because the loss sums marginal MSEs. The physical endpoint fragment classes are disjoint from the full-width stream. For $a>0$ and positive $\lambda$ the blend wins exactly when $2h>\lambda a$ under stream independence. Infeasible cuts use shared direct and have zero gap. The optimum constant weight on a development distribution is the projection of $\overline h/\overline a$ onto $[0,1]$ for $\overline a>0$. Label access is confined to development and scoring.
+
+\paragraph{Prospective test.} We accepted the reviewer weights of 0.08 at six qubits and zero at eight before scoring any fresh circuits. Our independent reconstruction of the earlier 256-per-width training fit recovered unconstrained weights 0.07957 and $-0.20681$. The Section~\ref{sec:joint-replication} archive gave a gap of $-19.91\times10^{-6}$ MSE and a paired standard deviation of $127.07\times10^{-6}$ at six qubits. A two-sided normal approximation at level .05 required 428 seeds for 90\% power at that observed effect. We fixed 512 new six-qubit seeds and 32 new eight-qubit identity controls, kept all fallbacks, and used the existing graph partitions and no-pilot joint ledgers. The sole inferential contrast is the six-qubit blend minus the unblended joint estimator. The eight-qubit arm implements an algebraic identity.
+
+\begin{center}\small\begin{tabular}{@{}lrrrrr@{}}\toprule Qubits & Seeds & Feasible & Joint MSE & Reused parity MSE & Lower / equal / higher\\\midrule
+6 & 512 & 512 & 0.0039615 & 0.0039462 & 324 / 0 / 188\\
+8 & 32 & 16 & 0.0067369 & 0.0067369 & 0 / 32 / 0\\
+\bottomrule\end{tabular}\end{center}
+At six qubits the mean difference was -15.27, a 0.385\% reduction. Its paired 95\% $t$ interval was $[-27.75,-2.78]$ and its 19,999-resample seed bootstrap interval was $[-27.79,-2.89]$, in units of $10^{-6}$ MSE. After the one-half target weighting, the mean squared-bias change was +149.90 and the mean variance change was -165.17 in the same units. All 544 new logical gate lists were distinct and disjoint from the 1,925 prior native gate lists. On the first four feasible seeds of each width, both postprocessors used identical recorded shots. Independent bit decoding reproduced the direct parity and magnetization from each shared histogram. The eight new Aer runs used 96,000 physical simulator shots in total. We also checked 9 earlier sampled joint runs. These two-target risk estimates integrate finite-shot sampling in the specified noise model. The raw runs verify execution and accounting.
+
+The prespecified six-qubit comparison reproduces an average accuracy improvement under this stationary generator. The eight-qubit equality follows by construction and supplies no evidence about the best hardware weight.
+
+\paragraph{Sensitivity before a hardware claim.} If only the covariance between the two endpoint estimators changes, keeping their marginal means and variances fixed, the mean gain survives exactly for $\overline\gamma<-\overline\Delta_\lambda(0)/[\lambda(1-\lambda)]$. The six-qubit covariance threshold is 0.000207. A common upper bound on the correlation below 0.180 suffices with those same marginals. If only the reference endpoint shifts by $e$, the gap changes by $-\lambda e(d-c)$ per feasible circuit. For independently signed reference errors bounded by $\epsilon$, the sharp mean surcharge is $\lambda\epsilon\,\overline{|d-c|}$ with zero for fallbacks. The six-qubit break-even reference radius is 0.0045. These are conditional sensitivity calculations. Calibration changes can move both biases and both variances. Testing the weight across actual IQM calibration blocks requires paired measurements there. The accompanying Lean check verifies the covariance and reference identities over rational inputs.
+
+\Needspace{7\baselineskip}
+\subsection{Reallocating shots and stopping the pilot early}\label{sec:review-reallocation}
+\paragraph{Reallocate the existing budget after grouping.}
+We tested the reviewer's proposed transfer of shots between the joint magnetization setting and the endpoint fragments. This experiment uses the original fragment endpoint without mixing in a full-width parity. Let $N$ be the inherited joint count. On 256 earlier circuits per width, we estimated the one-shot magnetization variance $v$ from the model and formed $A=(B-N)V_E$, where $V_E$ is the endpoint variance on its inherited ledger. The surrogate $A/(B-N')+v/N'$ has positive second derivative and stationary minimum $N'=B\sqrt v/(\sqrt A+\sqrt v)$ for $A,v>0$. We fitted a width-specific multiplier on $N$, pooling the surrogate losses over the development circuits and testing nine multipliers spanning 0.375 to 1.5. The minimum selected $N'=\operatorname{round}(0.75N)$ at six qubits and $N'=\operatorname{round}(0.625N)$ at eight. These two simple serving decisions need only $N$ and circuit width. Distribute the restored shots proportionately to inherited endpoint class counts, use largest remainders with deterministic ties, and retain each stream's degree floor.
+
+The two noisy means are unchanged under stationary independent measurements. At the actual integer ledger the new-minus-old two-target risk is exactly
+\[
+ \tfrac12\{V_E(\boldsymbol n')-V_E(\boldsymbol n)+v(1/N'-1/N)\}.
+\]
+Thus a transfer out of magnetization pays precisely when the endpoint variance saving covers the magnetization variance surcharge. We evaluated $V_E$ by the exact finite-shot shared-class polynomial covariance, including higher-order products. The surrogate selected the multiplier before the test.
+
+We froze 64 further circuit seeds per width, disjoint from the preceding native panels and the endpoint-blend test. Equal target weights, full-budget direct fallback on infeasibility and the original graph partition apply throughout. The three formal paired contrasts in this extension use two-sided Bonferroni-adjusted $t$ intervals (98.33\% per contrast, approximately 95\% jointly). The table reports integrated finite-shot risks and gaps in units of $10^{-6}$ MSE in the last two columns.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Fresh comparison & Baseline MSE & Alternative MSE & Mean gap & Interval\\\midrule
+6q, reallocated vs. inherited & 0.0036994 & 0.0036909 & -8.54 & $[-13.37, -3.71]$\\
+8q, reallocated vs. inherited & 0.0066053 & 0.0065971 & -8.25 & $[-12.50, -4.00]$\\
+6q, early vs. fixed pilot & 0.0036978 & 0.0036905 & -7.25 & $[-12.06, -2.44]$\\
+\bottomrule\end{tabular}\end{center}
+At width 6, 64/64 cuts were feasible. The new ledger lowered risk on 42 seeds and raised it on 22. At width 8, 33/64 cuts were feasible. The new ledger lowered risk on 28 seeds and raised it on 5. The full grid of exact test risks is archived as a sensitivity check. Serving uses the multiplier chosen on development data.
+
+\paragraph{Spend the last 192 pilot shots only when the first 64 are ambiguous.}
+Keep the six-qubit feasibility and at-most-seven-CX gate from Sec.~\ref{sec:joint-replication}. On the same older development data we enumerated all ordered pairs of lower and upper count cutoffs, including always continuing. The minimizing rule returns to direct when at most 26 of the first 64 endpoint parities are positive, stays with the joint cut when at least 43 are positive, and otherwise buys 192 more records and returns to direct if the combined count is at most 162. An early exit leaves 11,936 main shots. For an early cut, subtract all 64 from the joint magnetization setting, preserving the inherited endpoint counts. Continuation leaves 11,744 main shots and uses the original 256-shot trim. No pilot enters the reported estimates. This policy and the reallocated no-pilot policy above are separate alternatives.
+
+For a given circuit let $p$ be its pilot positive probability, $u_x=\Pr(\mathrm{Bin}(64,p)=x)$ and $h_x=\Pr(\mathrm{Bin}(192,p)\le 162-x)$. The continuation contribution conditional on $x$ is $L_x=h_xD_{11744}+(1-h_x)J_{11744}$. The exact change from the fixed 256-shot policy on a queried circuit is
+\[
+ \sum_{x\le26}u_x(D_{11936}-L_x)+
+ \sum_{x\ge43}u_x(J_{11936}-L_x).
+\]
+This follows by conditioning on the first count and using independent main records at every leaf. It quantifies the trade between a longer main ledger and an early routing error. On the fresh six-qubit panel, 45/64 circuits entered the pilot. Mean pilot use conditional on entry was 121.93 shots. The early-minus-inherited-no-pilot gap was -8.86 and the early-minus-reallocated-no-pilot gap was -0.32, with descriptive 95\% intervals $[-25.20,+7.48]$ and $[-17.84,+17.20]$, respectively, in units of $10^{-6}$ MSE. Thus the change shortened the paid procedure and improved on the fixed 256-shot pilot, while comparisons with the no-pilot alternatives remain inconclusive. An additional retrospective application on the 1,024 six-qubit circuits of Sec.~\ref{sec:joint-replication} gave 121.20 pilot shots per query and a -6.17 early-minus-fixed gap on the same scale. The first-look cutoffs were fitted on the earlier 256-circuit panel, independently of these labels. Transfer across real IQM calibration blocks requires repeated physical runs.
+\paragraph{Do the two refinements add?}
+On the same 64 circuits per width used to test reallocation, we crossed frozen shot scaling with the frozen parity weight without refitting. This secondary analysis was specified after the stand-alone results. Each feasible six-qubit case uses the exact endpoint variance on its new integer ledger and $(1-d^2)/N_A$ for the parity variance on the reduced full-width stream. Let $v_A,v_J$ be fragment endpoint variances after and before reallocation, $N_A,N_J$ the associated joint counts, and $R_{A,\lambda}$ the combined risk. Subtracting the two single-change gains from the combined gain in signed risk units gives the interaction
+\[
+  R_{A,\lambda}-R_{J,\lambda}-R_{A,0}+R_{J,0}
+   =\tfrac12\big((1-\lambda)^2-1\big)(v_A-v_J)
+     +\tfrac12\lambda^2(1-d^2)(N_A^{-1}-N_J^{-1})\ge0 .
+\]
+The allocation increases endpoint class counts and reduces the number of joint records. Conditional on the enlarged endpoint samples, randomly thinning each class back to its old size averages to the complete symmetric estimator on the enlarged samples. Total variance therefore gives $v_A\le v_J$. Both terms are nonnegative for $0\le\lambda\le1$. The table reports combined-minus-comparator gaps in $10^{-6}$ two-target MSE with descriptive, unadjusted paired 95\% $t$ intervals. All direct fallbacks remain in the averages.
+\begin{center}\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Qubits & Versus original joint & Versus blend only & Versus reallocation only\\\midrule
+6 & -29.8 $[-52.4,-7.3]$ & -3.1 $[-6.7,+0.5]$ & -21.3 $[-43.5,+0.9]$\\
+8 & -8.2 $[-11.7,-4.8]$ & -8.2 $[-11.7,-4.8]$ & +0.0 $[+0.0,+0.0]$\\
+\bottomrule\end{tabular}\end{center}
+The combined MSE was 0.0036696 at six qubits and 0.0065971 at eight. The six-qubit interaction cost 5.44 in the same gap units. At eight qubits the combined rule is exactly reallocation because its parity weight is zero. At six qubits this panel leaves the benefit of blending after reallocation unresolved. The local serving adapter exposes this paired refinement with \texttt{--policy combined}. Its default remains the no-pilot joint rule.
+
+\Needspace{7\baselineskip}
+\subsection{Calibration sensitivity and transfer to spin dynamics}\label{sec:review-transfer}
+
+\paragraph{How much pilot drift reverses the observed decision?}
+Keep the main direct and cut risks fixed at the 11,744-shot ledgers. In queried circuit $i$ let $p_i$ be the original probability of positive endpoint parity, $F(p)=\Pr(\mathrm{Bin}(256,p)\le162)$, and $g_i=D_{11744,i}-J_{11744,i}$. The pilot-minus-no-pilot gap on that circuit is $J_{11744,i}-J_{12000,i}+g_iF(p)$. Coupling each Bernoulli draw to the same uniform random variable at both probabilities shows that $F$ is decreasing. For $|p-p_i|\le\epsilon$, therefore, the largest gap occurs at the clipped lower endpoint if $g_i>0$ and at the clipped upper endpoint if $g_i<0$. Independent choices across circuits attain the sum of the individual maxima exactly. Unqueried circuits contribute zero.
+
+On the archived 1,024 six-qubit circuits (613 queried), the worst mean gaps in units of $10^{-6}$ MSE were $-9.12$, $-4.82$, $-0.18$ and $+10.29$ at radii of 0, 0.5, 1 and 2 percentage points. The first zero occurs at 1.0181 percentage points. At one point, shifting all circuits in the same direction gave $-10.10$ or $-6.85$, depending on the sign. The adversarial result describes how little margin the pilot has when drift can differ by circuit. It estimates neither the probability of such drift nor its size on IQM.
+
+\paragraph{A joint change in gates and readout.}
+We fixed the compiled circuits, qubit assignments and shot ledgers for 12 previously evaluated modular circuits per width and 24 new spin circuits per width. The spin family uses one step of the workbook's disordered transverse-field Ising dynamics on a relabeled path. We measure the logical endpoints' $ZZ$ and mean $Z$ to keep the loss comparable across families. This choice changes the workbook spin workload's primary observable from mean transverse $X$. For each circuit we compute exact finite-shot risks under four declared channels, with 12,000 shots shared between the two targets. The reference channel reproduces the modular archive to $3.5\times10^{-17}$ in risk.
+
+In the context-only channel, with probability $g=.04$ per full-register readout we simultaneously replace each measured physical bit $x_i$ by $x_i\oplus x_{i+1}$ on a ring, after independent readout noise. For a physical parity mask $A$, the resulting moment is $(1-g)m_A+g\,m_{A\triangle(A+1)}$, with wraparound and conversion back to classical destinations. This follows by multiplying the corresponding bit signs. Enumerating all bitstrings and all parity masks at both widths, including permuted readout maps, validated the transform to $2.7\times10^{-16}$. The lower and higher noise scenarios respectively multiply the baseline one-qubit, two-qubit and individual readout error parameters by .65 and 1.45 and set $g=.015$ and $.06$. The fragment and separate-measurement settings read fewer than all qubits, so the injected simultaneous event affects only the full-register setting. This is an explicit stress test. Physical device readout may affect other subsets as well.
+
+\begin{center}\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Circuit family & Mean MSE gap ($10^{-6}$) & Reference & Context only & Lower & Higher\\\midrule
+Modular 6q & $J-D$ & $-1457.0$ & $-1449.8$ & $+218.3$ & $-4217.5$\\
+            & $J-S$ & $-179.5$ & $-27.4$ & $-133.9$ & $+161.7$\\
+            & 8\% blend $-J$ & $-88.9$ & $-93.0$ & $-173.7$ & $+44.7$\\
+Modular 8q & $J-D$ & $-3231.6$ & $-3099.2$ & $-1217.8$ & $-6234.1$\\
+            & $J-S$ & $-22.4$ & $+52.5$ & $-25.4$ & $+198.7$\\
+Spin 6q & $J-D$ & $-16.8$ & $-16.9$ & $-16.7$ & $-17.2$\\
+            & 8\% blend $-J$ & $+0.97$ & $+0.97$ & $+0.97$ & $+0.98$\\
+Spin 8q & $J-D$ & $-20.0$ & $-20.1$ & $-19.9$ & $-20.4$\\
+\bottomrule\end{tabular}\end{center}
+All 12 six-qubit and seven of the 12 eight-qubit modular cuts were feasible, as were all 48 spin cuts. For modular circuits, even changing readout alone reversed the eight-qubit grouping contrast on this small panel. At six qubits the lower-noise channel reversed the cut-versus-direct comparison, and the higher-noise channel reversed the benefit of mixing 8\% direct parity. On spin circuits the mean absolute single-site $Z$ in the reference model was about .016 at both widths, compared with .626 and .629 on the modular panel. Joint cutting beat direct execution on average for spin at both widths in all four scenarios, but adding 8\% direct parity increased six-qubit risk in every scenario mean. These are paired sensitivity comparisons on fixed circuit sets. Independent new hardware blocks are needed to establish which noise conditions actually occur.
+
+\paragraph{Prospective IQM comparison.}
+The fixed manifest uses four pilot-eligible six-qubit circuits and two eight-qubit circuits, including seed 487008151 with a known readout reversal. At each of three distinct calibration sets on one device, run $D,S,J$ and the 256-shot, threshold-162 pilot at six qubits, and $D,S,J$ at eight. Rotate the arms across repetitions within each circuit so each arm occupies each position once, then randomize the order of the replicate groups. This yields 246 policy runs of 12,000 shots, or 2,952,000 physical shots over the full design. The 8\% blend and the randomized one-bit control are additional estimates from the $J$ records, at zero marginal shots. Recreate the backend for each new calibration set, freeze the same executable layout and shared native settings, and save the actual job times, calibration IDs, counts and per-stream shot ledgers. Report paired squared-error contrasts separately by width and block. The six deliberately selected circuits form a stress panel, and three calibrations permit a descriptive comparison of changes over time. The policy MSE comparisons use simulation throughout. Circuit volume alone does not determine the device credit charge.
+
+\paragraph{Two testable hardware conjectures.}
+First, the bias shift between separate and simultaneous acquisition will explain reversals of the total grouping benefit in some calibration blocks. Estimate it from randomized, interleaved $S$ and $J$ and use the same-record $T$ control to separate the reuse saving. The exact conditional identity predicts a nonnegative average saving over thinnings even on those blocks. Second, the modular six-qubit 8\% parity blend will improve mean risk where the endpoint bias difference and the fragment variance satisfy the criterion in Sec.~\ref{sec:review-blend}. Block-wise paired estimates can reveal a reversal under a change in these quantities. The eight-qubit zero mixing weight is an identity control. A physical improvement at a nonzero eight-qubit weight would require a separately frozen test.
+
+\paragraph{Six full-width circuits on Garnet.}
+The architecture snapshot of 29 November 2026 lists 20 qubits. Nineteen
+have both an ordinary phased rotation (PRX) and a standard measurement
+locus. These qubits support 27 CZ edges. QB12 lacks the two required
+single-qubit operations. For each scheduled seed we embedded the
+connected logical interaction graph into the eligible CZ graph by an
+injective search. Every required logical pair maps to a calibrated edge.
+Qiskit 2.5.2 then compiled the full-width circuit with routing disabled.
+The four six-qubit circuits each use six CZ gates and 28--29 PRX gates.
+The two eight-qubit circuits each use eight CZ gates and 36--39 PRX gates.
+Each program ends in one joint $Z$ measurement in logical wire order.
+IQM defines this operation on groups using the single-qubit measurement
+loci (\href{https://docs.iqm.tech/iqm-pulse/api/iqm.pulse.gates.measure.Measure_Factorizable.html}{IQM measurement specification}).
+
+The program archive gives the physical labels for every gate, probe
+column and seed. We replayed its native instructions locally, decoded all
+$2^n$ outcome probabilities, and compared them with the logical circuit.
+The maximum absolute probability error was below $1.4\times10^{-15}$.
+The archived ideal endpoint $ZZ$ and mean $Z$ agreed with the decoded
+means to the same tolerance. This certifies the shared full-width
+setting at the operation-locus and noiseless logical levels for this
+one calibration. Separate-readout settings and signed fragments require
+their own compilation and decoding checks. Pulse timing, simultaneous
+readout error and empirical MSE require device evidence.
+
+\Needspace{7\baselineskip}
+\section{Reproduction and sources}\label{sec:sources}
+The English source is self-contained. Run \texttt{latexmk -pdf fixed-budget-wqcc-expanded.tex} in the research directory to compile it. Experiments used the existing WQCC environment (Python 3.12.14, Qiskit 2.5.2, Aer 0.17.2 and Qiskit Addon Cutting 0.10.0). The workbook, older results and local setup instructions are in the parent project. From \file{wqcc-planner}, the following sequence reproduces the calculations and one complete 12,000-shot Aer execution of the pooled estimator.
+{\footnotesize
+\begin{verbatim}
+source .venv/bin/activate
+cd research/extension
+python c1_pauli.py
+python c1_transfer.py
+python c2_reuse.py
+python c2_transfer.py
+python c2_execute.py
+python mixed_masks.py
+python mask_window.py
+python reuse_bound.py
+python c3_switch.py
+python common_test.py
+python calibration_swap.py
+python budget_intervals.py
+python pooled_window.py
+lean +leanprover/lean4:v4.36.0 BudgetWindow.lean
+\end{verbatim}}
+C1 exposes a planner adapter for the two-target, 12,000-shot experiment. The C2 execution uses signed counts from 161 compiled classes and computes its no-pilot ledger without true moments. The Aer estimates in that single execution were 0.441676 for the primary and 0.671498 for magnetization. Population MSE and the uncertainty of pilot designs are reported separately in Sec.~\ref{sec:extension-reuse}. The common-panel design records hashes of the model selector and the previously calibrated rule. Generated JSON stores ledgers and/or circuit-level choices, population outcomes, and class counts as appropriate. Lean checks the exact budget witness with the standard library. Pauli simulations use double precision and statistical guarantees assume the specified circuit sampling law.
+
+\paragraph{Wider transfers.}
+From the activated project environment, change to \file{research/wider}. Run the native and bridge evaluations before the checks that use their results. Seed lists and rule definitions are stored beside each program. The native simulator and the bridge simulator implement the stated local channels independently of the sparse selector. The two Lean files use the standard library.
+{\footnotesize
+\begin{verbatim}
+python native.py
+python native_feasibility.py
+python native_execute.py
+python native_confirmation.py
+python bridge_experiment.py
+python bridge_summary.py
+python bridge_aer.py
+python bridge_forced.py
+python selector.py
+python native_selector.py
+python confirmation.py
+python check_decisions.py
+python theory_checks.py
+lean +leanprover/lean4:v4.36.0 WiderRisk.lean
+lean +leanprover/lean4:v4.36.0 IntegerWindows.lean
+\end{verbatim}}
+The file \file{bridge-aer.json} contains the raw counts underlying the five panel replays. The file \file{confirmation-results.json} contains all 800 model labels from the independently seeded confirmation. The files \file{native-results.json} and \file{native-confirmation.json} record every native cut and fallback in the 24-seed and 40-seed cohorts. The file \file{decision-audit.json} tests sparse gap bounds against the separate labels and records wrong-map sensitivity.
+
+\paragraph{Reproducing the paid-pilot holdout.}
+From \file{research/wider/pilot}, use the following sequence in the same environment. The frozen \file{design.json} contains both width-specific rules and all 512 holdout seeds. The full ledgers and pilot parity counts appear in \file{holdout.json}. The case-level risk summaries and raw Aer replays appear in \file{summary.json} and \file{aer-replay.json}.
+{\footnotesize
+\begin{verbatim}
+python development.py
+python secondary_readout.py
+python paid_rule.py --workers 6
+python summarize.py
+python drift.py
+python grouped_holdout.py
+python count_ceiling.py
+python count_certificate.py
+python paid_rule.py --replay --workers 4
+python audit.py
+lean +leanprover/lean4:v4.36.0 PaidPilot.lean
+\end{verbatim}}
+\paragraph{Independent joint-readout replication.}
+In \file{research/wider/joint-confirmation}, run the following commands in the project environment. The fixed design, generator seeds, training hashes and cutoff grid are in \file{design.json}. The per-circuit risks and integer shot ledgers appear in \file{holdout.json}, paired comparisons in \file{summary.json}, and sufficient sampled counts in \file{replay.json}.
+{\footnotesize
+\begin{verbatim}
+python freeze.py
+python check_design.py
+python evaluate.py --workers 8
+python analyze.py
+python replay.py
+python check_replay.py
+lean +leanprover/lean4:v4.36.0 JointReadout.lean
+\end{verbatim}}
+\paragraph{Reviewer follow-up.}
+Under \file{research/wider}, \file{review3-control} contains the cut-versus-direct comparison, the same-record thinning control and the local no-pilot serving program. The folder \file{review3-blend} contains the frozen 544-circuit design, per-circuit risks, 96,000-shot replay and \file{Blend.lean}. The folder \file{review3-extensions} contains the two frozen allocation multipliers, first-look thresholds, exact branch enumeration and 128 additional held-out circuits. Each directory has its own commands and machine-readable results. From \file{review3}, run \file{drift.py} and \file{scenarios.py} with the project interpreter for the archived drift bound and workload transfer table. The hardware manifest, offline scorer and data requirements are in \file{iqm-schedule.json}, \file{iqm_blocks.py} and \file{iqm-protocol.md}. Tuziemski et al.\ characterize noisy detector neighborhoods on multi-qubit devices (\src{https://arxiv.org/abs/2311.10661}{arXiv:2311.10661}). Rudinger et al.\ compare outcome distributions across experimental contexts, including acquisition time (\src{https://arxiv.org/abs/1810.05651}{arXiv:1810.05651}). The new conditional thinning control holds the full-register acquisition itself fixed.
+\paragraph{Additional reading by research question.}
+The links below identify the principal editions compared in the text. The project's reference library includes the downloaded versions and individual English reading notes.
+
+\begin{description}[style=nextline,leftmargin=0pt,itemindent=0pt,labelwidth=0pt,parsep=2pt,itemsep=6pt]
+\item[Observable-dependent noise and propagation.]
+Rudolph et al., \src{https://arxiv.org/abs/2505.21606v2}{\emph{Pauli Propagation: A Computational Framework for Simulating Quantum Systems}}. Gonz\'alez-Garc\'ia, Cirac and Trivedi, \src{https://arxiv.org/abs/2407.16068v2}{\emph{Pauli path simulations of noisy quantum circuits beyond average-case}}. Both identify the classical cost of resolving sparse or truncated observables. Eddins, Tran and Rall, \src{https://arxiv.org/abs/2409.04401v1}{\emph{Lightcone shading for classically accelerated quantum error mitigation}}, and Eddins et al., \src{https://arxiv.org/abs/2606.20441v1}{\emph{Computing noise-canceling observables via Pauli propagation}}, motivate putting the measured observable inside the noise calculation. Kyaw, D\'iez-Valle and Saxena, \src{https://arxiv.org/abs/2611.28261v1}{\emph{Mitigating large circuits with a learned small-circuit mitigator}}, treat the interaction between fragmentation and mitigation.
+\item[Unbiased reuse, covariance and allocation.]
+Hoeffding, \src{https://doi.org/10.1214/aoms/1177730196}{\emph{A Class of Statistics with Asymptotically Normal Distribution}} (1948), and Kuntz, Crucinio and Johansen, \src{https://arxiv.org/abs/2102.11575v3}{\emph{Product-form estimators: exploiting independence to scale up Monte Carlo}}, give precedents for symmetrization and sample recombination. Song, \src{https://arxiv.org/abs/2608.22962v1}{\emph{Batched and Complete U-Statistics for Trace-Polynomial Estimation from Classical Shadows}}, treats finite-sample cross-degree uncertainty for quantum measurement data. Chen, Chen, Chiou and Jiang, \src{https://arxiv.org/abs/2412.17704v4}{\emph{ShotQC: Reducing Sampling Overhead in Quantum Circuit Cutting}}, optimize fragment sampling. Yen, Ganeshram and Izmaylov \src{https://arxiv.org/abs/2201.01471v3}{study covariance-aware compatible-Pauli grouping}. Efron and Stein, \src{https://doi.org/10.1214/aos/1176345462}{\emph{The Jackknife Estimate of Variance}} (1981), underlie the independent-replacement bound.
+\item[Hardware-aware cutting and selective decisions.]
+Ayral et al., \src{https://arxiv.org/abs/2102.03788v1}{\emph{Quantum Divide and Compute: Exploring The Effect of Different Noise Sources}}, and Pal et al., \src{https://arxiv.org/abs/2604.24422v1}{\emph{Noise-aware selection of circuit cutting strategies under hardware noise non-uniformity}}, motivate comparisons across noise profiles. Geifman and El-Yaniv, \src{https://arxiv.org/abs/1705.08500v2}{\emph{Selective Classification for Deep Neural Networks}}, and Angelopoulos et al., \src{https://arxiv.org/abs/2110.01052v5}{\emph{Learn then Test}}, motivate controlling the risk of actions selected on calibration data. For the binomial tail and a recent selective-risk application see \src{https://doi.org/10.1093/biomet/26.4.404}{Clopper and Pearson (1934)} and \src{https://doi.org/10.3390/stats9050109}{Dong, Hao and Shinnou (2026)}.
+\item[Budget dependence and the original workbook.]
+Goodman, \src{https://doi.org/10.1080/01621459.1960.10483369}{\emph{On the Exact Variance of Products}} (1960), and Bisicchia et al., \src{https://doi.org/10.1109/TQE.2026.3675340}{\emph{Cut\&Shoot: Distributed Execution of Quantum Circuit Fragments}} (2026), address complementary statistical and systems aspects. The official WQCC Planner notebooks are distributed through the \src{https://github.com/quantumgrad/Qiskit-Fall-Fest-2026}{QuantumGrad hackathon repository}. The earlier local manuscript, \emph{When does circuit cutting pay under a shared shot budget?}, catalogs the workbook estimators, allocation proofs and original benchmark. This follow-up manuscript and experimental software were prepared with Codex assistance.
+\end{description}
+\end{document}

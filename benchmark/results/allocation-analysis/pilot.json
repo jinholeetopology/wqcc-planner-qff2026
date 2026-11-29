@@ -1,0 +1,1856 @@
+{
+  "design": {
+    "case": "validation-modular-direct-feasible-0",
+    "fixed_plan": "edge",
+    "total_shots": 12000,
+    "pilot_shots_per_setting": [
+      4,
+      8
+    ],
+    "main_setting_floor": 2,
+    "pilot_repetitions": 128,
+    "independent_repetition_seed": 5368112,
+    "pair_design": "Within each repetition use the same first four pilot draws for both variants. The eight-shot variant takes four more independent observations per setting.",
+    "estimator": "For each setting, with k positive parities in p pilots, use (2k-p)/(p+1), the Beta(1/2,1/2) posterior mean of the signed parity, as a point estimate.",
+    "decision": "Use the floating-point greedy known-means algorithm on squared estimated means to allocate only the remaining budget. Give each main setting two shots first. Pilot outcomes never enter the final observable estimates.",
+    "primary": "Mean conditional target-averaged MSE over the independent pilot draws and its Monte Carlo standard error. Report square root of mean MSE. Lower is better.",
+    "baselines": "Full-budget fixed minimax; minimax with the same main-only budget; full-budget known-means oracle for context.",
+    "scope": "Retrospective simulation on one fixed compiled cut. All 654 settings get fresh independent pilots; no pooling, reuse, or perfect knowledge of deterministic settings."
+  },
+  "code_sha256": "92a80406dd977659f7568d9db72294acf1d4a28ef3bdd023e0cceae5657bb4ca",
+  "moments_sha256": "7abaafba42651790ae1939a1d28fa9a30ae50472d5744cb28d89c333d576fa15",
+  "fixed_minimax_full_budget_mse": 0.01213378895600881,
+  "oracle_full_budget_mse": 0.00799930228935497,
+  "variants": {
+    "4": {
+      "mean_mse": 0.015287975166287642,
+      "mc_se_mse": 0.00012216550971819154,
+      "root_mean_mse": 0.12364455170482702,
+      "delta_method_mc_se_root": 0.0004940189763065082,
+      "pilot_mse_quantiles": {
+        "p05": 0.013500700936948568,
+        "p50": 0.015025885213634332,
+        "p95": 0.01773348355376239
+      },
+      "pilot_cost": 2616,
+      "main_budget": 9384,
+      "charged_minimax_mse": 0.014944251720080005,
+      "mean_mse_minus_full_minimax": 0.0031541862102788323,
+      "mean_mse_minus_charged_minimax": 0.00034372344620763745,
+      "wins_against_full_minimax": 0,
+      "repetitions": [
+        {
+          "conditional_mse": 0.014391730363109761,
+          "main_target_shots": {
+            "primary": 8745,
+            "magnetization_z": 639
+          }
+        },
+        {
+          "conditional_mse": 0.015572598541253266,
+          "main_target_shots": {
+            "primary": 8843,
+            "magnetization_z": 541
+          }
+        },
+        {
+          "conditional_mse": 0.014159423595921561,
+          "main_target_shots": {
+            "primary": 8742,
+            "magnetization_z": 642
+          }
+        },
+        {
+          "conditional_mse": 0.016351307102621497,
+          "main_target_shots": {
+            "primary": 8672,
+            "magnetization_z": 712
+          }
+        },
+        {
+          "conditional_mse": 0.016133242839258648,
+          "main_target_shots": {
+            "primary": 8803,
+            "magnetization_z": 581
+          }
+        },
+        {
+          "conditional_mse": 0.018629934366677342,
+          "main_target_shots": {
+            "primary": 8730,
+            "magnetization_z": 654
+          }
+        },
+        {
+          "conditional_mse": 0.016009138554671544,
+          "main_target_shots": {
+            "primary": 8716,
+            "magnetization_z": 668
+          }
+        },
+        {
+          "conditional_mse": 0.01413390110127779,
+          "main_target_shots": {
+            "primary": 8688,
+            "magnetization_z": 696
+          }
+        },
+        {
+          "conditional_mse": 0.013675320303876205,
+          "main_target_shots": {
+            "primary": 8708,
+            "magnetization_z": 676
+          }
+        },
+        {
+          "conditional_mse": 0.015014011785427741,
+          "main_target_shots": {
+            "primary": 8680,
+            "magnetization_z": 704
+          }
+        },
+        {
+          "conditional_mse": 0.013678094256914648,
+          "main_target_shots": {
+            "primary": 8756,
+            "magnetization_z": 628
+          }
+        },
+        {
+          "conditional_mse": 0.017188057451320855,
+          "main_target_shots": {
+            "primary": 8760,
+            "magnetization_z": 624
+          }
+        },
+        {
+          "conditional_mse": 0.014396014358546181,
+          "main_target_shots": {
+            "primary": 8842,
+            "magnetization_z": 542
+          }
+        },
+        {
+          "conditional_mse": 0.014465690958735594,
+          "main_target_shots": {
+            "primary": 8800,
+            "magnetization_z": 584
+          }
+        },
+        {
+          "conditional_mse": 0.01648473897250142,
+          "main_target_shots": {
+            "primary": 8721,
+            "magnetization_z": 663
+          }
+        },
+        {
+          "conditional_mse": 0.014986418459653518,
+          "main_target_shots": {
+            "primary": 8714,
+            "magnetization_z": 670
+          }
+        },
+        {
+          "conditional_mse": 0.018369964206094044,
+          "main_target_shots": {
+            "primary": 8749,
+            "magnetization_z": 635
+          }
+        },
+        {
+          "conditional_mse": 0.014582803458131425,
+          "main_target_shots": {
+            "primary": 8744,
+            "magnetization_z": 640
+          }
+        },
+        {
+          "conditional_mse": 0.013890048179513611,
+          "main_target_shots": {
+            "primary": 8842,
+            "magnetization_z": 542
+          }
+        },
+        {
+          "conditional_mse": 0.013693550115297298,
+          "main_target_shots": {
+            "primary": 8762,
+            "magnetization_z": 622
+          }
+        },
+        {
+          "conditional_mse": 0.013874490635810342,
+          "main_target_shots": {
+            "primary": 8719,
+            "magnetization_z": 665
+          }
+        },
+        {
+          "conditional_mse": 0.015721379505627416,
+          "main_target_shots": {
+            "primary": 8836,
+            "magnetization_z": 548
+          }
+        },
+        {
+          "conditional_mse": 0.01780926465245463,
+          "main_target_shots": {
+            "primary": 8638,
+            "magnetization_z": 746
+          }
+        },
+        {
+          "conditional_mse": 0.018296798947130877,
+          "main_target_shots": {
+            "primary": 8764,
+            "magnetization_z": 620
+          }
+        },
+        {
+          "conditional_mse": 0.016498199501608756,
+          "main_target_shots": {
+            "primary": 8829,
+            "magnetization_z": 555
+          }
+        },
+        {
+          "conditional_mse": 0.01578613110660215,
+          "main_target_shots": {
+            "primary": 8688,
+            "magnetization_z": 696
+          }
+        },
+        {
+          "conditional_mse": 0.015323208930628628,
+          "main_target_shots": {
+            "primary": 8748,
+            "magnetization_z": 636
+          }
+        },
+        {
+          "conditional_mse": 0.016287274942247038,
+          "main_target_shots": {
+            "primary": 8806,
+            "magnetization_z": 578
+          }
+        },
+        {
+          "conditional_mse": 0.016228375152471032,
+          "main_target_shots": {
+            "primary": 8810,
+            "magnetization_z": 574
+          }
+        },
+        {
+          "conditional_mse": 0.015121789638432673,
+          "main_target_shots": {
+            "primary": 8770,
+            "magnetization_z": 614
+          }
+        },
+        {
+          "conditional_mse": 0.014079784255987925,
+          "main_target_shots": {
+            "primary": 8798,
+            "magnetization_z": 586
+          }
+        },
+        {
+          "conditional_mse": 0.01887781899826145,
+          "main_target_shots": {
+            "primary": 8621,
+            "magnetization_z": 763
+          }
+        },
+        {
+          "conditional_mse": 0.014949524131848965,
+          "main_target_shots": {
+            "primary": 8801,
+            "magnetization_z": 583
+          }
+        },
+        {
+          "conditional_mse": 0.014105832998743352,
+          "main_target_shots": {
+            "primary": 8798,
+            "magnetization_z": 586
+          }
+        },
+        {
+          "conditional_mse": 0.016808267816958353,
+          "main_target_shots": {
+            "primary": 8689,
+            "magnetization_z": 695
+          }
+        },
+        {
+          "conditional_mse": 0.015849281293370553,
+          "main_target_shots": {
+            "primary": 8724,
+            "magnetization_z": 660
+          }
+        },
+        {
+          "conditional_mse": 0.01699473694089737,
+          "main_target_shots": {
+            "primary": 8803,
+            "magnetization_z": 581
+          }
+        },
+        {
+          "conditional_mse": 0.02020804765674559,
+          "main_target_shots": {
+            "primary": 8700,
+            "magnetization_z": 684
+          }
+        },
+        {
+          "conditional_mse": 0.015055219000655817,
+          "main_target_shots": {
+            "primary": 8720,
+            "magnetization_z": 664
+          }
+        },
+        {
+          "conditional_mse": 0.01757491783371759,
+          "main_target_shots": {
+            "primary": 8683,
+            "magnetization_z": 701
+          }
+        },
+        {
+          "conditional_mse": 0.01685087231115037,
+          "main_target_shots": {
+            "primary": 8743,
+            "magnetization_z": 641
+          }
+        },
+        {
+          "conditional_mse": 0.014252123272188194,
+          "main_target_shots": {
+            "primary": 8704,
+            "magnetization_z": 680
+          }
+        },
+        {
+          "conditional_mse": 0.015705450377665006,
+          "main_target_shots": {
+            "primary": 8843,
+            "magnetization_z": 541
+          }
+        },
+        {
+          "conditional_mse": 0.016795501392914615,
+          "main_target_shots": {
+            "primary": 8772,
+            "magnetization_z": 612
+          }
+        },
+        {
+          "conditional_mse": 0.015091822630225248,
+          "main_target_shots": {
+            "primary": 8788,
+            "magnetization_z": 596
+          }
+        },
+        {
+          "conditional_mse": 0.014243439438164215,
+          "main_target_shots": {
+            "primary": 8704,
+            "magnetization_z": 680
+          }
+        },
+        {
+          "conditional_mse": 0.014722104397006141,
+          "main_target_shots": {
+            "primary": 8852,
+            "magnetization_z": 532
+          }
+        },
+        {
+          "conditional_mse": 0.01446642856496915,
+          "main_target_shots": {
+            "primary": 8698,
+            "magnetization_z": 686
+          }
+        },
+        {
+          "conditional_mse": 0.015282181671128959,
+          "main_target_shots": {
+            "primary": 8818,
+            "magnetization_z": 566
+          }
+        },
+        {
+          "conditional_mse": 0.013491329005174444,
+          "main_target_shots": {
+            "primary": 8772,
+            "magnetization_z": 612
+          }
+        },
+        {
+          "conditional_mse": 0.013536405082705831,
+          "main_target_shots": {
+            "primary": 8764,
+            "magnetization_z": 620
+          }
+        },
+        {
+          "conditional_mse": 0.013623686322763461,
+          "main_target_shots": {
+            "primary": 8786,
+            "magnetization_z": 598
+          }
+        },
+        {
+          "conditional_mse": 0.015070381821528202,
+          "main_target_shots": {
+            "primary": 8736,
+            "magnetization_z": 648
+          }
+        },
+        {
+          "conditional_mse": 0.016654584285921432,
+          "main_target_shots": {
+            "primary": 8757,
+            "magnetization_z": 627
+          }
+        },
+        {
+          "conditional_mse": 0.013976828689153713,
+          "main_target_shots": {
+            "primary": 8747,
+            "magnetization_z": 637
+          }
+        },
+        {
+          "conditional_mse": 0.01501694219122962,
+          "main_target_shots": {
+            "primary": 8699,
+            "magnetization_z": 685
+          }
+        },
+        {
+          "conditional_mse": 0.013347289990124715,
+          "main_target_shots": {
+            "primary": 8683,
+            "magnetization_z": 701
+          }
+        },
+        {
+          "conditional_mse": 0.015558070686393328,
+          "main_target_shots": {
+            "primary": 8754,
+            "magnetization_z": 630
+          }
+        },
+        {
+          "conditional_mse": 0.014287156358767057,
+          "main_target_shots": {
+            "primary": 8690,
+            "magnetization_z": 694
+          }
+        },
+        {
+          "conditional_mse": 0.014435434195698711,
+          "main_target_shots": {
+            "primary": 8782,
+            "magnetization_z": 602
+          }
+        },
+        {
+          "conditional_mse": 0.012985834067620638,
+          "main_target_shots": {
+            "primary": 8754,
+            "magnetization_z": 630
+          }
+        },
+        {
+          "conditional_mse": 0.013766332405995275,
+          "main_target_shots": {
+            "primary": 8734,
+            "magnetization_z": 650
+          }
+        },
+        {
+          "conditional_mse": 0.01377631287193594,
+          "main_target_shots": {
+            "primary": 8647,
+            "magnetization_z": 737
+          }
+        },
+        {
+          "conditional_mse": 0.013041628245123844,
+          "main_target_shots": {
+            "primary": 8746,
+            "magnetization_z": 638
+          }
+        },
+        {
+          "conditional_mse": 0.014116824937687362,
+          "main_target_shots": {
+            "primary": 8721,
+            "magnetization_z": 663
+          }
+        },
+        {
+          "conditional_mse": 0.014518120670683225,
+          "main_target_shots": {
+            "primary": 8818,
+            "magnetization_z": 566
+          }
+        },
+        {
+          "conditional_mse": 0.01511804026909419,
+          "main_target_shots": {
+            "primary": 8730,
+            "magnetization_z": 654
+          }
+        },
+        {
+          "conditional_mse": 0.015040533607402984,
+          "main_target_shots": {
+            "primary": 8721,
+            "magnetization_z": 663
+          }
+        },
+        {
+          "conditional_mse": 0.013765804585288683,
+          "main_target_shots": {
+            "primary": 8764,
+            "magnetization_z": 620
+          }
+        },
+        {
+          "conditional_mse": 0.014464069469228152,
+          "main_target_shots": {
+            "primary": 8742,
+            "magnetization_z": 642
+          }
+        },
+        {
+          "conditional_mse": 0.014443355868234904,
+          "main_target_shots": {
+            "primary": 8808,
+            "magnetization_z": 576
+          }
+        },
+        {
+          "conditional_mse": 0.013766293317911403,
+          "main_target_shots": {
+            "primary": 8742,
+            "magnetization_z": 642
+          }
+        },
+        {
+          "conditional_mse": 0.01552858173301299,
+          "main_target_shots": {
+            "primary": 8628,
+            "magnetization_z": 756
+          }
+        },
+        {
+          "conditional_mse": 0.01739713201037698,
+          "main_target_shots": {
+            "primary": 8614,
+            "magnetization_z": 770
+          }
+        },
+        {
+          "conditional_mse": 0.014915791092035781,
+          "main_target_shots": {
+            "primary": 8868,
+            "magnetization_z": 516
+          }
+        },
+        {
+          "conditional_mse": 0.014221335499709827,
+          "main_target_shots": {
+            "primary": 8737,
+            "magnetization_z": 647
+          }
+        },
+        {
+          "conditional_mse": 0.01779965767854116,
+          "main_target_shots": {
+            "primary": 8748,
+            "magnetization_z": 636
+          }
+        },
+        {
+          "conditional_mse": 0.015737784133925244,
+          "main_target_shots": {
+            "primary": 8640,
+            "magnetization_z": 744
+          }
+        },
+        {
+          "conditional_mse": 0.01579452695269174,
+          "main_target_shots": {
+            "primary": 8798,
+            "magnetization_z": 586
+          }
+        },
+        {
+          "conditional_mse": 0.016558081112438432,
+          "main_target_shots": {
+            "primary": 8763,
+            "magnetization_z": 621
+          }
+        },
+        {
+          "conditional_mse": 0.014891557819594258,
+          "main_target_shots": {
+            "primary": 8798,
+            "magnetization_z": 586
+          }
+        },
+        {
+          "conditional_mse": 0.013207450347413672,
+          "main_target_shots": {
+            "primary": 8806,
+            "magnetization_z": 578
+          }
+        },
+        {
+          "conditional_mse": 0.01658520075078415,
+          "main_target_shots": {
+            "primary": 8672,
+            "magnetization_z": 712
+          }
+        },
+        {
+          "conditional_mse": 0.01552564130961193,
+          "main_target_shots": {
+            "primary": 8768,
+            "magnetization_z": 616
+          }
+        },
+        {
+          "conditional_mse": 0.015034828236039044,
+          "main_target_shots": {
+            "primary": 8654,
+            "magnetization_z": 730
+          }
+        },
+        {
+          "conditional_mse": 0.014524111802153827,
+          "main_target_shots": {
+            "primary": 8718,
+            "magnetization_z": 666
+          }
+        },
+        {
+          "conditional_mse": 0.01482536003036197,
+          "main_target_shots": {
+            "primary": 8727,
+            "magnetization_z": 657
+          }
+        },
+        {
+          "conditional_mse": 0.012990192593043447,
+          "main_target_shots": {
+            "primary": 8767,
+            "magnetization_z": 617
+          }
+        },
+        {
+          "conditional_mse": 0.016104201756340156,
+          "main_target_shots": {
+            "primary": 8758,
+            "magnetization_z": 626
+          }
+        },
+        {
+          "conditional_mse": 0.015708651062306254,
+          "main_target_shots": {
+            "primary": 8638,
+            "magnetization_z": 746
+          }
+        },
+        {
+          "conditional_mse": 0.014993466550099404,
+          "main_target_shots": {
+            "primary": 8816,
+            "magnetization_z": 568
+          }
+        },
+        {
+          "conditional_mse": 0.01459585913210989,
+          "main_target_shots": {
+            "primary": 8745,
+            "magnetization_z": 639
+          }
+        },
+        {
+          "conditional_mse": 0.013518105953100512,
+          "main_target_shots": {
+            "primary": 8666,
+            "magnetization_z": 718
+          }
+        },
+        {
+          "conditional_mse": 0.013850793247119294,
+          "main_target_shots": {
+            "primary": 8710,
+            "magnetization_z": 674
+          }
+        },
+        {
+          "conditional_mse": 0.016359082148358153,
+          "main_target_shots": {
+            "primary": 8745,
+            "magnetization_z": 639
+          }
+        },
+        {
+          "conditional_mse": 0.014928107634861115,
+          "main_target_shots": {
+            "primary": 8803,
+            "magnetization_z": 581
+          }
+        },
+        {
+          "conditional_mse": 0.01742272280522828,
+          "main_target_shots": {
+            "primary": 8730,
+            "magnetization_z": 654
+          }
+        },
+        {
+          "conditional_mse": 0.017595105866960385,
+          "main_target_shots": {
+            "primary": 8671,
+            "magnetization_z": 713
+          }
+        },
+        {
+          "conditional_mse": 0.01610171259933746,
+          "main_target_shots": {
+            "primary": 8703,
+            "magnetization_z": 681
+          }
+        },
+        {
+          "conditional_mse": 0.015885054537504054,
+          "main_target_shots": {
+            "primary": 8787,
+            "magnetization_z": 597
+          }
+        },
+        {
+          "conditional_mse": 0.0159941090300032,
+          "main_target_shots": {
+            "primary": 8688,
+            "magnetization_z": 696
+          }
+        },
+        {
+          "conditional_mse": 0.015184484071593677,
+          "main_target_shots": {
+            "primary": 8609,
+            "magnetization_z": 775
+          }
+        },
+        {
+          "conditional_mse": 0.014694594924978481,
+          "main_target_shots": {
+            "primary": 8730,
+            "magnetization_z": 654
+          }
+        },
+        {
+          "conditional_mse": 0.01626766457311933,
+          "main_target_shots": {
+            "primary": 8796,
+            "magnetization_z": 588
+          }
+        },
+        {
+          "conditional_mse": 0.015236951235468438,
+          "main_target_shots": {
+            "primary": 8745,
+            "magnetization_z": 639
+          }
+        },
+        {
+          "conditional_mse": 0.017122893500162724,
+          "main_target_shots": {
+            "primary": 8736,
+            "magnetization_z": 648
+          }
+        },
+        {
+          "conditional_mse": 0.01493882534786811,
+          "main_target_shots": {
+            "primary": 8786,
+            "magnetization_z": 598
+          }
+        },
+        {
+          "conditional_mse": 0.015428375935203216,
+          "main_target_shots": {
+            "primary": 8730,
+            "magnetization_z": 654
+          }
+        },
+        {
+          "conditional_mse": 0.014418293381023432,
+          "main_target_shots": {
+            "primary": 8806,
+            "magnetization_z": 578
+          }
+        },
+        {
+          "conditional_mse": 0.016377354225250502,
+          "main_target_shots": {
+            "primary": 8643,
+            "magnetization_z": 741
+          }
+        },
+        {
+          "conditional_mse": 0.014636174837712563,
+          "main_target_shots": {
+            "primary": 8745,
+            "magnetization_z": 639
+          }
+        },
+        {
+          "conditional_mse": 0.015236832679592744,
+          "main_target_shots": {
+            "primary": 8704,
+            "magnetization_z": 680
+          }
+        },
+        {
+          "conditional_mse": 0.014063707785337281,
+          "main_target_shots": {
+            "primary": 8698,
+            "magnetization_z": 686
+          }
+        },
+        {
+          "conditional_mse": 0.013445045823700133,
+          "main_target_shots": {
+            "primary": 8731,
+            "magnetization_z": 653
+          }
+        },
+        {
+          "conditional_mse": 0.016924905258042643,
+          "main_target_shots": {
+            "primary": 8679,
+            "magnetization_z": 705
+          }
+        },
+        {
+          "conditional_mse": 0.01406910579656049,
+          "main_target_shots": {
+            "primary": 8764,
+            "magnetization_z": 620
+          }
+        },
+        {
+          "conditional_mse": 0.013904729919806154,
+          "main_target_shots": {
+            "primary": 8830,
+            "magnetization_z": 554
+          }
+        },
+        {
+          "conditional_mse": 0.016850946724865503,
+          "main_target_shots": {
+            "primary": 8831,
+            "magnetization_z": 553
+          }
+        },
+        {
+          "conditional_mse": 0.014101261668269088,
+          "main_target_shots": {
+            "primary": 8817,
+            "magnetization_z": 567
+          }
+        },
+        {
+          "conditional_mse": 0.015189823993999802,
+          "main_target_shots": {
+            "primary": 8684,
+            "magnetization_z": 700
+          }
+        },
+        {
+          "conditional_mse": 0.014478541235565775,
+          "main_target_shots": {
+            "primary": 8713,
+            "magnetization_z": 671
+          }
+        },
+        {
+          "conditional_mse": 0.014572851407117294,
+          "main_target_shots": {
+            "primary": 8730,
+            "magnetization_z": 654
+          }
+        },
+        {
+          "conditional_mse": 0.016258240206889568,
+          "main_target_shots": {
+            "primary": 8712,
+            "magnetization_z": 672
+          }
+        },
+        {
+          "conditional_mse": 0.014892665921441893,
+          "main_target_shots": {
+            "primary": 8763,
+            "magnetization_z": 621
+          }
+        },
+        {
+          "conditional_mse": 0.01644894416887669,
+          "main_target_shots": {
+            "primary": 8751,
+            "magnetization_z": 633
+          }
+        },
+        {
+          "conditional_mse": 0.017610588750601827,
+          "main_target_shots": {
+            "primary": 8709,
+            "magnetization_z": 675
+          }
+        },
+        {
+          "conditional_mse": 0.015008611469708635,
+          "main_target_shots": {
+            "primary": 8748,
+            "magnetization_z": 636
+          }
+        },
+        {
+          "conditional_mse": 0.014436685104916318,
+          "main_target_shots": {
+            "primary": 8769,
+            "magnetization_z": 615
+          }
+        }
+      ]
+    },
+    "8": {
+      "mean_mse": 0.016741385135355665,
+      "mc_se_mse": 7.646283964939933e-05,
+      "root_mean_mse": 0.12938850464919852,
+      "delta_method_mc_se_root": 0.0002954777159559397,
+      "pilot_mse_quantiles": {
+        "p05": 0.015581309524695254,
+        "p50": 0.01665326431655202,
+        "p95": 0.01850153367744045
+      },
+      "pilot_cost": 5232,
+      "main_budget": 6768,
+      "charged_minimax_mse": 0.02016853171949986,
+      "mean_mse_minus_full_minimax": 0.004607596179346855,
+      "mean_mse_minus_charged_minimax": -0.003427146584144194,
+      "wins_against_full_minimax": 0,
+      "repetitions": [
+        {
+          "conditional_mse": 0.015835628903669158,
+          "main_target_shots": {
+            "primary": 6394,
+            "magnetization_z": 374
+          }
+        },
+        {
+          "conditional_mse": 0.01707895884590749,
+          "main_target_shots": {
+            "primary": 6401,
+            "magnetization_z": 367
+          }
+        },
+        {
+          "conditional_mse": 0.016107134441399988,
+          "main_target_shots": {
+            "primary": 6395,
+            "magnetization_z": 373
+          }
+        },
+        {
+          "conditional_mse": 0.016417451222762672,
+          "main_target_shots": {
+            "primary": 6284,
+            "magnetization_z": 484
+          }
+        },
+        {
+          "conditional_mse": 0.016353825951094046,
+          "main_target_shots": {
+            "primary": 6347,
+            "magnetization_z": 421
+          }
+        },
+        {
+          "conditional_mse": 0.01677673314702604,
+          "main_target_shots": {
+            "primary": 6338,
+            "magnetization_z": 430
+          }
+        },
+        {
+          "conditional_mse": 0.018062870348659082,
+          "main_target_shots": {
+            "primary": 6319,
+            "magnetization_z": 449
+          }
+        },
+        {
+          "conditional_mse": 0.01704973135536477,
+          "main_target_shots": {
+            "primary": 6353,
+            "magnetization_z": 415
+          }
+        },
+        {
+          "conditional_mse": 0.016533031317647842,
+          "main_target_shots": {
+            "primary": 6311,
+            "magnetization_z": 457
+          }
+        },
+        {
+          "conditional_mse": 0.01600412267615147,
+          "main_target_shots": {
+            "primary": 6320,
+            "magnetization_z": 448
+          }
+        },
+        {
+          "conditional_mse": 0.01577064813959122,
+          "main_target_shots": {
+            "primary": 6431,
+            "magnetization_z": 337
+          }
+        },
+        {
+          "conditional_mse": 0.01862038654594897,
+          "main_target_shots": {
+            "primary": 6391,
+            "magnetization_z": 377
+          }
+        },
+        {
+          "conditional_mse": 0.0167296090722429,
+          "main_target_shots": {
+            "primary": 6365,
+            "magnetization_z": 403
+          }
+        },
+        {
+          "conditional_mse": 0.01610155399715293,
+          "main_target_shots": {
+            "primary": 6364,
+            "magnetization_z": 404
+          }
+        },
+        {
+          "conditional_mse": 0.016882743397111294,
+          "main_target_shots": {
+            "primary": 6369,
+            "magnetization_z": 399
+          }
+        },
+        {
+          "conditional_mse": 0.018274109973815983,
+          "main_target_shots": {
+            "primary": 6327,
+            "magnetization_z": 441
+          }
+        },
+        {
+          "conditional_mse": 0.017664054434161747,
+          "main_target_shots": {
+            "primary": 6348,
+            "magnetization_z": 420
+          }
+        },
+        {
+          "conditional_mse": 0.01627666922928178,
+          "main_target_shots": {
+            "primary": 6309,
+            "magnetization_z": 459
+          }
+        },
+        {
+          "conditional_mse": 0.017600753112144586,
+          "main_target_shots": {
+            "primary": 6411,
+            "magnetization_z": 357
+          }
+        },
+        {
+          "conditional_mse": 0.016604169276045737,
+          "main_target_shots": {
+            "primary": 6344,
+            "magnetization_z": 424
+          }
+        },
+        {
+          "conditional_mse": 0.016296113994793887,
+          "main_target_shots": {
+            "primary": 6323,
+            "magnetization_z": 445
+          }
+        },
+        {
+          "conditional_mse": 0.01626952189790127,
+          "main_target_shots": {
+            "primary": 6414,
+            "magnetization_z": 354
+          }
+        },
+        {
+          "conditional_mse": 0.01761077596174946,
+          "main_target_shots": {
+            "primary": 6250,
+            "magnetization_z": 518
+          }
+        },
+        {
+          "conditional_mse": 0.016046352882965662,
+          "main_target_shots": {
+            "primary": 6415,
+            "magnetization_z": 353
+          }
+        },
+        {
+          "conditional_mse": 0.016647724558635738,
+          "main_target_shots": {
+            "primary": 6334,
+            "magnetization_z": 434
+          }
+        },
+        {
+          "conditional_mse": 0.017218501688518482,
+          "main_target_shots": {
+            "primary": 6271,
+            "magnetization_z": 497
+          }
+        },
+        {
+          "conditional_mse": 0.017214906406919354,
+          "main_target_shots": {
+            "primary": 6366,
+            "magnetization_z": 402
+          }
+        },
+        {
+          "conditional_mse": 0.016658804074468306,
+          "main_target_shots": {
+            "primary": 6339,
+            "magnetization_z": 429
+          }
+        },
+        {
+          "conditional_mse": 0.016720877821038576,
+          "main_target_shots": {
+            "primary": 6441,
+            "magnetization_z": 327
+          }
+        },
+        {
+          "conditional_mse": 0.016796545571561846,
+          "main_target_shots": {
+            "primary": 6409,
+            "magnetization_z": 359
+          }
+        },
+        {
+          "conditional_mse": 0.017635931945698406,
+          "main_target_shots": {
+            "primary": 6408,
+            "magnetization_z": 360
+          }
+        },
+        {
+          "conditional_mse": 0.016882469092657656,
+          "main_target_shots": {
+            "primary": 6320,
+            "magnetization_z": 448
+          }
+        },
+        {
+          "conditional_mse": 0.01676373770047123,
+          "main_target_shots": {
+            "primary": 6365,
+            "magnetization_z": 403
+          }
+        },
+        {
+          "conditional_mse": 0.01673178493342195,
+          "main_target_shots": {
+            "primary": 6438,
+            "magnetization_z": 330
+          }
+        },
+        {
+          "conditional_mse": 0.017715116589108237,
+          "main_target_shots": {
+            "primary": 6366,
+            "magnetization_z": 402
+          }
+        },
+        {
+          "conditional_mse": 0.018062721119423773,
+          "main_target_shots": {
+            "primary": 6352,
+            "magnetization_z": 416
+          }
+        },
+        {
+          "conditional_mse": 0.01621211413759819,
+          "main_target_shots": {
+            "primary": 6414,
+            "magnetization_z": 354
+          }
+        },
+        {
+          "conditional_mse": 0.018416436223115815,
+          "main_target_shots": {
+            "primary": 6350,
+            "magnetization_z": 418
+          }
+        },
+        {
+          "conditional_mse": 0.01685472983576116,
+          "main_target_shots": {
+            "primary": 6350,
+            "magnetization_z": 418
+          }
+        },
+        {
+          "conditional_mse": 0.016696879244060558,
+          "main_target_shots": {
+            "primary": 6299,
+            "magnetization_z": 469
+          }
+        },
+        {
+          "conditional_mse": 0.016875308888643942,
+          "main_target_shots": {
+            "primary": 6344,
+            "magnetization_z": 424
+          }
+        },
+        {
+          "conditional_mse": 0.01733041643738216,
+          "main_target_shots": {
+            "primary": 6332,
+            "magnetization_z": 436
+          }
+        },
+        {
+          "conditional_mse": 0.017243831485900543,
+          "main_target_shots": {
+            "primary": 6402,
+            "magnetization_z": 366
+          }
+        },
+        {
+          "conditional_mse": 0.01695354075919759,
+          "main_target_shots": {
+            "primary": 6442,
+            "magnetization_z": 326
+          }
+        },
+        {
+          "conditional_mse": 0.01525468357052427,
+          "main_target_shots": {
+            "primary": 6398,
+            "magnetization_z": 370
+          }
+        },
+        {
+          "conditional_mse": 0.016435355023532612,
+          "main_target_shots": {
+            "primary": 6323,
+            "magnetization_z": 445
+          }
+        },
+        {
+          "conditional_mse": 0.015753173631286678,
+          "main_target_shots": {
+            "primary": 6388,
+            "magnetization_z": 380
+          }
+        },
+        {
+          "conditional_mse": 0.016434636788723804,
+          "main_target_shots": {
+            "primary": 6339,
+            "magnetization_z": 429
+          }
+        },
+        {
+          "conditional_mse": 0.019407673297289076,
+          "main_target_shots": {
+            "primary": 6374,
+            "magnetization_z": 394
+          }
+        },
+        {
+          "conditional_mse": 0.01673657364474299,
+          "main_target_shots": {
+            "primary": 6370,
+            "magnetization_z": 398
+          }
+        },
+        {
+          "conditional_mse": 0.01656309881081067,
+          "main_target_shots": {
+            "primary": 6320,
+            "magnetization_z": 448
+          }
+        },
+        {
+          "conditional_mse": 0.01663050477836825,
+          "main_target_shots": {
+            "primary": 6304,
+            "magnetization_z": 464
+          }
+        },
+        {
+          "conditional_mse": 0.016636372876814638,
+          "main_target_shots": {
+            "primary": 6368,
+            "magnetization_z": 400
+          }
+        },
+        {
+          "conditional_mse": 0.016720174426684796,
+          "main_target_shots": {
+            "primary": 6397,
+            "magnetization_z": 371
+          }
+        },
+        {
+          "conditional_mse": 0.017532605413950818,
+          "main_target_shots": {
+            "primary": 6364,
+            "magnetization_z": 404
+          }
+        },
+        {
+          "conditional_mse": 0.01640870322050526,
+          "main_target_shots": {
+            "primary": 6337,
+            "magnetization_z": 431
+          }
+        },
+        {
+          "conditional_mse": 0.016065969696111113,
+          "main_target_shots": {
+            "primary": 6337,
+            "magnetization_z": 431
+          }
+        },
+        {
+          "conditional_mse": 0.01585912506105284,
+          "main_target_shots": {
+            "primary": 6340,
+            "magnetization_z": 428
+          }
+        },
+        {
+          "conditional_mse": 0.016750572636389544,
+          "main_target_shots": {
+            "primary": 6334,
+            "magnetization_z": 434
+          }
+        },
+        {
+          "conditional_mse": 0.01692777410105869,
+          "main_target_shots": {
+            "primary": 6346,
+            "magnetization_z": 422
+          }
+        },
+        {
+          "conditional_mse": 0.017224932173809035,
+          "main_target_shots": {
+            "primary": 6335,
+            "magnetization_z": 433
+          }
+        },
+        {
+          "conditional_mse": 0.01513792117719206,
+          "main_target_shots": {
+            "primary": 6326,
+            "magnetization_z": 442
+          }
+        },
+        {
+          "conditional_mse": 0.016442574715706884,
+          "main_target_shots": {
+            "primary": 6320,
+            "magnetization_z": 448
+          }
+        },
+        {
+          "conditional_mse": 0.016691221632011376,
+          "main_target_shots": {
+            "primary": 6404,
+            "magnetization_z": 364
+          }
+        },
+        {
+          "conditional_mse": 0.016514004295117637,
+          "main_target_shots": {
+            "primary": 6338,
+            "magnetization_z": 430
+          }
+        },
+        {
+          "conditional_mse": 0.017240844800530758,
+          "main_target_shots": {
+            "primary": 6389,
+            "magnetization_z": 379
+          }
+        },
+        {
+          "conditional_mse": 0.015271502856127075,
+          "main_target_shots": {
+            "primary": 6356,
+            "magnetization_z": 412
+          }
+        },
+        {
+          "conditional_mse": 0.017322918705640192,
+          "main_target_shots": {
+            "primary": 6322,
+            "magnetization_z": 446
+          }
+        },
+        {
+          "conditional_mse": 0.015540390628844944,
+          "main_target_shots": {
+            "primary": 6334,
+            "magnetization_z": 434
+          }
+        },
+        {
+          "conditional_mse": 0.01687687956504353,
+          "main_target_shots": {
+            "primary": 6388,
+            "magnetization_z": 380
+          }
+        },
+        {
+          "conditional_mse": 0.016200683496533107,
+          "main_target_shots": {
+            "primary": 6401,
+            "magnetization_z": 367
+          }
+        },
+        {
+          "conditional_mse": 0.016230556252982573,
+          "main_target_shots": {
+            "primary": 6414,
+            "magnetization_z": 354
+          }
+        },
+        {
+          "conditional_mse": 0.01638650962253,
+          "main_target_shots": {
+            "primary": 6303,
+            "magnetization_z": 465
+          }
+        },
+        {
+          "conditional_mse": 0.017316004869081005,
+          "main_target_shots": {
+            "primary": 6302,
+            "magnetization_z": 466
+          }
+        },
+        {
+          "conditional_mse": 0.015996585997863216,
+          "main_target_shots": {
+            "primary": 6489,
+            "magnetization_z": 279
+          }
+        },
+        {
+          "conditional_mse": 0.017815264207003464,
+          "main_target_shots": {
+            "primary": 6376,
+            "magnetization_z": 392
+          }
+        },
+        {
+          "conditional_mse": 0.019853852897560163,
+          "main_target_shots": {
+            "primary": 6381,
+            "magnetization_z": 387
+          }
+        },
+        {
+          "conditional_mse": 0.016387432324437776,
+          "main_target_shots": {
+            "primary": 6340,
+            "magnetization_z": 428
+          }
+        },
+        {
+          "conditional_mse": 0.016144103110164086,
+          "main_target_shots": {
+            "primary": 6357,
+            "magnetization_z": 411
+          }
+        },
+        {
+          "conditional_mse": 0.01701374316360501,
+          "main_target_shots": {
+            "primary": 6364,
+            "magnetization_z": 404
+          }
+        },
+        {
+          "conditional_mse": 0.017098149680712913,
+          "main_target_shots": {
+            "primary": 6412,
+            "magnetization_z": 356
+          }
+        },
+        {
+          "conditional_mse": 0.016162112972574246,
+          "main_target_shots": {
+            "primary": 6372,
+            "magnetization_z": 396
+          }
+        },
+        {
+          "conditional_mse": 0.016361603478200946,
+          "main_target_shots": {
+            "primary": 6355,
+            "magnetization_z": 413
+          }
+        },
+        {
+          "conditional_mse": 0.01682017228224735,
+          "main_target_shots": {
+            "primary": 6367,
+            "magnetization_z": 401
+          }
+        },
+        {
+          "conditional_mse": 0.016403058537155256,
+          "main_target_shots": {
+            "primary": 6324,
+            "magnetization_z": 444
+          }
+        },
+        {
+          "conditional_mse": 0.016341481705898706,
+          "main_target_shots": {
+            "primary": 6333,
+            "magnetization_z": 435
+          }
+        },
+        {
+          "conditional_mse": 0.015974129453636007,
+          "main_target_shots": {
+            "primary": 6381,
+            "magnetization_z": 387
+          }
+        },
+        {
+          "conditional_mse": 0.015108865075479126,
+          "main_target_shots": {
+            "primary": 6380,
+            "magnetization_z": 388
+          }
+        },
+        {
+          "conditional_mse": 0.01854735538361526,
+          "main_target_shots": {
+            "primary": 6385,
+            "magnetization_z": 383
+          }
+        },
+        {
+          "conditional_mse": 0.016994039492865445,
+          "main_target_shots": {
+            "primary": 6367,
+            "magnetization_z": 401
+          }
+        },
+        {
+          "conditional_mse": 0.015948294402707824,
+          "main_target_shots": {
+            "primary": 6442,
+            "magnetization_z": 326
+          }
+        },
+        {
+          "conditional_mse": 0.016425206598529477,
+          "main_target_shots": {
+            "primary": 6326,
+            "magnetization_z": 442
+          }
+        },
+        {
+          "conditional_mse": 0.016295266022829418,
+          "main_target_shots": {
+            "primary": 6347,
+            "magnetization_z": 421
+          }
+        },
+        {
+          "conditional_mse": 0.016041809221226562,
+          "main_target_shots": {
+            "primary": 6381,
+            "magnetization_z": 387
+          }
+        },
+        {
+          "conditional_mse": 0.01677718058264585,
+          "main_target_shots": {
+            "primary": 6392,
+            "magnetization_z": 376
+          }
+        },
+        {
+          "conditional_mse": 0.016380523339761213,
+          "main_target_shots": {
+            "primary": 6430,
+            "magnetization_z": 338
+          }
+        },
+        {
+          "conditional_mse": 0.016695814965440668,
+          "main_target_shots": {
+            "primary": 6388,
+            "magnetization_z": 380
+          }
+        },
+        {
+          "conditional_mse": 0.017271793245470686,
+          "main_target_shots": {
+            "primary": 6313,
+            "magnetization_z": 455
+          }
+        },
+        {
+          "conditional_mse": 0.018846759221794816,
+          "main_target_shots": {
+            "primary": 6336,
+            "magnetization_z": 432
+          }
+        },
+        {
+          "conditional_mse": 0.015801636148559575,
+          "main_target_shots": {
+            "primary": 6399,
+            "magnetization_z": 369
+          }
+        },
+        {
+          "conditional_mse": 0.016430069932301422,
+          "main_target_shots": {
+            "primary": 6380,
+            "magnetization_z": 388
+          }
+        },
+        {
+          "conditional_mse": 0.015720844600551363,
+          "main_target_shots": {
+            "primary": 6308,
+            "magnetization_z": 460
+          }
+        },
+        {
+          "conditional_mse": 0.016396332409566658,
+          "main_target_shots": {
+            "primary": 6368,
+            "magnetization_z": 400
+          }
+        },
+        {
+          "conditional_mse": 0.01688774191609895,
+          "main_target_shots": {
+            "primary": 6349,
+            "magnetization_z": 419
+          }
+        },
+        {
+          "conditional_mse": 0.017178705350764288,
+          "main_target_shots": {
+            "primary": 6372,
+            "magnetization_z": 396
+          }
+        },
+        {
+          "conditional_mse": 0.015904262995919023,
+          "main_target_shots": {
+            "primary": 6375,
+            "magnetization_z": 393
+          }
+        },
+        {
+          "conditional_mse": 0.015247545395620251,
+          "main_target_shots": {
+            "primary": 6451,
+            "magnetization_z": 317
+          }
+        },
+        {
+          "conditional_mse": 0.01595182573544169,
+          "main_target_shots": {
+            "primary": 6349,
+            "magnetization_z": 419
+          }
+        },
+        {
+          "conditional_mse": 0.015345949924370656,
+          "main_target_shots": {
+            "primary": 6431,
+            "magnetization_z": 337
+          }
+        },
+        {
+          "conditional_mse": 0.01764356265921612,
+          "main_target_shots": {
+            "primary": 6297,
+            "magnetization_z": 471
+          }
+        },
+        {
+          "conditional_mse": 0.015657301759845827,
+          "main_target_shots": {
+            "primary": 6389,
+            "magnetization_z": 379
+          }
+        },
+        {
+          "conditional_mse": 0.016214852991619885,
+          "main_target_shots": {
+            "primary": 6326,
+            "magnetization_z": 442
+          }
+        },
+        {
+          "conditional_mse": 0.01697519502372441,
+          "main_target_shots": {
+            "primary": 6313,
+            "magnetization_z": 455
+          }
+        },
+        {
+          "conditional_mse": 0.016179795901751743,
+          "main_target_shots": {
+            "primary": 6326,
+            "magnetization_z": 442
+          }
+        },
+        {
+          "conditional_mse": 0.017288431789959736,
+          "main_target_shots": {
+            "primary": 6303,
+            "magnetization_z": 465
+          }
+        },
+        {
+          "conditional_mse": 0.017185602548075357,
+          "main_target_shots": {
+            "primary": 6394,
+            "magnetization_z": 374
+          }
+        },
+        {
+          "conditional_mse": 0.015811973824114083,
+          "main_target_shots": {
+            "primary": 6403,
+            "magnetization_z": 365
+          }
+        },
+        {
+          "conditional_mse": 0.016790379196512828,
+          "main_target_shots": {
+            "primary": 6422,
+            "magnetization_z": 346
+          }
+        },
+        {
+          "conditional_mse": 0.015744410530739935,
+          "main_target_shots": {
+            "primary": 6377,
+            "magnetization_z": 391
+          }
+        },
+        {
+          "conditional_mse": 0.018910605897797396,
+          "main_target_shots": {
+            "primary": 6364,
+            "magnetization_z": 404
+          }
+        },
+        {
+          "conditional_mse": 0.01595748160190428,
+          "main_target_shots": {
+            "primary": 6349,
+            "magnetization_z": 419
+          }
+        },
+        {
+          "conditional_mse": 0.017130757426900754,
+          "main_target_shots": {
+            "primary": 6334,
+            "magnetization_z": 434
+          }
+        },
+        {
+          "conditional_mse": 0.01832120553649993,
+          "main_target_shots": {
+            "primary": 6297,
+            "magnetization_z": 471
+          }
+        },
+        {
+          "conditional_mse": 0.018780365706758506,
+          "main_target_shots": {
+            "primary": 6391,
+            "magnetization_z": 377
+          }
+        },
+        {
+          "conditional_mse": 0.016459082998801375,
+          "main_target_shots": {
+            "primary": 6341,
+            "magnetization_z": 427
+          }
+        },
+        {
+          "conditional_mse": 0.016416677178326736,
+          "main_target_shots": {
+            "primary": 6366,
+            "magnetization_z": 402
+          }
+        },
+        {
+          "conditional_mse": 0.017561001649738284,
+          "main_target_shots": {
+            "primary": 6358,
+            "magnetization_z": 410
+          }
+        },
+        {
+          "conditional_mse": 0.016185830923448493,
+          "main_target_shots": {
+            "primary": 6396,
+            "magnetization_z": 372
+          }
+        }
+      ]
+    }
+  }
+}

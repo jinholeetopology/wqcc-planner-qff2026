@@ -1,0 +1,6 @@
+{
+  "circuits": 11,
+  "arms": 27,
+  "shots": 324000,
+  "max_estimate_discrepancy": 1.1102230246251565e-16
+}

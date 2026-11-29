@@ -1,0 +1,43 @@
+{
+  "finite": {
+    "raw_datasets": 256,
+    "mean": [
+      "3/250",
+      "-21/200"
+    ],
+    "covariance": [
+      [
+        "753461/6000000",
+        "2017/450000"
+      ],
+      [
+        "2017/450000",
+        "8789/90000"
+      ]
+    ]
+  },
+  "archived_direct": {
+    "case": "validation-modular-direct-feasible-0",
+    "shots": 12000,
+    "targets": [
+      "primary",
+      "magnetization_z"
+    ],
+    "mean": [
+      0.461183538951035,
+      0.6602296548138865
+    ],
+    "covariance": [
+      [
+        6.560914528336292e-05,
+        1.936403219110483e-05
+      ],
+      [
+        1.936403219110483e-05,
+        1.4321180269061262e-05
+      ]
+    ],
+    "max_error_vs_archived": 6.071023946150472e-17,
+    "unique_masks_evaluated": 26
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "requests": 80,
+  "direct_unavailable": 8,
+  "shot_ceiling": 864000,
+  "shots_per_request": 12000,
+  "replicates": 2,
+  "sampling_seed": 2026100101,
+  "participant_source_sha256": "44ffcf1a2fdbc75870a76af12eff831f75b82fbe309e4016345897de77defcc9",
+  "starter_function_sha256": "eb5ec17f2cd85c1d158db9809664e247e145e9d44b535ab46c0bf3e1038917b8",
+  "trial_function_sha256": "e4a53a234058f0ca5fcf9525da19a5f8004d6bdb439eab69faa5feb0fcacbd17",
+  "master_seed": 20261001,
+  "note": "These cases and seeds are public. They are not hidden judging data."
+}

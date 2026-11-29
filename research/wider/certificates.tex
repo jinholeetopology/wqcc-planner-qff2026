@@ -1,0 +1,21 @@
+\subsection{Selecting a cut without the ideal target or pilot shots}\label{sec:wide-cert}
+The condition in Eq.~\eqref{eq:wider-gap} contains the ideal target. A planner can sometimes certify its sign using only its compiled measurements and the supplied channel parameters. We reuse the cut polynomial and the final integer class counts from C2. On both arms, propagate each measured parity backwards through the noisy adjoint, keeping the largest $K$ Pauli coefficients at each step. The sum of discarded absolute coefficients bounds the final operator error because every adjoint, including the signed measurement instrument, contracts the Hermitian operator norm. Contract the retained \emph{noisy} observable with the prepared zero state. On direct target masks also apply the coupled signed-difference recurrence of Sec.~\ref{sec:extension-pauli}. This gives a separate interval for direct noise bias without contracting an ideal target. A classical cap limits Pauli terms per observable at each step. It does not consume any of the 12,000 shots.
+
+\paragraph{Certificate for the actual pooled estimator.}
+For each target suppress its index and let $m_C,m_D$ be noisy means, $b_D=m_D-y$ the direct bias, and $s=m_C-m_D$. Evaluate the cut polynomial at the intervals for the noisy class means. For its variance use Eq.~\eqref{eq:c2cov} with the chosen $N_g$. Combine coefficients of identical monomials in each derivative before doing interval arithmetic. On the direct arm the one-shot variable has the form $f(z)=\sum_i a_iY_i(z)$. Compute its second moment from the XOR masks in $f^2$, subtract the interval for $[\E f]^2$, and divide by 12,000. The squared-bias difference is $s^2+2b_Ds$. For each endpoint $b$ of the interval for $b_D$, evaluate $s^2+2bs$ at both displacement endpoints and at the projection of $-b$ onto the displacement interval. These points give the sharp range over that rectangle by affinity in $b$ and convexity in $s$ for fixed $b$. Add the variance difference and average over targets. Interval enclosure still holds when the input bounds are dependent. Shared parameters can make the actual range narrower.
+
+The rule cuts only if the final upper gap is below $-10^{-10}$. A lower gap above $10^{-10}$ certifies direct. On overlap it chooses direct and records the unresolved comparison. We froze caps 8, 32 and 128 for the bridge panel with 32 as primary. We then applied the identical rule to the graph-matched native circuits as a secondary transfer analysis. The ranking code uses compiled circuits, rates, masks and counts. A separate program joins those decisions to the independently computed exact-moment labels. The model statements assume exact arithmetic and correct local channels. The numerical checks use double precision.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Panel & $K$ & Cut certified & Direct certified & Undecided & Infeasible & Policy MSE\\\midrule
+6q bridge (60) & 32 & 6 & 30 & 24 & 0 & .002810\\
+ & 128 & 12 & 48 & 0 & 0 & .002532\\
+8q bridge (60) & 32 & 0 & 0 & 60 & 0 & .004378\\
+ & 128 & 11 & 27 & 22 & 0 & .003195\\
+6q native (24) & 32 & 0 & 0 & 24 & 0 & .004930\\
+ & 128 & 4 & 2 & 18 & 0 & .004525\\
+8q native (24) & 32 & 0 & 0 & 10 & 14 & .006932\\
+ & 128 & 1 & 0 & 9 & 14 & .006881\\\bottomrule
+\end{tabular}\end{center}
+The cap-8 rule abstained on every feasible comparison in both panels. At the primary cap of 32 it certified six beneficial cuts on the six-qubit bridge panel and none at eight qubits. The larger cap certified 23 of the 24 beneficial bridge cuts across both widths. All certified directions agreed with independent evaluation. These outcomes distinguish a genuinely unprofitable cut from a profitable cut for which the calculation has insufficient resolution. On the native panel the graph-pairing policy that tried every feasible cut achieved a lower average loss than the more conservative certified policy. Its occasional losing choices are included in that comparison.
