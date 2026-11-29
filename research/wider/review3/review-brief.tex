@@ -1,52 +1,54 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,booktabs,tabularx,array}
-\usepackage[margin=23mm]{geometry}
+\usepackage[margin=20mm]{geometry}
 \usepackage{xcolor}
 \definecolor{teal}{HTML}{155D5D}
 \usepackage[colorlinks=true,urlcolor=teal]{hyperref}
 \setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\pagestyle{empty}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\heading}[1]{\smallskip{\sffamily\bfseries\large\color{teal}#1\par}\nopagebreak}
 \begin{document}
 {\sffamily\small WQCC PLANNER\quad /\quad BEYOND TRACK\hfill 29 NOVEMBER 2026}
 
-\vspace{4mm}
-{\sffamily\bfseries\LARGE Circuit cutting and joint readout\par}
+\vspace{3mm}
+{\sffamily\bfseries\LARGE Circuit cutting and joint readout at 12,000 shots\par}
 \smallskip
-For one-layer modular circuits under the reference ring noise model, we use joint readout without a pilot. The simulated policy shares 12,000 shots between endpoint $ZZ$ and mean magnetization and gives them equal weight in mean squared error (MSE).
+At 12,000 shots per policy, we estimate endpoint $ZZ$ and mean magnetization, giving each target equal weight in mean squared error (MSE). Direct execution had the lowest mean loss on all three tested Garnet policy cases. Joint readout lowered magnetization MSE on both readout transfer cases.
 
-\vspace{3mm}
-{\sffamily\bfseries\large\color{teal} Fixed-budget simulation}
+\heading{Reference ring simulation}
+For one-layer modular circuits without pilot shots, joint readout reduced mean MSE at the same cut by 3.97\% (six qubits, 1,024 circuits) and 0.94\% (eight qubits, 256 circuits). The graph-cut policy with direct fallback reduced mean MSE versus always-direct by 31.92\% and 19.50\%, respectively. An 8\% direct-parity blend reduced mean MSE by another 0.385\% on 512 fresh six-qubit circuits.
 
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}\toprule
-Comparison & Six qubits & Eight qubits\\\midrule
-Hold the cut fixed and read all magnetization bits together
- & $3.97\%$ lower MSE & $0.94\%$ lower MSE\\[4pt]
-Replace direct execution with a feasible graph cut and joint readout
- & $31.92\%$ lower MSE & $19.50\%$ lower MSE\\[4pt]
-Cut policy vs. direct, wins / losses / ties & 833 / 191 / 0 & 115 / 3 / 138\\\bottomrule
+\heading{Four stages on IQM Garnet, one calibration}
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}Lrr@{}}\toprule
+Stage & Physical shots & Actual credits\\\midrule
+A. Signed intermediate measurement and basis-state controls & 5,120 & 2.50\\
+B. Three paired comparisons of three policies on one eight-qubit seed & 77,856 & 36.00\\
+C. Three pairs per seed on two magnetization readout cases & 20,760 & 6.50\\
+D. Two pairs per seed on two six-qubit policy cases & 96,000 & 32.00\\\midrule
+\textbf{Stages A--D} & \textbf{199,736} & \textbf{77.00}\\\bottomrule
 \end{tabularx}
+\par}
 
-The 138 eight-qubit ties are direct fallbacks. On 118 executable eight-qubit cuts the grouping gain was 3.53\%. Thinning the same records attributed 89.7\% and 83.4\% of the grouping gains to reusing measured bits, with exploratory 95\% intervals of 86.3--93.0\% and 63.1--123.0\%.
+\textbf{A. Signed measurement.} For seed 534553903, fragment stream 91, both decoders agreed on every first-read sign. The first and last reads differed on 34 of 1,024 shots.
 
-\vspace{3mm}
-{\sffamily\bfseries\large\color{teal} What survived a fresh test}
+\textbf{B and D. Full policies.} Observed two-target MSE in units of $10^{-6}$.
 
-\textbf{Reuse endpoint parity.} On 512 new six-qubit circuits, mixing 8\% direct parity from existing records with 92\% fragment parity lowered mean MSE by 0.385\%. The paired gap was $-15.27$ (95\% interval $[-27.75,-2.78]$). Variance fell by 165.17 and squared bias rose by 149.90, in $10^{-6}$ MSE.
-
-\textbf{Move shots after grouping.} On 64 new circuits per width, shifting 25\% or 37.5\% of magnetization shots to fragments saved 8.54 or 8.25 in $10^{-6}$ MSE. Both adjusted intervals excluded zero. The added benefit of combining reallocation and parity reuse remains uncertain.
-
-\textbf{Default to zero pilot shots.} The two-look pilot's gap versus reallocation without a pilot was $-0.32\times10^{-6}$ (95\% interval $[-17.84,+17.20]\times10^{-6}$). The choice of direct versus cut and the choice of readout each reversed under some synthetic noise conditions.
-
-\vspace{3mm}
-{\sffamily\bfseries\large\color{teal} Physical magnetization measurements on IQM Garnet}
-
-We repeated the eight-qubit seed 487008151 at the same calibration, fixing the preparation and physical layout. Each run used 11,712 shots across three paired repetitions, with 1,952 shots per arm. Magnetization MSE is in $10^{-6}$ units.
-
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}\toprule
-Acquisition & Separate & Joint & Joint $-$ separate & Credits\\\midrule
-First run & 234.02 & 151.87 & $-82.15$ & 3.50\\
-Same-calibration repeat & 190.13 & 115.70 & $-74.43$ & 3.00\\\bottomrule
+{\small\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{@{}Lrrrrr@{}}\toprule
+Seed & Repeats & Direct & Cut + separate & Cut + joint & Cut + joint, 8\% blend\\\midrule
+487008151 (8 qubits) & 3 & \textbf{565.23} & 695.84 & 707.33 & \multicolumn{1}{c}{---}\\
+801820219 (6 qubits) & 2 & \textbf{112.43} & \multicolumn{1}{c}{---} & 1,032.71 & 839.26\\
+534553903 (6 qubits) & 2 & \textbf{1,253.38} & \multicolumn{1}{c}{---} & 1,924.29 & 1,566.95\\\bottomrule
 \end{tabularx}
+\par}
 
-Joint readout lowered the observed mean loss in both runs and won one of three pairs in each. Both simultaneous 95\% intervals spanned zero. The 23,424 physical shots cover magnetization on one circuit at one calibration. The full two-target policy and comparisons across calibrations remain open.
+The two eight-qubit cut policies shared endpoint records. Cutting beat direct in two of three repetitions. A larger endpoint loss in the first repetition gave direct the lowest mean. On the six-qubit seeds, using 8\% parity from the same joint records saved 18.7\% and 18.6\% of the joint-cut MSE, with zero extra shots.
+
+\textbf{C. Magnetization readout.} For seeds 801820219 and 1925621343, separate-to-joint magnetization MSE fell from 396.86 to 323.13 and from 96.50 to 17.69, respectively, in units of $10^{-6}$. The corresponding joint-minus-separate magnetization shifts were $-0.001556$ and $-0.002891$.
+
+\textbf{Scope.} The policy and readout comparisons are descriptive for selected seeds at one calibration. Two earlier magnetization-only runs add 23,424 shots and 6.50 credits, bringing the measured Garnet total to 223,160 shots and 83.50 credits. Both earlier simultaneous magnetization MSE intervals included zero.
+
+{\small\href{https://github.com/jinholeetopology/wqcc-planner-qff2026}{Repository, notebooks and expanded simulator study}.}
 \end{document}

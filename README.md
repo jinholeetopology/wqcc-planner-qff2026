@@ -1,8 +1,8 @@
 # WQCC Planner · Circuit cutting at 12,000 shots
 
-**QuantumGrad WQCC Planner · Beyond track.** For one-layer modular circuits under the reference ring noise model, the default uses joint magnetization without a pilot. Each simulated policy shares 12,000 shots between endpoint parity and mean magnetization. The separate Garnet readout experiment used **23,424 physical shots** on one eight-qubit circuit, with three paired repetitions in each of two runs at the same calibration.
+**QuantumGrad WQCC Planner · Beyond track.** For one-layer modular circuits under the reference ring noise model, the default uses joint magnetization without a pilot. At 12,000 shots per policy on IQM Garnet, direct execution achieved the lowest mean two-target MSE on all three tested policy cases. Joint readout lowered magnetization MSE on both readout transfer cases. The four Garnet stages used **199,736 physical shots and 77.00 credits** at one calibration.
 
-[One-page English report](research/wider/review3/review-brief.pdf) · [Simulator research manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Manuscript TeX](research/fixed-budget-wqcc-expanded.tex) · [Simulator data and replay](research/wider/garnet-review/README.md)
+[One-page English report](research/wider/review3/review-brief.pdf) · [Report TeX](research/wider/review3/review-brief.tex) · [Simulator research manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Manuscript TeX](research/fixed-budget-wqcc-expanded.tex) · [Simulator data and replay](research/wider/garnet-review/README.md)
 
 ## What changes the accuracy?
 
@@ -21,7 +21,40 @@ After [setting up the project environment](#reproduce), replay one seeded 12,000
 .venv/bin/python research/wider/review3-control/serve.py --width 6 --seed 395108635
 ```
 
-## Measured magnetization on IQM Garnet
+## Hardware results on IQM Garnet
+
+All four stages ran on calibration `e36c2f43-0d96-47a1-b286-e52fcb5d58d1` with frozen layouts and measurement allocations. Each full policy used 12,000 shots per repetition. Its loss gives equal weight to the squared errors of endpoint $ZZ$ and mean magnetization against the ideal circuit. The physical ledger counts shared records once.
+
+| Stage | Physical shots | Actual credits |
+| --- | ---: | ---: |
+| A. Signed intermediate measurement and basis-state controls | 5,120 | 2.50 |
+| B. Three eight-qubit policy comparisons | 77,856 | 36.00 |
+| C. Six pairs of magnetization readout measurements | 20,760 | 6.50 |
+| D. Four six-qubit policy comparisons | 96,000 | 32.00 |
+| **Stages A–D** | **199,736** | **77.00** |
+
+**A. Intermediate measurement.** For seed `534553903`, fragment stream 91, two decoders agreed on every signed shot. The first and last readings of `QB3` differed on 34 of 1,024 shots. The first- and last-read signed means were 0.671875 and 0.667969, respectively. Joint and separate basis-state controls accounted for the remaining 4,096 shots.
+
+**B and D. Full policies.** MSE is the observed average in units of $10^{-6}$. Stage B uses the same endpoint fragment records for both cut policies. In Stage D, the blend uses 92% fragment $ZZ$ and 8% direct parity from the cut policy's existing joint magnetization records. It incurs zero additional shots or credits.
+
+| Seed | Repetitions | Direct MSE | Cut + separate MSE | Cut + joint MSE | Cut + joint, 8% blend MSE | Actual credits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `487008151` (8 qubits) | 3 | **565.23** | 695.84 | 707.33 | — | 36.00 |
+| `801820219` (6 qubits) | 2 | **112.43** | — | 1,032.71 | 839.26 | 12.00 |
+| `534553903` (6 qubits) | 2 | **1,253.38** | — | 1,924.29 | 1,566.95 | 20.00 |
+
+Both eight-qubit cut policies beat direct in two of three repetitions. The larger endpoint error in the first repetition gave direct the lowest mean. On the six-qubit seeds, the blend reduced joint-cut MSE by 18.7% and 18.6%, respectively. Stage B charged 6.00 credits for direct, 26.50 for shared fragments, 2.00 for separate readout and 1.50 for joint readout. Stage D charged 4.00 credits for direct on each seed and 8.00 and 16.00 credits for the respective joint cuts.
+
+**C. Magnetization readout transfer.** Each arm used 1,500 shots at six qubits and 1,960 at eight qubits. Each seed has three pairs. MSE covers magnetization alone and is in units of $10^{-6}$.
+
+| Seed | Separate mean | Joint mean | Mean shift (joint − separate) | Separate MSE | Joint MSE | Actual credits |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `801820219` (6 qubits) | 0.657333 | 0.655778 | −0.001556 | 396.86 | **323.13** | 3.00 |
+| `1925621343` (8 qubits) | 0.740816 | 0.737925 | −0.002891 | 96.50 | **17.69** | 3.50 |
+
+The hardware losses describe selected seeds and a single calibration. The simulator averages cover independently generated circuits under the reference ring noise profile.
+
+### Earlier magnetization-only runs
 
 We ran seed `487008151` with identical preparation gates, physical qubit placement, and calibration in both runs. Each run uses 11,712 physical shots over three paired repetitions. Each arm of a pair uses 1,952 shots. Separate readout allocates 244 shots to each of eight single-site circuits, and joint readout records all eight sites on the same shots.
 
@@ -30,7 +63,7 @@ We ran seed `487008151` with identical preparation gates, physical qubit placeme
 | First run | 234.02 | 151.87 | −82.15 | 3.50 |
 | Same-calibration repeat | 190.13 | 115.70 | −74.43 | 3.00 |
 
-MSE entries are in units of 10⁻⁶ for mean magnetization. Joint readout lowered the mean observed loss in both runs and won one of three pairs in each. Both simultaneous 95% intervals included zero. These results cover magnetization on one circuit at one calibration. Hardware comparisons across calibrations and for the full endpoint-plus-magnetization policy remain open.
+MSE entries are in units of 10⁻⁶ for mean magnetization. Joint readout lowered the mean observed loss in both runs and won one of three pairs in each. Both simultaneous 95% intervals included zero. These earlier runs add 23,424 physical shots and 6.50 credits, bringing the recorded Garnet total to **223,160 shots and 83.50 credits**.
 
 ## Completed official workbooks
 
