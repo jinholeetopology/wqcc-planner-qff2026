@@ -1,8 +1,8 @@
 # WQCC Planner · Circuit cutting at 12,000 shots
 
-**QuantumGrad WQCC Planner · Beyond track.** For one-layer modular circuits under the reference ring noise model, the default uses joint magnetization without a pilot. Each policy shares 12,000 shots between endpoint parity and mean magnetization. All accuracy results are from simulation. Physical IQM shots to date are **zero**.
+**QuantumGrad WQCC Planner · Beyond track.** For one-layer modular circuits under the reference ring noise model, the default uses joint magnetization without a pilot. Each simulated policy shares 12,000 shots between endpoint parity and mean magnetization. The separate Garnet readout experiment used **23,424 physical shots** on one eight-qubit circuit, with three paired repetitions in each of two runs at the same calibration.
 
-[One-page English report](research/wider/review3/review-brief.pdf) · [Research manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Manuscript TeX](research/fixed-budget-wqcc-expanded.tex) · [Experiment data and replay](research/wider/garnet-review/README.md)
+[One-page English report](research/wider/review3/review-brief.pdf) · [Simulator research manuscript](research/fixed-budget-wqcc-expanded.pdf) · [Manuscript TeX](research/fixed-budget-wqcc-expanded.tex) · [Simulator data and replay](research/wider/garnet-review/README.md)
 
 ## What changes the accuracy?
 
@@ -20,6 +20,17 @@ After [setting up the project environment](#reproduce), replay one seeded 12,000
 ```sh
 .venv/bin/python research/wider/review3-control/serve.py --width 6 --seed 395108635
 ```
+
+## Measured magnetization on IQM Garnet
+
+We ran seed `487008151` with identical preparation gates, physical qubit placement, and calibration in both runs. Each run uses 11,712 physical shots over three paired repetitions. Each arm of a pair uses 1,952 shots. Separate readout allocates 244 shots to each of eight single-site circuits, and joint readout records all eight sites on the same shots.
+
+| Garnet acquisition | Separate MSE | Joint MSE | Joint minus separate | Actual credits |
+| --- | ---: | ---: | ---: | ---: |
+| First run | 234.02 | 151.87 | −82.15 | 3.50 |
+| Same-calibration repeat | 190.13 | 115.70 | −74.43 | 3.00 |
+
+MSE entries are in units of 10⁻⁶ for mean magnetization. Joint readout lowered the mean observed loss in both runs and won one of three pairs in each. Both simultaneous 95% intervals included zero. These results cover magnetization on one circuit at one calibration. Hardware comparisons across calibrations and for the full endpoint-plus-magnetization policy remain open.
 
 ## Completed official workbooks
 
@@ -89,6 +100,6 @@ PYTHONPATH=python .venv/bin/python -m unittest discover -s python/tests
 .venv/bin/python benchmark/audit.py --output benchmark/replay
 ```
 
-The official workbooks and simulator are supplied by UW–Madison WQCC through [QuantumGrad's published materials](https://github.com/quantumgrad/Qiskit-Fall-Fest-2026/blob/e6d8a048e62ee5280077e6a6ab6e9c94c038e691/QFF26-hackathon-prompts/WQCC%20Planner%20Materials.zip). The source ZIP SHA-256 is `9c031bbae350f21bc6bdadc56665e2e150e422a956dff31b9a002469adce3920`. All reported measurements used the local Aer simulator.
+The official workbooks and simulator are supplied by UW–Madison WQCC through [QuantumGrad's published materials](https://github.com/quantumgrad/Qiskit-Fall-Fest-2026/blob/e6d8a048e62ee5280077e6a6ab6e9c94c038e691/QFF26-hackathon-prompts/WQCC%20Planner%20Materials.zip). The source ZIP SHA-256 is `9c031bbae350f21bc6bdadc56665e2e150e422a956dff31b9a002469adce3920`. Workbook and benchmark measurements used local Aer. The Garnet section reports physical shots separately.
 
 **AI assistance.** OpenAI Codex proposed the physical-edge hypothesis based on the participant's prior research. At the participant's request, Codex implemented the exercise solutions, selectors, comparison runner and checks, ran the simulations, and drafted the analysis. The benchmark uses the supplied synthetic circuits and profiles. Its plan choices and results come from these executions.

@@ -10,12 +10,12 @@
 {\sffamily\small WQCC PLANNER\quad /\quad BEYOND TRACK\hfill 29 NOVEMBER 2026}
 
 \vspace{4mm}
-{\sffamily\bfseries\LARGE Cutting and joint readout at 12,000 shots\par}
+{\sffamily\bfseries\LARGE Circuit cutting and joint readout\par}
 \smallskip
-For one-layer modular circuits under the reference ring noise model, we use joint readout without a pilot. Endpoint $ZZ$ and mean magnetization share 12,000 shots and receive equal weight in mean squared error (MSE).
+For one-layer modular circuits under the reference ring noise model, we use joint readout without a pilot. The simulated policy shares 12,000 shots between endpoint $ZZ$ and mean magnetization and gives them equal weight in mean squared error (MSE).
 
 \vspace{3mm}
-{\sffamily\bfseries\large\color{teal} Where the accuracy gain came from}
+{\sffamily\bfseries\large\color{teal} Fixed-budget simulation}
 
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}\toprule
 Comparison & Six qubits & Eight qubits\\\midrule
@@ -26,19 +26,27 @@ Replace direct execution with a feasible graph cut and joint readout
 Cut policy vs. direct, wins / losses / ties & 833 / 191 / 0 & 115 / 3 / 138\\\bottomrule
 \end{tabularx}
 
-The 138 eight-qubit ties are direct fallbacks. On the 118 executable eight-qubit cuts the grouping gain was 3.53\%. A randomized one-bit thinning of the same joint records attributed 89.7\% of the six-qubit grouping gain and 83.4\% of the eight-qubit gain to using every measured bit. These sample shares have exploratory paired-bootstrap 95\% intervals of 86.3--93.0\% and 63.1--123.0\%. Readout changes can offset part of the reuse gain.
+The 138 eight-qubit ties are direct fallbacks. On 118 executable eight-qubit cuts the grouping gain was 3.53\%. Thinning the same records attributed 89.7\% and 83.4\% of the grouping gains to reusing measured bits, with exploratory 95\% intervals of 86.3--93.0\% and 63.1--123.0\%.
 
 \vspace{3mm}
 {\sffamily\bfseries\large\color{teal} What survived a fresh test}
 
-\textbf{Reuse endpoint parity.} On 512 new six-qubit modular circuits, a fixed mixture of 8\% direct parity from the magnetization records and 92\% fragment parity lowered mean MSE from .0039615 to .0039462. The paired difference was $-15.27\times10^{-6}$ (95\% interval $[-27.75,-2.78]\times10^{-6}$). Variance fell by 165.17 and squared bias rose by 149.90, in $10^{-6}$ two-target MSE. It helped 324 circuits and hurt 188. The eight-qubit weight was fixed at zero.
+\textbf{Reuse endpoint parity.} On 512 new six-qubit circuits, mixing 8\% direct parity from existing records with 92\% fragment parity lowered mean MSE by 0.385\%. The paired gap was $-15.27$ (95\% interval $[-27.75,-2.78]$). Variance fell by 165.17 and squared bias rose by 149.90, in $10^{-6}$ MSE.
 
-\textbf{Move shots after grouping.} On another 64 circuits per width, moving 25\% (six qubits) or 37.5\% (eight qubits) of magnetization shots to the fragments lowered mean MSE by 8.54 or 8.25 in units of $10^{-6}$. Both multiplicity-adjusted intervals excluded zero. The six-qubit combination of reallocation and 8\% parity had the smallest observed mean in this panel. Adding the blend to reallocation gave $-21.29$ with exploratory 95\% interval $[-43.52,+0.94]$, in $10^{-6}$ MSE.
+\textbf{Move shots after grouping.} On 64 new circuits per width, shifting 25\% or 37.5\% of magnetization shots to fragments saved 8.54 or 8.25 in $10^{-6}$ MSE. Both adjusted intervals excluded zero. The added benefit of combining reallocation and parity reuse remains uncertain.
 
-\textbf{Keep the pilot out of the default.} A two-look pilot used 121.93 shots per query on average. It beat a fixed 256-shot pilot, but its mean gap versus the reallocated no-pilot policy was $-0.32\times10^{-6}$ (descriptive 95\% interval $[-17.84,+17.20]\times10^{-6}$).
+\textbf{Default to zero pilot shots.} The two-look pilot's gap versus reallocation without a pilot was $-0.32\times10^{-6}$ (95\% interval $[-17.84,+17.20]\times10^{-6}$). The choice of direct versus cut and the choice of readout each reversed under some synthetic noise conditions.
 
 \vspace{3mm}
-{\sffamily\bfseries\large\color{teal} What still needs a device}
+{\sffamily\bfseries\large\color{teal} Physical magnetization measurements on IQM Garnet}
 
-On the six-qubit stress panel, direct execution beat cutting at lower noise. At higher noise cutting beat direct, while separate readout beat joint on the cut. Even under reference ring noise, selecting the four Garnet six-qubit seeds reversed the mean cut-versus-direct gap from $-1870.35$ to $+181.30$ (units $10^{-6}$). The fragment and readout decoders passed 132 mock executions. Three physical calibrations are needed to measure the readout shift on Garnet. Device shots to date: zero.
+We repeated the eight-qubit seed 487008151 at the same calibration, fixing the preparation and physical layout. Each run used 11,712 shots across three paired repetitions, with 1,952 shots per arm. Magnetization MSE is in $10^{-6}$ units.
+
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrrrr@{}}\toprule
+Acquisition & Separate & Joint & Joint $-$ separate & Credits\\\midrule
+First run & 234.02 & 151.87 & $-82.15$ & 3.50\\
+Same-calibration repeat & 190.13 & 115.70 & $-74.43$ & 3.00\\\bottomrule
+\end{tabularx}
+
+Joint readout lowered the observed mean loss in both runs and won one of three pairs in each. Both simultaneous 95\% intervals spanned zero. The 23,424 physical shots cover magnetization on one circuit at one calibration. The full two-target policy and comparisons across calibrations remain open.
 \end{document}
