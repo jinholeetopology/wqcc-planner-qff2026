@@ -56,4 +56,4 @@ PYTHONPATH=python .venv/bin/python -m unittest discover -s python/tests
 
 **Next experiment.** Interleave direct, light-cone direct and folded-cut acquisition for several fresh circuits across calibration periods. Measure signed endpoint bias and billed usage alongside equal-shot MSE.
 
-**AI assistance.** AI tools assisted with hypothesis development, exercise and planner implementation, experiment code, validation, and writing. The reported results come from the seeded execution records and measured hardware outputs.
+**AI assistance** — We used OpenAI Codex for hypothesis development, workbook and planner implementation, experiment code, validation, and writing, and Anthropic Claude for hardware-data auditing, planner improvements, and simulator validation.
