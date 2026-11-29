@@ -1,0 +1,2150 @@
+{
+  "archived-validation": {
+    "cases": 10,
+    "macro_rmse": {
+      "starter": 0.04617308944579114,
+      "edge": 0.05808815865803295,
+      "pool_starter": 0.0442082699923162,
+      "cone_starter": 0.032402022154099534,
+      "aware_starter": 0.03203160597619067,
+      "aware_edge": 0.028729394288519366
+    },
+    "complete_required": {
+      "starter": "10/10",
+      "edge": "10/10",
+      "pool_starter": "10/10",
+      "cone_starter": "10/10",
+      "aware_starter": "10/10",
+      "aware_edge": "10/10"
+    },
+    "case_rmse": {
+      "starter": {
+        "validation-qaoa-direct-feasible-0": 0.04506177125861669,
+        "validation-qaoa-width-constrained-0": 0.027476607670915903,
+        "validation-spin-direct-feasible-0": 0.05357118195352791,
+        "validation-spin-width-constrained-0": 0.049601444509854084,
+        "validation-variational-direct-feasible-0": 0.05055766663829612,
+        "validation-variational-width-constrained-0": 0.046120493318554875,
+        "validation-modular-direct-feasible-0": 0.07304683550600621,
+        "validation-modular-width-constrained-0": 0.03244792646682264,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "edge": {
+        "validation-qaoa-direct-feasible-0": 0.04506177125861669,
+        "validation-qaoa-width-constrained-0": 0.027476607670915903,
+        "validation-spin-direct-feasible-0": 0.05357118195352791,
+        "validation-spin-width-constrained-0": 0.049601444509854084,
+        "validation-variational-direct-feasible-0": 0.05055766663829612,
+        "validation-variational-width-constrained-0": 0.046120493318554875,
+        "validation-modular-direct-feasible-0": 0.1285159914689512,
+        "validation-modular-width-constrained-0": 0.03244792646682264,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "pool_starter": {
+        "validation-qaoa-direct-feasible-0": 0.04506177125861669,
+        "validation-qaoa-width-constrained-0": 0.02281618741462724,
+        "validation-spin-direct-feasible-0": 0.05357118195352791,
+        "validation-spin-width-constrained-0": 0.04271596644238158,
+        "validation-variational-direct-feasible-0": 0.05055766663829612,
+        "validation-variational-width-constrained-0": 0.042114306350706454,
+        "validation-modular-direct-feasible-0": 0.07304683550600621,
+        "validation-modular-width-constrained-0": 0.026041133357863067,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "cone_starter": {
+        "validation-qaoa-direct-feasible-0": 0.032391567757803864,
+        "validation-qaoa-width-constrained-0": 0.022361756312480968,
+        "validation-spin-direct-feasible-0": 0.028123728216888615,
+        "validation-spin-width-constrained-0": 0.04007272359661691,
+        "validation-variational-direct-feasible-0": 0.024107973633879027,
+        "validation-variational-width-constrained-0": 0.017769871383844175,
+        "validation-modular-direct-feasible-0": 0.058670021681013484,
+        "validation-modular-width-constrained-0": 0.03411533553750566,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "aware_starter": {
+        "validation-qaoa-direct-feasible-0": 0.032391567757803864,
+        "validation-qaoa-width-constrained-0": 0.023312302786862554,
+        "validation-spin-direct-feasible-0": 0.028123728216888615,
+        "validation-spin-width-constrained-0": 0.039632687168580226,
+        "validation-variational-direct-feasible-0": 0.024107973633879027,
+        "validation-variational-width-constrained-0": 0.01762294373946307,
+        "validation-modular-direct-feasible-0": 0.058670021681013484,
+        "validation-modular-width-constrained-0": 0.03075563274985582,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "aware_edge": {
+        "validation-qaoa-direct-feasible-0": 0.02975942210732432,
+        "validation-qaoa-width-constrained-0": 0.027270757082819785,
+        "validation-spin-direct-feasible-0": 0.028123728216888615,
+        "validation-spin-width-constrained-0": 0.03119344139895829,
+        "validation-variational-direct-feasible-0": 0.02597962857666388,
+        "validation-variational-width-constrained-0": 0.01762294373946307,
+        "validation-modular-direct-feasible-0": 0.04476552152667291,
+        "validation-modular-width-constrained-0": 0.03233650305655275,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      }
+    },
+    "plans": {
+      "validation-qaoa-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 60000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 60000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "structured_cut",
+            "magnetization_z": "structured_cut"
+          },
+          "experiments": 201,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 12278
+        }
+      },
+      "validation-qaoa-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 132,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 132,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 80,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 44,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 33668
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 30,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 38696
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "structured_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 138,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 7646
+        }
+      },
+      "validation-spin-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 204000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 204000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 204000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 54000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 54000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 54000
+        }
+      },
+      "validation-spin-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 144,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 144,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 80,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 34,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 29856
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 24,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 34930
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 76,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 14216
+        }
+      },
+      "validation-variational-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 96000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 96000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 96000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 16963
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 16963
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 63,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 10654
+        }
+      },
+      "validation-variational-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 276,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 276,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 118,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 34,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 12876
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 32,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 13177
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 32,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 13177
+        }
+      },
+      "validation-modular-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "edge": {
+          "choices": {
+            "primary": "structured_cut",
+            "magnetization_z": "direct"
+          },
+          "experiments": 654,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 9912
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 42996
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 42996
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "structured_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 119,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 8294
+        }
+      },
+      "validation-modular-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 50,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 51,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 21874
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 35,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 22740
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 41,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 20812
+        }
+      },
+      "validation-product-zero": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        }
+      },
+      "validation-product-alternating": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        }
+      }
+    },
+    "failures": {}
+  },
+  "fresh-validation-a": {
+    "cases": 10,
+    "macro_rmse": {
+      "starter": 0.03977827746344343,
+      "edge": 0.05964378644756108,
+      "pool_starter": 0.03756494631620629,
+      "cone_starter": 0.029077366851066634,
+      "aware_starter": 0.02992714594340108,
+      "aware_edge": 0.02708726678497122
+    },
+    "complete_required": {
+      "starter": "10/10",
+      "edge": "10/10",
+      "pool_starter": "10/10",
+      "cone_starter": "10/10",
+      "aware_starter": "10/10",
+      "aware_edge": "10/10"
+    },
+    "case_rmse": {
+      "starter": {
+        "validation-qaoa-direct-feasible-0": 0.02846161082574465,
+        "validation-qaoa-width-constrained-0": 0.02255106864040989,
+        "validation-spin-direct-feasible-0": 0.05107902919008165,
+        "validation-spin-width-constrained-0": 0.04948619775076578,
+        "validation-variational-direct-feasible-0": 0.04612037729241189,
+        "validation-variational-width-constrained-0": 0.03493631371078372,
+        "validation-modular-direct-feasible-0": 0.05421858048561842,
+        "validation-modular-width-constrained-0": 0.03971079898478865,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "edge": {
+        "validation-qaoa-direct-feasible-0": 0.02846161082574465,
+        "validation-qaoa-width-constrained-0": 0.02255106864040989,
+        "validation-spin-direct-feasible-0": 0.05107902919008165,
+        "validation-spin-width-constrained-0": 0.04948619775076578,
+        "validation-variational-direct-feasible-0": 0.04612037729241189,
+        "validation-variational-width-constrained-0": 0.03493631371078372,
+        "validation-modular-direct-feasible-0": 0.14392805009610773,
+        "validation-modular-width-constrained-0": 0.03971079898478865,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "pool_starter": {
+        "validation-qaoa-direct-feasible-0": 0.02846161082574465,
+        "validation-qaoa-width-constrained-0": 0.016522104735262652,
+        "validation-spin-direct-feasible-0": 0.05107902919008165,
+        "validation-spin-width-constrained-0": 0.039577595556270107,
+        "validation-variational-direct-feasible-0": 0.04612037729241189,
+        "validation-variational-width-constrained-0": 0.02771387451434977,
+        "validation-modular-direct-feasible-0": 0.05421858048561842,
+        "validation-modular-width-constrained-0": 0.040085255205525076,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "cone_starter": {
+        "validation-qaoa-direct-feasible-0": 0.030862142515736837,
+        "validation-qaoa-width-constrained-0": 0.012351782187028698,
+        "validation-spin-direct-feasible-0": 0.03151651990604551,
+        "validation-spin-width-constrained-0": 0.04738195989220487,
+        "validation-variational-direct-feasible-0": 0.027039572842809105,
+        "validation-variational-width-constrained-0": 0.018172897915414744,
+        "validation-modular-direct-feasible-0": 0.0356396089188179,
+        "validation-modular-width-constrained-0": 0.030569354111585414,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "aware_starter": {
+        "validation-qaoa-direct-feasible-0": 0.030862142515736837,
+        "validation-qaoa-width-constrained-0": 0.016803930675565838,
+        "validation-spin-direct-feasible-0": 0.03151651990604551,
+        "validation-spin-width-constrained-0": 0.04738195989220487,
+        "validation-variational-direct-feasible-0": 0.027039572842809105,
+        "validation-variational-width-constrained-0": 0.022921241357074202,
+        "validation-modular-direct-feasible-0": 0.0356396089188179,
+        "validation-modular-width-constrained-0": 0.032570200691368026,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "aware_edge": {
+        "validation-qaoa-direct-feasible-0": 0.03311530726091797,
+        "validation-qaoa-width-constrained-0": 0.018688610356416495,
+        "validation-spin-direct-feasible-0": 0.03151651990604551,
+        "validation-spin-width-constrained-0": 0.028329608643767067,
+        "validation-variational-direct-feasible-0": 0.028496178344447762,
+        "validation-variational-width-constrained-0": 0.02027425190318639,
+        "validation-modular-direct-feasible-0": 0.032830462507209605,
+        "validation-modular-width-constrained-0": 0.032570200691368026,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      }
+    },
+    "plans": {
+      "validation-qaoa-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 60000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 60000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "structured_cut",
+            "magnetization_z": "structured_cut"
+          },
+          "experiments": 169,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 6060
+        }
+      },
+      "validation-qaoa-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 132,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 132,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 80,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 44,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 33740
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 30,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 39804
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 94,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 18078
+        }
+      },
+      "validation-spin-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 156000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 156000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 156000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 46000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 46000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 46000
+        }
+      },
+      "validation-spin-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 144,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 144,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 80,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 40000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 40000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 10196
+        }
+      },
+      "validation-variational-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 72000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 72000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 72000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 24127
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 24127
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "direct"
+          },
+          "experiments": 32,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 22060
+        }
+      },
+      "validation-variational-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 276,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 276,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 115,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 56,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 12290
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 41,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 11517
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 67,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 8659
+        }
+      },
+      "validation-modular-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "edge": {
+          "choices": {
+            "primary": "structured_cut",
+            "magnetization_z": "direct"
+          },
+          "experiments": 654,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 9822
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 34996
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 34996
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 52,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 15439
+        }
+      },
+      "validation-modular-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 50,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 51,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 17334
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 35,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 17483
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 35,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 17483
+        }
+      },
+      "validation-product-zero": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        }
+      },
+      "validation-product-alternating": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        }
+      }
+    },
+    "failures": {}
+  },
+  "fresh-validation-b": {
+    "cases": 10,
+    "macro_rmse": {
+      "starter": 0.055907354650957745,
+      "edge": 0.055907354650957745,
+      "pool_starter": 0.051575374242256125,
+      "cone_starter": 0.0374484016042151,
+      "aware_starter": 0.03700700909283488,
+      "aware_edge": 0.03699489271874777
+    },
+    "complete_required": {
+      "starter": "10/10",
+      "edge": "10/10",
+      "pool_starter": "10/10",
+      "cone_starter": "10/10",
+      "aware_starter": "10/10",
+      "aware_edge": "10/10"
+    },
+    "case_rmse": {
+      "starter": {
+        "validation-qaoa-direct-feasible-0": 0.040082763859159314,
+        "validation-qaoa-width-constrained-0": 0.027194268752253968,
+        "validation-spin-direct-feasible-0": 0.08305572060096976,
+        "validation-spin-width-constrained-0": 0.0381249165399607,
+        "validation-variational-direct-feasible-0": 0.06873601025062132,
+        "validation-variational-width-constrained-0": 0.06206556142568064,
+        "validation-modular-direct-feasible-0": 0.08554609432816282,
+        "validation-modular-width-constrained-0": 0.03921562525659952,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "edge": {
+        "validation-qaoa-direct-feasible-0": 0.040082763859159314,
+        "validation-qaoa-width-constrained-0": 0.027194268752253968,
+        "validation-spin-direct-feasible-0": 0.08305572060096976,
+        "validation-spin-width-constrained-0": 0.0381249165399607,
+        "validation-variational-direct-feasible-0": 0.06873601025062132,
+        "validation-variational-width-constrained-0": 0.06206556142568064,
+        "validation-modular-direct-feasible-0": 0.08554609432816282,
+        "validation-modular-width-constrained-0": 0.03921562525659952,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "pool_starter": {
+        "validation-qaoa-direct-feasible-0": 0.040082763859159314,
+        "validation-qaoa-width-constrained-0": 0.016083313928802377,
+        "validation-spin-direct-feasible-0": 0.08305572060096976,
+        "validation-spin-width-constrained-0": 0.02985373236468189,
+        "validation-variational-direct-feasible-0": 0.06873601025062132,
+        "validation-variational-width-constrained-0": 0.028202468429872455,
+        "validation-modular-direct-feasible-0": 0.08554609432816282,
+        "validation-modular-width-constrained-0": 0.03804236404818507,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "cone_starter": {
+        "validation-qaoa-direct-feasible-0": 0.03314674093264744,
+        "validation-qaoa-width-constrained-0": 0.014848587385190631,
+        "validation-spin-direct-feasible-0": 0.05080204526990994,
+        "validation-spin-width-constrained-0": 0.03349919206810191,
+        "validation-variational-direct-feasible-0": 0.02366211088397619,
+        "validation-variational-width-constrained-0": 0.022541062200941174,
+        "validation-modular-direct-feasible-0": 0.07004732695648705,
+        "validation-modular-width-constrained-0": 0.0403062203561769,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "aware_starter": {
+        "validation-qaoa-direct-feasible-0": 0.03314674093264744,
+        "validation-qaoa-width-constrained-0": 0.008456617205747839,
+        "validation-spin-direct-feasible-0": 0.05080204526990994,
+        "validation-spin-width-constrained-0": 0.03349919206810191,
+        "validation-variational-direct-feasible-0": 0.02366211088397619,
+        "validation-variational-width-constrained-0": 0.021967575052450637,
+        "validation-modular-direct-feasible-0": 0.07004732695648705,
+        "validation-modular-width-constrained-0": 0.038772492274970906,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      },
+      "aware_edge": {
+        "validation-qaoa-direct-feasible-0": 0.036329936672304775,
+        "validation-qaoa-width-constrained-0": 0.0219173519412671,
+        "validation-spin-direct-feasible-0": 0.05080204526990994,
+        "validation-spin-width-constrained-0": 0.0245981843033629,
+        "validation-variational-direct-feasible-0": 0.030724137932043444,
+        "validation-variational-width-constrained-0": 0.018865124386164816,
+        "validation-modular-direct-feasible-0": 0.0672924510558228,
+        "validation-modular-width-constrained-0": 0.038772492274970906,
+        "validation-product-zero": 0.0,
+        "validation-product-alternating": 0.0
+      }
+    },
+    "plans": {
+      "validation-qaoa-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 60000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 60000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "structured_cut"
+          },
+          "experiments": 162,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 9448
+        }
+      },
+      "validation-qaoa-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 132,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 132,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 80,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 66,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 30882
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 50,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 34106
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 136,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 19984
+        }
+      },
+      "validation-spin-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 180000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 180000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 180000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 50000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 50000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 50000
+        }
+      },
+      "validation-spin-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 144,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 144,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 80,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 48000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 40000
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 40000
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 8892
+        }
+      },
+      "validation-variational-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 144000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 20649
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 23,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 20649
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 56,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 6855
+        }
+      },
+      "validation-variational-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 276,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 276,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 121,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 89,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 12107
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 57,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 12168
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "mixed",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 75,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 11058
+        }
+      },
+      "validation-modular-direct-feasible-0": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 84000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 49993
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 7,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 49993
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 162,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 25861
+        }
+      },
+      "validation-modular-width-constrained-0": {
+        "starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 84,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "auto_cut"
+          },
+          "experiments": 50,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 24000
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 51,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 20911
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 38,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 21670
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "auto_cut",
+            "magnetization_z": "mixed"
+          },
+          "experiments": 38,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 3,
+          "shot_weighted_two_qubit_gates": 21670
+        }
+      },
+      "validation-product-zero": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 2,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        }
+      },
+      "validation-product-alternating": {
+        "starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 12,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "pool_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "cone_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_starter": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        },
+        "aware_edge": {
+          "choices": {
+            "primary": "direct",
+            "magnetization_z": "direct"
+          },
+          "experiments": 4,
+          "physical_shots": 12000,
+          "maximum_experiment_width": 6,
+          "shot_weighted_two_qubit_gates": 0
+        }
+      }
+    },
+    "failures": {}
+  }
+}

@@ -1,0 +1,1082 @@
+{
+  "design_sha256": "860c7a60c93b7c12d27f4ae7ab7dd477bda473dcacf5c5e446f2693d66eafb44",
+  "simultaneous_alpha_each": 0.0008333333333333334,
+  "cells": {
+    "reference-ring/6": {
+      "circuits": 512,
+      "cut_feasible": 512,
+      "endpoint_cone_shrinks": 394,
+      "site_cones_shrink": 512,
+      "mean_risk": {
+        "direct": 0.006062760209017301,
+        "joint": 0.003932898953549993,
+        "pruned": 0.0035580603726005897,
+        "cone_joint": 0.004497789578539366,
+        "cone_sites": 0.0036388211752048124,
+        "cut_sites": 0.002761278084373743,
+        "selector_calibrated": 0.002721181414274853,
+        "selector_blind": 0.0026933262080857494,
+        "selector_stale": 0.003493926931358319,
+        "hindsight": 0.002558256753475109
+      },
+      "relative_to_direct_pct": {
+        "direct": 0.0,
+        "joint": -35.13022422195603,
+        "pruned": -41.312863284472414,
+        "cone_joint": -25.812840629096854,
+        "cone_sites": -39.98078350859565,
+        "cut_sites": -54.455099836097396,
+        "selector_calibrated": -55.116459822580985,
+        "selector_blind": -55.5759074211793,
+        "selector_stale": -42.37068907720099,
+        "hindsight": -57.803761566057865
+      },
+      "contrasts": {
+        "pruned - joint": {
+          "gap": -0.00037483858094940366,
+          "se": 1.1819514208876113e-05,
+          "simultaneous": [
+            -0.0004145695767741871,
+            -0.0003351075851246202
+          ],
+          "lower": 512,
+          "tie": 0,
+          "higher": 0
+        },
+        "cone_sites - direct": {
+          "gap": -0.0024239390338124892,
+          "se": 0.00012671609216767922,
+          "simultaneous": [
+            -0.0028498919486172392,
+            -0.001997986119007739
+          ],
+          "lower": 496,
+          "tie": 0,
+          "higher": 16
+        },
+        "cone_sites - joint": {
+          "gap": -0.00029407777834518096,
+          "se": 8.973601385512183e-05,
+          "simultaneous": [
+            -0.0005957231022395519,
+            7.567545549190069e-06
+          ],
+          "lower": 372,
+          "tie": 0,
+          "higher": 140
+        },
+        "cut_sites - joint": {
+          "gap": -0.00117162086917625,
+          "se": 3.387750809634115e-05,
+          "simultaneous": [
+            -0.0012854992493654292,
+            -0.0010577424889870709
+          ],
+          "lower": 511,
+          "tie": 0,
+          "higher": 1
+        },
+        "selector_calibrated - direct": {
+          "gap": -0.003341578794742448,
+          "se": 0.00015006429537601325,
+          "simultaneous": [
+            -0.0038460160996661996,
+            -0.0028371414898186965
+          ],
+          "lower": 506,
+          "tie": 0,
+          "higher": 6
+        },
+        "selector_calibrated - joint": {
+          "gap": -0.00121171753927514,
+          "se": 4.4079171564309284e-05,
+          "simultaneous": [
+            -0.0013598885512500908,
+            -0.001063546527300189
+          ],
+          "lower": 491,
+          "tie": 0,
+          "higher": 21
+        },
+        "selector_calibrated - cone_sites": {
+          "gap": -0.0009176397609299591,
+          "se": 8.609921517325239e-05,
+          "simultaneous": [
+            -0.0012070600787292046,
+            -0.0006282194431307135
+          ],
+          "lower": 190,
+          "tie": 297,
+          "higher": 25
+        },
+        "selector_calibrated - cut_sites": {
+          "gap": -4.0096670098889805e-05,
+          "se": 2.914098477551764e-05,
+          "simultaneous": [
+            -0.0001380533478426075,
+            5.786000764482788e-05
+          ],
+          "lower": 189,
+          "tie": 182,
+          "higher": 141
+        },
+        "selector_calibrated - selector_blind": {
+          "gap": 2.7855206189104043e-05,
+          "se": 1.0780970138914869e-05,
+          "simultaneous": [
+            -8.384750208991554e-06,
+            6.409516258719963e-05
+          ],
+          "lower": 9,
+          "tie": 485,
+          "higher": 18
+        },
+        "selector_calibrated - selector_stale": {
+          "gap": -0.0007727455170834657,
+          "se": 7.200118107152136e-05,
+          "simultaneous": [
+            -0.001014775652500013,
+            -0.0005307153816669182
+          ],
+          "lower": 203,
+          "tie": 289,
+          "higher": 20
+        }
+      },
+      "choices": {
+        "calibrated": {
+          "cut_sites": 182,
+          "cone_sites": 297,
+          "pruned": 31,
+          "cone_joint": 2
+        },
+        "blind": {
+          "cut_sites": 207,
+          "cone_sites": 283,
+          "pruned": 20,
+          "cone_joint": 2
+        },
+        "stale": {
+          "cone_sites": 404,
+          "direct": 46,
+          "cone_joint": 39,
+          "cut_sites": 16,
+          "pruned": 7
+        }
+      },
+      "better_fixed": "cut_sites",
+      "selector_excess_over_better_fixed_pct": -1.4521054697750113,
+      "selector_regret_to_hindsight_pct": 6.368581284049335,
+      "mechanism": {
+        "shots_on_measurement_free_pct": 21.107112630208334,
+        "shots_on_cancelled_pct": 5.123160807291667,
+        "mean_abs_endpoint_bias": {
+          "direct": 0.08547195270833108,
+          "cone": 0.06580814506701,
+          "cut": 0.040976778629012
+        },
+        "mean_abs_magnetization_bias": {
+          "full_circuit": 0.06017121286589284,
+          "site_cones": 0.04430160509026668
+        }
+      }
+    },
+    "reference-ring/8": {
+      "circuits": 256,
+      "cut_feasible": 105,
+      "endpoint_cone_shrinks": 243,
+      "site_cones_shrink": 256,
+      "mean_risk": {
+        "direct": 0.00878434745904885,
+        "joint": 0.007491456765637506,
+        "pruned": 0.007359849009689773,
+        "cone_joint": 0.0060389445186714436,
+        "cone_sites": 0.004602822678084997,
+        "cut_sites": 0.00391100729077575,
+        "selector_calibrated": 0.003925197727291662,
+        "selector_blind": 0.003916269909724579,
+        "selector_stale": 0.0039891088603181525,
+        "hindsight": 0.003867350205390895
+      },
+      "relative_to_direct_pct": {
+        "direct": 0.0,
+        "joint": -14.71811878387761,
+        "pruned": -16.216326323609685,
+        "cone_joint": -31.2533509537961,
+        "cone_sites": -47.6019966247626,
+        "cut_sites": -55.47754333479854,
+        "selector_calibrated": -55.316001039459415,
+        "selector_blind": -55.41763428664941,
+        "selector_stale": -54.58844406013416,
+        "hindsight": -55.97453056792402
+      },
+      "contrasts": {
+        "pruned - joint": {
+          "gap": -0.000131607755947733,
+          "se": 1.0511108357585997e-05,
+          "simultaneous": [
+            -0.00016715387565799042,
+            -9.606163623747556e-05
+          ],
+          "lower": 105,
+          "tie": 151,
+          "higher": 0
+        },
+        "cone_sites - direct": {
+          "gap": -0.004181524780963853,
+          "se": 0.00025314519784394444,
+          "simultaneous": [
+            -0.005037602865264396,
+            -0.0033254466966633105
+          ],
+          "lower": 243,
+          "tie": 0,
+          "higher": 13
+        },
+        "cone_sites - joint": {
+          "gap": -0.002888634087552509,
+          "se": 0.0002888268100900635,
+          "simultaneous": [
+            -0.0038653790717846992,
+            -0.0019118891033203182
+          ],
+          "lower": 209,
+          "tie": 0,
+          "higher": 47
+        },
+        "cut_sites - joint": {
+          "gap": -0.0035804494748617557,
+          "se": 0.0002415917822093322,
+          "simultaneous": [
+            -0.004397456599065698,
+            -0.002763442350657813
+          ],
+          "lower": 251,
+          "tie": 0,
+          "higher": 5
+        },
+        "selector_calibrated - direct": {
+          "gap": -0.004859149731757188,
+          "se": 0.00024842277110468573,
+          "simultaneous": [
+            -0.005699257669001311,
+            -0.004019041794513065
+          ],
+          "lower": 249,
+          "tie": 3,
+          "higher": 4
+        },
+        "selector_calibrated - joint": {
+          "gap": -0.0035662590383458443,
+          "se": 0.00024177212249407634,
+          "simultaneous": [
+            -0.004383876031379221,
+            -0.0027486420453124677
+          ],
+          "lower": 249,
+          "tie": 3,
+          "higher": 4
+        },
+        "selector_calibrated - cone_sites": {
+          "gap": -0.0006776249507933353,
+          "se": 0.00011662441868745263,
+          "simultaneous": [
+            -0.0010720215650011492,
+            -0.00028322833658552134
+          ],
+          "lower": 93,
+          "tie": 148,
+          "higher": 15
+        },
+        "selector_calibrated - cut_sites": {
+          "gap": 1.419043651591177e-05,
+          "se": 1.689645252939137e-05,
+          "simultaneous": [
+            -4.2949429600582455e-05,
+            7.133030263240599e-05
+          ],
+          "lower": 1,
+          "tie": 251,
+          "higher": 4
+        },
+        "selector_calibrated - selector_blind": {
+          "gap": 8.927817567083011e-06,
+          "se": 1.7367662792246716e-05,
+          "simultaneous": [
+            -4.9805571881331734e-05,
+            6.766120701549775e-05
+          ],
+          "lower": 3,
+          "tie": 250,
+          "higher": 3
+        },
+        "selector_calibrated - selector_stale": {
+          "gap": -6.39111330264902e-05,
+          "se": 3.135853884143943e-05,
+          "simultaneous": [
+            -0.00016995840584259515,
+            4.213613978961473e-05
+          ],
+          "lower": 25,
+          "tie": 218,
+          "higher": 13
+        }
+      },
+      "choices": {
+        "calibrated": {
+          "cone_sites": 148,
+          "cut_sites": 104,
+          "direct": 3,
+          "cone_joint": 1
+        },
+        "blind": {
+          "cone_sites": 154,
+          "cut_sites": 102
+        },
+        "stale": {
+          "cone_sites": 173,
+          "cut_sites": 72,
+          "direct": 7,
+          "cone_joint": 3,
+          "pruned": 1
+        }
+      },
+      "better_fixed": "cut_sites",
+      "selector_excess_over_better_fixed_pct": 0.36283329231783235,
+      "selector_regret_to_hindsight_pct": 1.4957921788445683,
+      "mechanism": {
+        "shots_on_measurement_free_pct": 29.63301587301587,
+        "shots_on_cancelled_pct": 5.988888888888888,
+        "mean_abs_endpoint_bias": {
+          "direct": 0.10283264755106084,
+          "cone": 0.07334141294232101,
+          "cut": 0.03856343996080616
+        },
+        "mean_abs_magnetization_bias": {
+          "full_circuit": 0.07189007684557472,
+          "site_cones": 0.04855108200280807
+        }
+      }
+    },
+    "low-noise-native/6": {
+      "circuits": 512,
+      "cut_feasible": 512,
+      "endpoint_cone_shrinks": 394,
+      "site_cones_shrink": 512,
+      "mean_risk": {
+        "direct": 0.0012162587783623004,
+        "joint": 0.0020165263206790704,
+        "pruned": 0.001641435868281141,
+        "cone_joint": 0.001058443140296295,
+        "cone_sites": 0.0009744922226458177,
+        "cut_sites": 0.0016132217557255008,
+        "selector_calibrated": 0.0009834218519005377,
+        "selector_blind": 0.0009869133677514374,
+        "selector_stale": 0.001145604050295841,
+        "hindsight": 0.0009633086298394931
+      },
+      "relative_to_direct_pct": {
+        "direct": 0.0,
+        "joint": 65.7974730833462,
+        "pruned": 34.95778180457154,
+        "cone_joint": -12.975498378602046,
+        "cone_sites": -19.877887832556716,
+        "cut_sites": 32.63803595298309,
+        "selector_calibrated": -19.143699564929673,
+        "selector_blind": -18.856629418920036,
+        "selector_stale": -5.809185456535526,
+        "hindsight": -20.797395506851434
+      },
+      "contrasts": {
+        "pruned - joint": {
+          "gap": -0.0003750904523979297,
+          "se": 1.1768690593551428e-05,
+          "simultaneous": [
+            -0.00041465060593490156,
+            -0.0003355302988609578
+          ],
+          "lower": 512,
+          "tie": 0,
+          "higher": 0
+        },
+        "cone_sites - direct": {
+          "gap": -0.00024176655571648263,
+          "se": 1.1354136641247154e-05,
+          "simultaneous": [
+            -0.00027993319670657004,
+            -0.00020359991472639522
+          ],
+          "lower": 462,
+          "tie": 0,
+          "higher": 50
+        },
+        "cone_sites - joint": {
+          "gap": -0.0010420340980332528,
+          "se": 3.021944090705221e-05,
+          "simultaneous": [
+            -0.0011436159785815862,
+            -0.0009404522174849194
+          ],
+          "lower": 504,
+          "tie": 0,
+          "higher": 8
+        },
+        "cut_sites - joint": {
+          "gap": -0.00040330456495356966,
+          "se": 1.1770833953295937e-05,
+          "simultaneous": [
+            -0.000442871923339705,
+            -0.0003637372065674343
+          ],
+          "lower": 511,
+          "tie": 0,
+          "higher": 1
+        },
+        "selector_calibrated - direct": {
+          "gap": -0.00023283692646176258,
+          "se": 1.134839581537045e-05,
+          "simultaneous": [
+            -0.00027098426981195483,
+            -0.0001946895831115703
+          ],
+          "lower": 418,
+          "tie": 67,
+          "higher": 27
+        },
+        "selector_calibrated - joint": {
+          "gap": -0.0010331044687785327,
+          "se": 3.0307598024282858e-05,
+          "simultaneous": [
+            -0.001134982687229991,
+            -0.0009312262503270742
+          ],
+          "lower": 503,
+          "tie": 0,
+          "higher": 9
+        },
+        "selector_calibrated - cone_sites": {
+          "gap": 8.929629254720056e-06,
+          "se": 1.0956483982900653e-06,
+          "simultaneous": [
+            5.246635083504237e-06,
+            1.2612623425935874e-05
+          ],
+          "lower": 35,
+          "tie": 358,
+          "higher": 119
+        },
+        "selector_calibrated - cut_sites": {
+          "gap": -0.0006297999038249631,
+          "se": 2.2921072987682256e-05,
+          "simultaneous": [
+            -0.0007068485065915022,
+            -0.000552751301058424
+          ],
+          "lower": 490,
+          "tie": 0,
+          "higher": 22
+        },
+        "selector_calibrated - selector_blind": {
+          "gap": -3.4915158508995795e-06,
+          "se": 6.785677174157338e-07,
+          "simultaneous": [
+            -5.7725039415294845e-06,
+            -1.2105277602696745e-06
+          ],
+          "lower": 32,
+          "tie": 478,
+          "higher": 2
+        },
+        "selector_calibrated - selector_stale": {
+          "gap": -0.00016218219839530314,
+          "se": 1.2618286786355462e-05,
+          "simultaneous": [
+            -0.00020459824788472458,
+            -0.0001197661489058817
+          ],
+          "lower": 174,
+          "tie": 270,
+          "higher": 68
+        }
+      },
+      "choices": {
+        "calibrated": {
+          "cone_joint": 87,
+          "cone_sites": 358,
+          "direct": 67
+        },
+        "blind": {
+          "cone_joint": 110,
+          "cone_sites": 324,
+          "direct": 78
+        },
+        "stale": {
+          "cut_sites": 152,
+          "cone_sites": 327,
+          "pruned": 31,
+          "direct": 2
+        }
+      },
+      "better_fixed": "cone_sites",
+      "selector_excess_over_better_fixed_pct": 0.9163366363741154,
+      "selector_regret_to_hindsight_pct": 2.0879312650189608,
+      "mechanism": {
+        "shots_on_measurement_free_pct": 21.107112630208334,
+        "shots_on_cancelled_pct": 5.123160807291667,
+        "mean_abs_endpoint_bias": {
+          "direct": 0.03842262734790234,
+          "cone": 0.033572774638291454,
+          "cut": 0.031446005034592106
+        },
+        "mean_abs_magnetization_bias": {
+          "full_circuit": 0.02737922418544124,
+          "site_cones": 0.022673148181733882
+        }
+      }
+    },
+    "low-noise-native/8": {
+      "circuits": 256,
+      "cut_feasible": 105,
+      "endpoint_cone_shrinks": 243,
+      "site_cones_shrink": 256,
+      "mean_risk": {
+        "direct": 0.0014525837941855994,
+        "joint": 0.0015283731104439107,
+        "pruned": 0.0013954873212287668,
+        "cone_joint": 0.0011457147935276047,
+        "cone_sites": 0.0009809377435473089,
+        "cut_sites": 0.0010426362175880522,
+        "selector_calibrated": 0.0010094630242819865,
+        "selector_blind": 0.0010221538083092403,
+        "selector_stale": 0.0010408774036741808,
+        "hindsight": 0.0009524663453669654
+      },
+      "relative_to_direct_pct": {
+        "direct": 0.0,
+        "joint": 5.2175521000358716,
+        "pruned": -3.930683598796725,
+        "cone_joint": -21.12573483790261,
+        "cone_sites": -32.469455636652064,
+        "cut_sites": -28.22195719369064,
+        "selector_calibrated": -30.505694175946076,
+        "selector_blind": -29.63202450690168,
+        "selector_stale": -28.343038946145228,
+        "hindsight": -34.429507669058644
+      },
+      "contrasts": {
+        "pruned - joint": {
+          "gap": -0.000132885789215144,
+          "se": 1.0638066648627913e-05,
+          "simultaneous": [
+            -0.0001688612522884473,
+            -9.691032614184069e-05
+          ],
+          "lower": 105,
+          "tie": 151,
+          "higher": 0
+        },
+        "cone_sites - direct": {
+          "gap": -0.0004716460506382904,
+          "se": 2.417982509817677e-05,
+          "simultaneous": [
+            -0.0005534165859874543,
+            -0.0003898755152891265
+          ],
+          "lower": 252,
+          "tie": 0,
+          "higher": 4
+        },
+        "cone_sites - joint": {
+          "gap": -0.0005474353668966017,
+          "se": 2.505665941288604e-05,
+          "simultaneous": [
+            -0.0006321711516235083,
+            -0.00046269958216969516
+          ],
+          "lower": 245,
+          "tie": 0,
+          "higher": 11
+        },
+        "cut_sites - joint": {
+          "gap": -0.00048573689285585865,
+          "se": 2.0624357324351502e-05,
+          "simultaneous": [
+            -0.0005554836645052465,
+            -0.0004159901212064708
+          ],
+          "lower": 254,
+          "tie": 0,
+          "higher": 2
+        },
+        "selector_calibrated - direct": {
+          "gap": -0.00044312076990361295,
+          "se": 2.7985220319207726e-05,
+          "simultaneous": [
+            -0.0005377602653538288,
+            -0.00034848127445339706
+          ],
+          "lower": 226,
+          "tie": 0,
+          "higher": 30
+        },
+        "selector_calibrated - joint": {
+          "gap": -0.0005189100861619243,
+          "se": 2.2984975755500405e-05,
+          "simultaneous": [
+            -0.0005966399193961829,
+            -0.0004411802529276657
+          ],
+          "lower": 252,
+          "tie": 0,
+          "higher": 4
+        },
+        "selector_calibrated - cone_sites": {
+          "gap": 2.8525280734677494e-05,
+          "se": 1.012254017084987e-05,
+          "simultaneous": [
+            -5.706791892110207e-06,
+            6.275735336146519e-05
+          ],
+          "lower": 10,
+          "tie": 192,
+          "higher": 54
+        },
+        "selector_calibrated - cut_sites": {
+          "gap": -3.3173193306065635e-05,
+          "se": 8.835241122324121e-06,
+          "simultaneous": [
+            -6.30519204506167e-05,
+            -3.2944661615145708e-06
+          ],
+          "lower": 32,
+          "tie": 213,
+          "higher": 11
+        },
+        "selector_calibrated - selector_blind": {
+          "gap": -1.269078402725383e-05,
+          "se": 5.343592417877233e-06,
+          "simultaneous": [
+            -3.0761568696846084e-05,
+            5.380000642338419e-06
+          ],
+          "lower": 13,
+          "tie": 238,
+          "higher": 5
+        },
+        "selector_calibrated - selector_stale": {
+          "gap": -3.141437939219436e-05,
+          "se": 8.771685296380935e-06,
+          "simultaneous": [
+            -6.107817553989862e-05,
+            -1.7505832444901005e-06
+          ],
+          "lower": 28,
+          "tie": 217,
+          "higher": 11
+        }
+      },
+      "choices": {
+        "calibrated": {
+          "cone_sites": 192,
+          "cut_sites": 62,
+          "pruned": 2
+        },
+        "blind": {
+          "cone_sites": 176,
+          "cut_sites": 76,
+          "pruned": 4
+        },
+        "stale": {
+          "cone_sites": 154,
+          "cut_sites": 101,
+          "pruned": 1
+        }
+      },
+      "better_fixed": "cone_sites",
+      "selector_excess_over_better_fixed_pct": 2.907960359596662,
+      "selector_regret_to_hindsight_pct": 5.984114734580093,
+      "mechanism": {
+        "shots_on_measurement_free_pct": 29.63301587301587,
+        "shots_on_cancelled_pct": 5.988888888888888,
+        "mean_abs_endpoint_bias": {
+          "direct": 0.041545581020933725,
+          "cone": 0.033403784423607155,
+          "cut": 0.028427757078438167
+        },
+        "mean_abs_magnetization_bias": {
+          "full_circuit": 0.02962483568464474,
+          "site_cones": 0.022135413654258203
+        }
+      }
+    },
+    "held-out-line/6": {
+      "circuits": 512,
+      "cut_feasible": 512,
+      "endpoint_cone_shrinks": 394,
+      "site_cones_shrink": 512,
+      "mean_risk": {
+        "direct": 0.004306828068235109,
+        "joint": 0.0037869108142153823,
+        "pruned": 0.003416730365669438,
+        "cone_joint": 0.0035185305099100545,
+        "cone_sites": 0.0029752518819002754,
+        "cut_sites": 0.002930403505235674,
+        "selector_calibrated": 0.0026779979494121167,
+        "selector_blind": 0.0026791652039828548,
+        "selector_stale": 0.002684714923435186,
+        "hindsight": 0.002543993709214738
+      },
+      "relative_to_direct_pct": {
+        "direct": 0.0,
+        "joint": -12.071929637831659,
+        "pruned": -20.66712876537984,
+        "cone_joint": -18.303436910777126,
+        "cone_sites": -30.917792984489832,
+        "cut_sites": -31.959124933526283,
+        "selector_calibrated": -37.81971541507272,
+        "selector_blind": -37.79261299648892,
+        "selector_stale": -37.66375437096674,
+        "hindsight": -40.931152372255276
+      },
+      "contrasts": {
+        "pruned - joint": {
+          "gap": -0.0003701804485459442,
+          "se": 1.1623055348098318e-05,
+          "simultaneous": [
+            -0.00040925105291644587,
+            -0.00033110984417544255
+          ],
+          "lower": 512,
+          "tie": 0,
+          "higher": 0
+        },
+        "cone_sites - direct": {
+          "gap": -0.0013315761863348335,
+          "se": 6.628259727831173e-05,
+          "simultaneous": [
+            -0.0015543834480531487,
+            -0.0011087689246165183
+          ],
+          "lower": 499,
+          "tie": 0,
+          "higher": 13
+        },
+        "cone_sites - joint": {
+          "gap": -0.0008116589323151069,
+          "se": 5.683243498267607e-05,
+          "simultaneous": [
+            -0.001002699714288471,
+            -0.0006206181503417428
+          ],
+          "lower": 418,
+          "tie": 0,
+          "higher": 94
+        },
+        "cut_sites - joint": {
+          "gap": -0.0008565073089797083,
+          "se": 2.1012082353892367e-05,
+          "simultaneous": [
+            -0.0009271388883762261,
+            -0.0007858757295831905
+          ],
+          "lower": 512,
+          "tie": 0,
+          "higher": 0
+        },
+        "selector_calibrated - direct": {
+          "gap": -0.0016288301188229924,
+          "se": 7.956293983571969e-05,
+          "simultaneous": [
+            -0.0018962789136344213,
+            -0.0013613813240115635
+          ],
+          "lower": 488,
+          "tie": 10,
+          "higher": 14
+        },
+        "selector_calibrated - joint": {
+          "gap": -0.0011089128648032653,
+          "se": 4.081278565353213e-05,
+          "simultaneous": [
+            -0.0012461040037741499,
+            -0.0009717217258323808
+          ],
+          "lower": 478,
+          "tie": 0,
+          "higher": 34
+        },
+        "selector_calibrated - cone_sites": {
+          "gap": -0.00029725393248815856,
+          "se": 4.201500610075363e-05,
+          "simultaneous": [
+            -0.0004384863048570415,
+            -0.00015602156011927564
+          ],
+          "lower": 106,
+          "tie": 336,
+          "higher": 70
+        },
+        "selector_calibrated - cut_sites": {
+          "gap": -0.00025240555582355714,
+          "se": 3.1023328455514324e-05,
+          "simultaneous": [
+            -0.0003566896838811458,
+            -0.00014812142776596848
+          ],
+          "lower": 282,
+          "tie": 102,
+          "higher": 128
+        },
+        "selector_calibrated - selector_blind": {
+          "gap": -1.1672545707376886e-06,
+          "se": 8.606759438372605e-06,
+          "simultaneous": [
+            -3.009865710283999e-05,
+            2.7764147961364617e-05
+          ],
+          "lower": 22,
+          "tie": 469,
+          "higher": 21
+        },
+        "selector_calibrated - selector_stale": {
+          "gap": -6.71697402306918e-06,
+          "se": 9.975894172707657e-06,
+          "simultaneous": [
+            -4.02506880759429e-05,
+            2.681674002980454e-05
+          ],
+          "lower": 61,
+          "tie": 383,
+          "higher": 68
+        }
+      },
+      "choices": {
+        "calibrated": {
+          "cut_sites": 102,
+          "cone_sites": 336,
+          "pruned": 33,
+          "direct": 10,
+          "cone_joint": 31
+        },
+        "blind": {
+          "cut_sites": 111,
+          "cone_sites": 322,
+          "pruned": 39,
+          "direct": 11,
+          "cone_joint": 29
+        },
+        "stale": {
+          "cut_sites": 195,
+          "cone_sites": 284,
+          "pruned": 27,
+          "cone_joint": 6
+        }
+      },
+      "better_fixed": "cut_sites",
+      "selector_excess_over_better_fixed_pct": -8.613337902872109,
+      "selector_regret_to_hindsight_pct": 5.267475297285307,
+      "mechanism": {
+        "shots_on_measurement_free_pct": 21.107112630208334,
+        "shots_on_cancelled_pct": 5.123160807291667,
+        "mean_abs_endpoint_bias": {
+          "direct": 0.07231838530207386,
+          "cone": 0.06112411178265509,
+          "cut": 0.04944113391180295
+        },
+        "mean_abs_magnetization_bias": {
+          "full_circuit": 0.05164295275707099,
+          "site_cones": 0.03945516533750197
+        }
+      }
+    },
+    "held-out-line/8": {
+      "circuits": 256,
+      "cut_feasible": 105,
+      "endpoint_cone_shrinks": 243,
+      "site_cones_shrink": 256,
+      "mean_risk": {
+        "direct": 0.00597771626372759,
+        "joint": 0.005249819628974401,
+        "pruned": 0.005119644913977635,
+        "cone_joint": 0.004408480271216529,
+        "cone_sites": 0.0033951399806957995,
+        "cut_sites": 0.0030447762585858323,
+        "selector_calibrated": 0.0030452196307140292,
+        "selector_blind": 0.0030511629567347,
+        "selector_stale": 0.0030447762585858323,
+        "hindsight": 0.003019238048521616
+      },
+      "relative_to_direct_pct": {
+        "direct": 0.0,
+        "joint": -12.176834808470593,
+        "pruned": -14.354501148819631,
+        "cone_joint": -26.251429865165864,
+        "cone_sites": -43.20339355520607,
+        "cut_sites": -49.064557027215486,
+        "selector_calibrated": -49.057139945028304,
+        "selector_blind": -48.95771525241225,
+        "selector_stale": -49.064557027215486,
+        "hindsight": -49.49178055100801
+      },
+      "contrasts": {
+        "pruned - joint": {
+          "gap": -0.0001301747149967659,
+          "se": 1.038886815367381e-05,
+          "simultaneous": [
+            -0.00016530744681548544,
+            -9.50419831780464e-05
+          ],
+          "lower": 105,
+          "tie": 151,
+          "higher": 0
+        },
+        "cone_sites - direct": {
+          "gap": -0.0025825762830317903,
+          "se": 0.0001429091744084681,
+          "simultaneous": [
+            -0.003065861817573089,
+            -0.0020992907484904916
+          ],
+          "lower": 252,
+          "tie": 0,
+          "higher": 4
+        },
+        "cone_sites - joint": {
+          "gap": -0.0018546796482786015,
+          "se": 0.00015251880073821185,
+          "simultaneous": [
+            -0.0023704627003287354,
+            -0.0013388965962284676
+          ],
+          "lower": 222,
+          "tie": 0,
+          "higher": 34
+        },
+        "cut_sites - joint": {
+          "gap": -0.002205043370388568,
+          "se": 0.00013233495586574244,
+          "simultaneous": [
+            -0.00265256936127614,
+            -0.0017575173795009963
+          ],
+          "lower": 252,
+          "tie": 0,
+          "higher": 4
+        },
+        "selector_calibrated - direct": {
+          "gap": -0.002932496633013561,
+          "se": 0.00015460444776854427,
+          "simultaneous": [
+            -0.0034553328574306254,
+            -0.0024096604085964966
+          ],
+          "lower": 252,
+          "tie": 0,
+          "higher": 4
+        },
+        "selector_calibrated - joint": {
+          "gap": -0.0022045999982603717,
+          "se": 0.0001323601866123833,
+          "simultaneous": [
+            -0.002652211313655119,
+            -0.0017569886828656246
+          ],
+          "lower": 252,
+          "tie": 0,
+          "higher": 4
+        },
+        "selector_calibrated - cone_sites": {
+          "gap": -0.00034992034998177044,
+          "se": 5.6477663065956004e-05,
+          "simultaneous": [
+            -0.0005409146489653951,
+            -0.00015892605099814575
+          ],
+          "lower": 81,
+          "tie": 151,
+          "higher": 24
+        },
+        "selector_calibrated - cut_sites": {
+          "gap": 4.433721281964824e-07,
+          "se": 4.433721281964824e-07,
+          "simultaneous": [
+            -1.056009117710802e-06,
+            1.9427533741037665e-06
+          ],
+          "lower": 0,
+          "tie": 255,
+          "higher": 1
+        },
+        "selector_calibrated - selector_blind": {
+          "gap": -5.943326020671297e-06,
+          "se": 4.669273580926681e-06,
+          "simultaneous": [
+            -2.1733721478613296e-05,
+            9.847069437270704e-06
+          ],
+          "lower": 3,
+          "tie": 252,
+          "higher": 1
+        },
+        "selector_calibrated - selector_stale": {
+          "gap": 4.433721281964824e-07,
+          "se": 4.433721281964824e-07,
+          "simultaneous": [
+            -1.056009117710802e-06,
+            1.9427533741037665e-06
+          ],
+          "lower": 0,
+          "tie": 255,
+          "higher": 1
+        }
+      },
+      "choices": {
+        "calibrated": {
+          "cone_sites": 151,
+          "cut_sites": 104,
+          "pruned": 1
+        },
+        "blind": {
+          "cone_sites": 154,
+          "cut_sites": 102
+        },
+        "stale": {
+          "cone_sites": 151,
+          "cut_sites": 105
+        }
+      },
+      "better_fixed": "cut_sites",
+      "selector_excess_over_better_fixed_pct": 0.014561730995721334,
+      "selector_regret_to_hindsight_pct": 0.860534405531066,
+      "mechanism": {
+        "shots_on_measurement_free_pct": 29.63301587301587,
+        "shots_on_cancelled_pct": 5.988888888888888,
+        "mean_abs_endpoint_bias": {
+          "direct": 0.08465140848767998,
+          "cone": 0.06537329742798198,
+          "cut": 0.04352763651448858
+        },
+        "mean_abs_magnetization_bias": {
+          "full_circuit": 0.06028715883723021,
+          "site_cones": 0.04015438158856624
+        }
+      }
+    }
+  },
+  "decisions": {
+    "folding_adopted": true,
+    "light_cone_adopted": true,
+    "incumbent_replaced_by": [
+      "cut_sites - joint"
+    ],
+    "selector_kept": true,
+    "location_information_helps_in": [
+      "low-noise-native/6"
+    ],
+    "current_magnitudes_help_in": [
+      "reference-ring/6",
+      "low-noise-native/6",
+      "low-noise-native/8"
+    ]
+  }
+}
